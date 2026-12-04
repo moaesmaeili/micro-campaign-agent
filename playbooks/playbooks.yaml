@@ -1,0 +1,156 @@
+# Lifecycle playbooks for existing B2B SaaS customers.
+#
+# A playbook is the OUTER filter: which accounts/contacts qualify and why.
+# Inside a playbook, the agent splits qualifying contacts into micro-cohorts
+# of 5-10 people who are near-identical on the playbook's similarity features,
+# then writes one email per micro-cohort.
+#
+# Fields:
+#   goal              business goal this playbook serves
+#   metric            the revenue number it moves (used for "ARR at stake")
+#   qualify           plain-language rule (what a lifecycle lead would say)
+#   qualify_fields    CRM properties the rule depends on (for data-readiness checks)
+#   similarity        features that must match inside one micro-cohort, in priority order
+#   send_as           who the email should come from
+#   angles            allowed message angles; the agent picks one per cohort
+#   guardrails        hard rules for the copy
+#   cooldown_days     a contact can't receive another playbook email for this long
+
+playbooks:
+
+  - id: renewal_at_risk
+    name: Renewal at risk
+    goal: retention
+    metric: renewal_arr
+    qualify: >
+      Renewal is 60-90 days away AND the account is cooling: no login for 21+ days
+      OR 3+ support tickets in the last 90 days.
+    qualify_fields: [renewal_date, last_login_date, tickets_90d]
+    similarity: [cooling_signal, plan_tier, role_family, employee_band]
+    send_as: csm
+    angles: [value_recap, problem_acknowledgement, success_plan_offer]
+    guardrails:
+      - Never mention the renewal date or price unless the contact is the billing contact.
+      - Acknowledge open tickets if they exist; never pretend things are fine.
+    cooldown_days: 21
+
+  - id: expansion_ready
+    name: Expansion-ready
+    goal: expansion
+    metric: expansion_arr
+    qualify: >
+      90%+ of purchased seats are active, health score 75+, and no open expansion deal.
+    qualify_fields: [seats_purchased, seats_active, health_score, deals]
+    similarity: [plan_tier, employee_band, role_family, seniority]
+    send_as: account_manager
+    angles: [peer_proof, capacity_warning, roi_framing]
+    guardrails:
+      - Lead with their usage, not with a sales pitch.
+      - Only decision makers (Director+) or billing contacts get seat-expansion asks.
+    cooldown_days: 30
+
+  - id: champion_left
+    name: Champion left
+    goal: retention
+    metric: renewal_arr
+    qualify: >
+      The account's champion has left (email bounced or marked left) in the last
+      90 days. Target the next most senior active contact at the account.
+    qualify_fields: [is_champion, contact_status, status_changed_date]
+    similarity: [role_family, seniority, plan_tier, renewal_window]
+    send_as: csm
+    angles: [continuity_intro, success_plan_offer, value_recap]
+    guardrails:
+      - Never say the former champion "left" or name them; say "your team's previous point of contact".
+      - Offer a short call, not a sales meeting.
+    cooldown_days: 21
+
+  - id: silent_champion
+    name: Silent champion
+    goal: engagement
+    metric: renewal_arr
+    qualify: >
+      Champion contact on a healthy account (health 60+) who has not opened
+      an email in 60+ days.
+    qualify_fields: [is_champion, last_email_open_date, health_score]
+    similarity: [role_family, seniority, industry, tenure_band]
+    send_as: csm
+    angles: [feedback_ask, insider_preview, personal_checkin]
+    guardrails:
+      - Plain-text, short, personal. No images, no marketing formatting.
+    cooldown_days: 45
+
+  - id: plan_limit
+    name: Plan-tier upgrade
+    goal: expansion
+    metric: expansion_arr
+    qualify: >
+      On the Starter or Growth plan and using 80%+ of the plan's limit on any
+      metered feature.
+    qualify_fields: [plan_tier, usage_pct_of_limit]
+    similarity: [plan_tier, limit_feature, employee_band, role_family]
+    send_as: account_manager
+    angles: [capacity_warning, next_tier_unlock, peer_proof]
+    guardrails:
+      - Name the specific limit they are hitting. No generic "upgrade now".
+    cooldown_days: 30
+
+  - id: onboarding_stall
+    name: New-customer onboarding stall
+    goal: activation
+    metric: renewal_arr
+    qualify: >
+      Customer for 30-90 days with fewer than 2 key features adopted
+      OR under 40% of seats active.
+    qualify_fields: [contract_start_date, key_features_adopted, seats_active, seats_purchased]
+    similarity: [stall_type, plan_tier, role_family, employee_band]
+    send_as: csm
+    angles: [next_best_step, working_session_offer, quick_win_tip]
+    guardrails:
+      - One clear next step per email.
+    cooldown_days: 14
+
+  - id: advocacy
+    name: Advocacy ask
+    goal: advocacy
+    metric: reviews_and_references
+    qualify: >
+      Customer for 2+ years, health 85+, and last NPS response 9 or 10.
+    qualify_fields: [contract_start_date, health_score, nps_score]
+    similarity: [role_family, seniority, industry, employee_band]
+    send_as: csm
+    angles: [review_ask, case_study_invite, referral_ask]
+    guardrails:
+      - One ask per email. Thank first.
+      - Say why them, from the facts (their tenure, the features they use), never a generic "valued customer".
+      - For a review ask, name the site (G2) and keep it to one short link-style step.
+    cooldown_days: 90
+
+  - id: lost_expansion_winback
+    name: Win back lost expansion
+    goal: expansion
+    metric: expansion_arr
+    qualify: >
+      An expansion deal was lost 90-180 days ago for budget or timing reasons.
+    qualify_fields: [deals]
+    similarity: [lost_expansion_reason, plan_tier, employee_band, role_family]
+    send_as: account_manager
+    angles: [whats_changed, peer_proof, roi_framing]
+    guardrails:
+      - Reference the earlier conversation only in general terms.
+    cooldown_days: 45
+
+  - id: cross_department
+    name: Cross-department spread
+    goal: expansion
+    metric: expansion_arr
+    qualify: >
+      Company has 200+ employees but every active contact sits in a single
+      department.
+    qualify_fields: [numberofemployees, jobtitle]
+    similarity: [role_family, industry, employee_band, seniority]
+    send_as: account_manager
+    angles: [internal_intro_ask, use_case_spotlight, peer_proof]
+    guardrails:
+      - Ask the existing contact for an intro; never cold-email the other department.
+    cooldown_days: 45

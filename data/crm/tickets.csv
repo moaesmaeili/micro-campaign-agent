@@ -1,0 +1,1809 @@
+hs_object_id,associatedcompanyid,subject,category,hs_ticket_priority,createdate,hs_pipeline_stage
+200000,10001,Invoice question,billing,MEDIUM,2026-11-01,closed
+200001,10003,Queries timing out,performance,MEDIUM,2026-09-12,closed
+200002,10006,Help connecting our warehouse,how_to,LOW,2026-10-01,open
+200003,10009,Salesforce sync stopped,integration,LOW,2026-11-06,closed
+200004,10012,How do I set up alerts?,how_to,HIGH,2026-06-27,closed
+200005,10014,API rate limit errors,integration,MEDIUM,2026-06-20,closed
+200006,10014,Help connecting our warehouse,how_to,LOW,2026-09-08,closed
+200007,10015,Export fails for large reports,bug,LOW,2026-10-11,closed
+200008,10019,Reports are slow,performance,LOW,2026-07-08,open
+200009,10023,Question about user permissions,how_to,LOW,2026-06-21,open
+200010,10025,Question about user permissions,how_to,LOW,2026-06-26,closed
+200011,10026,Question about user permissions,how_to,MEDIUM,2026-11-13,closed
+200012,10029,Invoice question,billing,LOW,2026-11-03,closed
+200013,10029,Update billing contact,billing,MEDIUM,2026-10-26,closed
+200014,10029,Sync error with data source,bug,LOW,2026-11-04,closed
+200015,10030,Question about user permissions,how_to,MEDIUM,2026-07-31,closed
+200016,10031,Salesforce sync stopped,integration,LOW,2026-08-19,closed
+200017,10031,Salesforce sync stopped,integration,LOW,2026-08-21,closed
+200018,10034,Update billing contact,billing,LOW,2026-06-29,closed
+200019,10034,Salesforce sync stopped,integration,LOW,2026-10-16,closed
+200020,10034,Question about user permissions,how_to,MEDIUM,2026-07-31,closed
+200021,10040,Queries timing out,performance,LOW,2026-07-08,closed
+200022,10042,Invoice question,billing,HIGH,2026-08-08,open
+200023,10045,Reports are slow,performance,LOW,2026-09-29,closed
+200024,10045,Help connecting our warehouse,how_to,LOW,2026-09-21,closed
+200025,10048,Sync error with data source,bug,MEDIUM,2026-07-13,closed
+200026,10048,Export fails for large reports,bug,LOW,2026-06-28,closed
+200027,10049,Salesforce sync stopped,integration,HIGH,2026-10-31,open
+200028,10050,Sync error with data source,bug,LOW,2026-11-24,open
+200029,10050,Export fails for large reports,bug,HIGH,2026-09-10,closed
+200030,10050,Sync error with data source,bug,MEDIUM,2026-09-25,closed
+200031,10050,Dashboard not loading,bug,HIGH,2026-11-20,open
+200032,10050,Reports are slow,performance,HIGH,2026-11-28,open
+200033,10052,API rate limit errors,integration,HIGH,2026-10-17,closed
+200034,10052,API rate limit errors,integration,MEDIUM,2026-08-13,closed
+200035,10052,API rate limit errors,integration,MEDIUM,2026-08-30,closed
+200036,10052,API rate limit errors,integration,LOW,2026-11-08,closed
+200037,10053,API rate limit errors,integration,MEDIUM,2026-10-15,closed
+200038,10054,Question about user permissions,how_to,HIGH,2026-07-14,closed
+200039,10055,Reports are slow,performance,MEDIUM,2026-10-30,open
+200040,10056,Question about user permissions,how_to,MEDIUM,2026-08-06,closed
+200041,10056,Reports are slow,performance,LOW,2026-11-04,closed
+200042,10057,Sync error with data source,bug,LOW,2026-10-28,closed
+200043,10058,Salesforce sync stopped,integration,LOW,2026-08-18,closed
+200044,10058,Export fails for large reports,bug,LOW,2026-09-21,open
+200045,10059,Reports are slow,performance,MEDIUM,2026-11-23,open
+200046,10061,API rate limit errors,integration,LOW,2026-09-13,closed
+200047,10062,Update billing contact,billing,LOW,2026-08-05,closed
+200048,10063,Sync error with data source,bug,HIGH,2026-07-25,closed
+200049,10064,Invoice question,billing,LOW,2026-06-28,closed
+200050,10066,Question about user permissions,how_to,LOW,2026-08-10,closed
+200051,10066,Reports are slow,performance,LOW,2026-08-23,closed
+200052,10066,Sync error with data source,bug,LOW,2026-11-22,open
+200053,10068,API rate limit errors,integration,LOW,2026-11-16,closed
+200054,10069,How do I set up alerts?,how_to,LOW,2026-10-18,closed
+200055,10071,Question about user permissions,how_to,LOW,2026-07-29,closed
+200056,10073,Help connecting our warehouse,how_to,LOW,2026-08-06,closed
+200057,10074,Help connecting our warehouse,how_to,MEDIUM,2026-06-05,closed
+200058,10075,API rate limit errors,integration,MEDIUM,2026-10-09,open
+200059,10076,Salesforce sync stopped,integration,LOW,2026-10-22,closed
+200060,10077,Help connecting our warehouse,how_to,HIGH,2026-09-18,closed
+200061,10080,Queries timing out,performance,MEDIUM,2026-08-29,closed
+200062,10082,Dashboard not loading,bug,LOW,2026-07-06,closed
+200063,10082,Dashboard not loading,bug,MEDIUM,2026-06-20,closed
+200064,10083,Reports are slow,performance,MEDIUM,2026-09-24,closed
+200065,10083,Update billing contact,billing,MEDIUM,2026-07-24,open
+200066,10083,Queries timing out,performance,LOW,2026-08-19,closed
+200067,10083,Update billing contact,billing,MEDIUM,2026-09-12,closed
+200068,10084,Dashboard not loading,bug,LOW,2026-10-10,closed
+200069,10084,Update billing contact,billing,LOW,2026-07-29,closed
+200070,10084,Update billing contact,billing,MEDIUM,2026-07-11,closed
+200071,10086,Queries timing out,performance,LOW,2026-10-05,closed
+200072,10087,Sync error with data source,bug,MEDIUM,2026-09-21,closed
+200073,10087,Question about user permissions,how_to,MEDIUM,2026-10-14,closed
+200074,10089,Invoice question,billing,MEDIUM,2026-09-09,closed
+200075,10090,Queries timing out,performance,LOW,2026-11-15,closed
+200076,10090,Salesforce sync stopped,integration,LOW,2026-06-19,closed
+200077,10092,Salesforce sync stopped,integration,MEDIUM,2026-08-03,closed
+200078,10094,Dashboard not loading,bug,LOW,2026-10-07,closed
+200079,10097,Reports are slow,performance,HIGH,2026-10-04,open
+200080,10099,Help connecting our warehouse,how_to,LOW,2026-08-17,closed
+200081,10100,Export fails for large reports,bug,MEDIUM,2026-08-24,closed
+200082,10101,Update billing contact,billing,LOW,2026-06-22,closed
+200083,10101,Sync error with data source,bug,LOW,2026-08-12,open
+200084,10101,Dashboard not loading,bug,LOW,2026-09-05,closed
+200085,10102,Export fails for large reports,bug,HIGH,2026-09-07,closed
+200086,10103,Update billing contact,billing,MEDIUM,2026-09-27,closed
+200087,10105,Update billing contact,billing,MEDIUM,2026-06-27,closed
+200088,10106,Queries timing out,performance,LOW,2026-09-19,closed
+200089,10107,Help connecting our warehouse,how_to,MEDIUM,2026-08-17,closed
+200090,10107,Sync error with data source,bug,LOW,2026-09-15,closed
+200091,10108,Invoice question,billing,LOW,2026-07-14,closed
+200092,10108,API rate limit errors,integration,HIGH,2026-06-24,closed
+200093,10109,API rate limit errors,integration,HIGH,2026-09-13,closed
+200094,10112,Sync error with data source,bug,LOW,2026-08-04,open
+200095,10112,Salesforce sync stopped,integration,LOW,2026-08-02,closed
+200096,10115,Export fails for large reports,bug,MEDIUM,2026-08-13,closed
+200097,10116,Update billing contact,billing,MEDIUM,2026-08-13,closed
+200098,10117,API rate limit errors,integration,MEDIUM,2026-10-14,closed
+200099,10120,Reports are slow,performance,LOW,2026-11-19,open
+200100,10120,Dashboard not loading,bug,LOW,2026-07-21,closed
+200101,10121,Reports are slow,performance,HIGH,2026-11-02,closed
+200102,10121,Reports are slow,performance,MEDIUM,2026-06-25,closed
+200103,10121,Help connecting our warehouse,how_to,MEDIUM,2026-10-26,open
+200104,10122,Reports are slow,performance,MEDIUM,2026-07-15,closed
+200105,10123,Salesforce sync stopped,integration,LOW,2026-06-14,closed
+200106,10123,Queries timing out,performance,LOW,2026-08-09,closed
+200107,10124,Export fails for large reports,bug,LOW,2026-08-28,closed
+200108,10125,Export fails for large reports,bug,MEDIUM,2026-11-30,open
+200109,10127,Reports are slow,performance,LOW,2026-11-10,closed
+200110,10131,Invoice question,billing,HIGH,2026-09-19,closed
+200111,10131,Salesforce sync stopped,integration,LOW,2026-11-14,closed
+200112,10131,Update billing contact,billing,MEDIUM,2026-06-08,closed
+200113,10133,Update billing contact,billing,MEDIUM,2026-11-23,open
+200114,10133,Salesforce sync stopped,integration,LOW,2026-08-27,open
+200115,10136,Invoice question,billing,LOW,2026-07-29,closed
+200116,10136,Dashboard not loading,bug,MEDIUM,2026-10-31,closed
+200117,10146,Salesforce sync stopped,integration,LOW,2026-11-07,closed
+200118,10147,Reports are slow,performance,LOW,2026-07-22,closed
+200119,10147,Invoice question,billing,LOW,2026-06-17,closed
+200120,10147,Invoice question,billing,LOW,2026-09-18,closed
+200121,10150,API rate limit errors,integration,MEDIUM,2026-09-23,closed
+200122,10151,Queries timing out,performance,HIGH,2026-10-17,closed
+200123,10151,Help connecting our warehouse,how_to,LOW,2026-07-28,open
+200124,10151,Sync error with data source,bug,LOW,2026-10-16,closed
+200125,10153,Dashboard not loading,bug,LOW,2026-11-10,open
+200126,10153,API rate limit errors,integration,LOW,2026-09-14,closed
+200127,10156,Dashboard not loading,bug,LOW,2026-07-24,open
+200128,10157,Question about user permissions,how_to,MEDIUM,2026-10-20,closed
+200129,10161,Salesforce sync stopped,integration,LOW,2026-08-18,open
+200130,10162,How do I set up alerts?,how_to,LOW,2026-08-21,closed
+200131,10163,How do I set up alerts?,how_to,LOW,2026-06-13,closed
+200132,10164,Salesforce sync stopped,integration,LOW,2026-11-28,open
+200133,10164,Sync error with data source,bug,LOW,2026-06-18,closed
+200134,10164,Dashboard not loading,bug,HIGH,2026-11-30,open
+200135,10164,Reports are slow,performance,MEDIUM,2026-11-07,closed
+200136,10164,Dashboard not loading,bug,MEDIUM,2026-09-18,closed
+200137,10164,Export fails for large reports,bug,MEDIUM,2026-11-18,open
+200138,10164,Salesforce sync stopped,integration,MEDIUM,2026-10-02,closed
+200139,10165,Queries timing out,performance,LOW,2026-11-05,open
+200140,10167,Question about user permissions,how_to,HIGH,2026-08-25,closed
+200141,10170,API rate limit errors,integration,MEDIUM,2026-07-21,closed
+200142,10172,API rate limit errors,integration,LOW,2026-06-28,closed
+200143,10172,How do I set up alerts?,how_to,HIGH,2026-06-16,closed
+200144,10173,Salesforce sync stopped,integration,HIGH,2026-10-03,closed
+200145,10174,Question about user permissions,how_to,MEDIUM,2026-11-29,open
+200146,10174,Queries timing out,performance,LOW,2026-10-14,closed
+200147,10175,Queries timing out,performance,MEDIUM,2026-11-01,closed
+200148,10176,Reports are slow,performance,LOW,2026-07-14,open
+200149,10176,Export fails for large reports,bug,MEDIUM,2026-10-10,closed
+200150,10177,Invoice question,billing,MEDIUM,2026-09-14,closed
+200151,10178,Help connecting our warehouse,how_to,LOW,2026-10-04,closed
+200152,10178,How do I set up alerts?,how_to,MEDIUM,2026-08-30,open
+200153,10179,Question about user permissions,how_to,MEDIUM,2026-07-29,closed
+200154,10180,API rate limit errors,integration,MEDIUM,2026-08-12,closed
+200155,10180,Reports are slow,performance,LOW,2026-07-25,closed
+200156,10181,API rate limit errors,integration,LOW,2026-10-27,closed
+200157,10181,Salesforce sync stopped,integration,HIGH,2026-10-17,closed
+200158,10183,Invoice question,billing,LOW,2026-11-22,open
+200159,10184,Help connecting our warehouse,how_to,MEDIUM,2026-10-31,closed
+200160,10186,Invoice question,billing,MEDIUM,2026-10-21,open
+200161,10186,Export fails for large reports,bug,MEDIUM,2026-06-20,closed
+200162,10186,Invoice question,billing,LOW,2026-11-18,open
+200163,10187,Queries timing out,performance,MEDIUM,2026-10-15,closed
+200164,10188,Salesforce sync stopped,integration,MEDIUM,2026-10-05,closed
+200165,10189,Dashboard not loading,bug,MEDIUM,2026-10-21,closed
+200166,10190,Help connecting our warehouse,how_to,LOW,2026-10-18,closed
+200167,10190,API rate limit errors,integration,LOW,2026-10-24,closed
+200168,10191,Queries timing out,performance,LOW,2026-10-26,closed
+200169,10191,How do I set up alerts?,how_to,LOW,2026-10-07,closed
+200170,10193,Update billing contact,billing,MEDIUM,2026-07-15,closed
+200171,10194,Update billing contact,billing,MEDIUM,2026-11-03,open
+200172,10196,Queries timing out,performance,HIGH,2026-11-08,closed
+200173,10200,Update billing contact,billing,LOW,2026-09-11,closed
+200174,10201,Salesforce sync stopped,integration,LOW,2026-07-29,open
+200175,10202,How do I set up alerts?,how_to,MEDIUM,2026-11-23,open
+200176,10202,Sync error with data source,bug,LOW,2026-08-10,closed
+200177,10203,Update billing contact,billing,LOW,2026-10-18,closed
+200178,10203,How do I set up alerts?,how_to,MEDIUM,2026-06-28,closed
+200179,10204,Queries timing out,performance,LOW,2026-09-20,closed
+200180,10205,Invoice question,billing,LOW,2026-07-10,closed
+200181,10205,Invoice question,billing,LOW,2026-09-05,closed
+200182,10206,Dashboard not loading,bug,HIGH,2026-11-10,closed
+200183,10206,Sync error with data source,bug,MEDIUM,2026-10-17,closed
+200184,10206,Salesforce sync stopped,integration,MEDIUM,2026-09-25,closed
+200185,10209,Update billing contact,billing,MEDIUM,2026-08-17,closed
+200186,10209,Help connecting our warehouse,how_to,MEDIUM,2026-07-08,closed
+200187,10212,Queries timing out,performance,LOW,2026-10-14,closed
+200188,10214,Question about user permissions,how_to,MEDIUM,2026-06-15,closed
+200189,10217,API rate limit errors,integration,MEDIUM,2026-10-09,closed
+200190,10217,Salesforce sync stopped,integration,HIGH,2026-10-15,closed
+200191,10217,Export fails for large reports,bug,MEDIUM,2026-10-04,closed
+200192,10217,Salesforce sync stopped,integration,HIGH,2026-11-02,closed
+200193,10217,API rate limit errors,integration,MEDIUM,2026-09-23,closed
+200194,10217,API rate limit errors,integration,MEDIUM,2026-11-05,closed
+200195,10217,Export fails for large reports,bug,HIGH,2026-11-28,open
+200196,10218,Export fails for large reports,bug,LOW,2026-06-06,closed
+200197,10219,Update billing contact,billing,LOW,2026-08-04,closed
+200198,10220,Queries timing out,performance,LOW,2026-09-27,closed
+200199,10220,API rate limit errors,integration,MEDIUM,2026-08-23,closed
+200200,10223,Dashboard not loading,bug,LOW,2026-07-15,closed
+200201,10223,Queries timing out,performance,HIGH,2026-09-13,closed
+200202,10223,Sync error with data source,bug,MEDIUM,2026-11-23,open
+200203,10223,Queries timing out,performance,MEDIUM,2026-09-10,closed
+200204,10223,Dashboard not loading,bug,HIGH,2026-09-13,closed
+200205,10223,API rate limit errors,integration,MEDIUM,2026-11-15,closed
+200206,10223,Queries timing out,performance,HIGH,2026-10-18,closed
+200207,10225,Invoice question,billing,MEDIUM,2026-11-26,open
+200208,10229,Update billing contact,billing,MEDIUM,2026-10-20,open
+200209,10230,Sync error with data source,bug,LOW,2026-08-18,closed
+200210,10230,Invoice question,billing,LOW,2026-11-13,closed
+200211,10230,Reports are slow,performance,MEDIUM,2026-10-12,closed
+200212,10232,Update billing contact,billing,LOW,2026-08-20,open
+200213,10233,Invoice question,billing,LOW,2026-11-24,open
+200214,10234,Help connecting our warehouse,how_to,LOW,2026-10-12,closed
+200215,10234,Salesforce sync stopped,integration,MEDIUM,2026-09-04,closed
+200216,10235,Dashboard not loading,bug,MEDIUM,2026-11-27,open
+200217,10236,Update billing contact,billing,LOW,2026-07-11,closed
+200218,10237,Salesforce sync stopped,integration,LOW,2026-11-25,open
+200219,10237,Export fails for large reports,bug,MEDIUM,2026-11-28,open
+200220,10239,Reports are slow,performance,LOW,2026-08-12,closed
+200221,10241,API rate limit errors,integration,LOW,2026-06-22,closed
+200222,10243,Sync error with data source,bug,LOW,2026-07-11,closed
+200223,10245,Queries timing out,performance,LOW,2026-08-14,open
+200224,10245,Invoice question,billing,MEDIUM,2026-11-08,closed
+200225,10246,Queries timing out,performance,MEDIUM,2026-11-11,closed
+200226,10250,Sync error with data source,bug,LOW,2026-09-21,closed
+200227,10251,API rate limit errors,integration,LOW,2026-06-24,closed
+200228,10254,Reports are slow,performance,MEDIUM,2026-09-15,open
+200229,10255,Sync error with data source,bug,LOW,2026-06-11,closed
+200230,10255,Question about user permissions,how_to,LOW,2026-07-11,open
+200231,10259,How do I set up alerts?,how_to,LOW,2026-07-14,closed
+200232,10265,API rate limit errors,integration,HIGH,2026-08-15,closed
+200233,10267,Sync error with data source,bug,MEDIUM,2026-09-30,open
+200234,10270,Sync error with data source,bug,LOW,2026-08-21,closed
+200235,10271,API rate limit errors,integration,LOW,2026-09-28,closed
+200236,10272,Export fails for large reports,bug,LOW,2026-09-18,closed
+200237,10275,Reports are slow,performance,LOW,2026-10-22,closed
+200238,10276,Question about user permissions,how_to,LOW,2026-09-14,closed
+200239,10278,Help connecting our warehouse,how_to,HIGH,2026-07-07,closed
+200240,10279,Queries timing out,performance,LOW,2026-06-27,closed
+200241,10282,API rate limit errors,integration,LOW,2026-09-17,closed
+200242,10283,API rate limit errors,integration,LOW,2026-11-14,closed
+200243,10287,Help connecting our warehouse,how_to,LOW,2026-10-24,closed
+200244,10287,Update billing contact,billing,LOW,2026-11-02,closed
+200245,10288,Sync error with data source,bug,MEDIUM,2026-09-30,open
+200246,10288,Salesforce sync stopped,integration,LOW,2026-06-17,closed
+200247,10288,Salesforce sync stopped,integration,MEDIUM,2026-07-26,closed
+200248,10290,Update billing contact,billing,MEDIUM,2026-09-14,closed
+200249,10298,Invoice question,billing,MEDIUM,2026-08-27,closed
+200250,10305,Question about user permissions,how_to,MEDIUM,2026-09-09,closed
+200251,10305,Invoice question,billing,LOW,2026-11-08,closed
+200252,10306,Queries timing out,performance,MEDIUM,2026-08-07,closed
+200253,10307,API rate limit errors,integration,MEDIUM,2026-07-20,closed
+200254,10307,Queries timing out,performance,LOW,2026-11-10,closed
+200255,10308,Dashboard not loading,bug,LOW,2026-08-29,closed
+200256,10308,Sync error with data source,bug,MEDIUM,2026-11-09,open
+200257,10308,Queries timing out,performance,MEDIUM,2026-10-24,closed
+200258,10308,Sync error with data source,bug,MEDIUM,2026-09-07,open
+200259,10308,Queries timing out,performance,HIGH,2026-11-25,open
+200260,10308,Salesforce sync stopped,integration,MEDIUM,2026-10-20,closed
+200261,10308,Reports are slow,performance,HIGH,2026-10-12,open
+200262,10309,Queries timing out,performance,HIGH,2026-08-03,closed
+200263,10312,Help connecting our warehouse,how_to,LOW,2026-08-12,closed
+200264,10313,Export fails for large reports,bug,MEDIUM,2026-07-05,open
+200265,10315,Sync error with data source,bug,MEDIUM,2026-07-02,closed
+200266,10316,Invoice question,billing,LOW,2026-11-16,closed
+200267,10319,Queries timing out,performance,MEDIUM,2026-06-11,closed
+200268,10319,API rate limit errors,integration,LOW,2026-08-28,closed
+200269,10320,Reports are slow,performance,LOW,2026-11-20,open
+200270,10321,Help connecting our warehouse,how_to,MEDIUM,2026-06-26,closed
+200271,10321,Sync error with data source,bug,LOW,2026-07-01,closed
+200272,10322,Invoice question,billing,LOW,2026-07-28,closed
+200273,10323,Dashboard not loading,bug,LOW,2026-09-17,closed
+200274,10323,Queries timing out,performance,MEDIUM,2026-12-01,open
+200275,10327,How do I set up alerts?,how_to,LOW,2026-08-11,closed
+200276,10328,Export fails for large reports,bug,LOW,2026-08-17,closed
+200277,10328,Salesforce sync stopped,integration,MEDIUM,2026-06-17,closed
+200278,10329,Reports are slow,performance,LOW,2026-06-07,closed
+200279,10332,Update billing contact,billing,LOW,2026-08-11,closed
+200280,10333,Update billing contact,billing,LOW,2026-06-17,closed
+200281,10333,Invoice question,billing,LOW,2026-10-29,closed
+200282,10333,Queries timing out,performance,LOW,2026-10-12,closed
+200283,10335,Reports are slow,performance,LOW,2026-07-16,closed
+200284,10337,How do I set up alerts?,how_to,HIGH,2026-06-25,open
+200285,10337,Invoice question,billing,MEDIUM,2026-09-09,closed
+200286,10338,API rate limit errors,integration,LOW,2026-06-09,closed
+200287,10339,Reports are slow,performance,LOW,2026-11-16,open
+200288,10340,Salesforce sync stopped,integration,LOW,2026-11-09,closed
+200289,10341,API rate limit errors,integration,HIGH,2026-08-27,closed
+200290,10343,Sync error with data source,bug,MEDIUM,2026-11-21,open
+200291,10345,Help connecting our warehouse,how_to,MEDIUM,2026-06-12,closed
+200292,10347,Queries timing out,performance,LOW,2026-10-05,closed
+200293,10348,Salesforce sync stopped,integration,LOW,2026-08-17,closed
+200294,10348,Reports are slow,performance,LOW,2026-11-04,closed
+200295,10349,Question about user permissions,how_to,LOW,2026-10-28,open
+200296,10350,Help connecting our warehouse,how_to,LOW,2026-06-15,closed
+200297,10356,Sync error with data source,bug,MEDIUM,2026-08-08,closed
+200298,10357,Help connecting our warehouse,how_to,MEDIUM,2026-09-16,closed
+200299,10358,Salesforce sync stopped,integration,LOW,2026-07-04,closed
+200300,10360,Dashboard not loading,bug,MEDIUM,2026-08-27,open
+200301,10363,Export fails for large reports,bug,MEDIUM,2026-10-14,open
+200302,10363,API rate limit errors,integration,HIGH,2026-11-16,closed
+200303,10363,API rate limit errors,integration,HIGH,2026-09-11,open
+200304,10363,Reports are slow,performance,MEDIUM,2026-10-09,closed
+200305,10364,API rate limit errors,integration,LOW,2026-09-25,closed
+200306,10365,Question about user permissions,how_to,LOW,2026-08-10,closed
+200307,10366,Update billing contact,billing,MEDIUM,2026-08-28,closed
+200308,10367,Update billing contact,billing,LOW,2026-10-23,closed
+200309,10368,API rate limit errors,integration,LOW,2026-08-01,open
+200310,10368,Help connecting our warehouse,how_to,MEDIUM,2026-10-17,closed
+200311,10371,Reports are slow,performance,MEDIUM,2026-11-09,closed
+200312,10372,Queries timing out,performance,LOW,2026-08-14,closed
+200313,10372,Update billing contact,billing,MEDIUM,2026-07-28,closed
+200314,10373,Salesforce sync stopped,integration,LOW,2026-11-25,open
+200315,10373,How do I set up alerts?,how_to,MEDIUM,2026-09-05,closed
+200316,10373,Update billing contact,billing,HIGH,2026-06-26,closed
+200317,10376,Help connecting our warehouse,how_to,LOW,2026-08-14,closed
+200318,10379,Update billing contact,billing,MEDIUM,2026-07-19,closed
+200319,10381,Update billing contact,billing,MEDIUM,2026-07-28,closed
+200320,10381,Dashboard not loading,bug,LOW,2026-09-25,closed
+200321,10383,Question about user permissions,how_to,LOW,2026-08-12,closed
+200322,10384,Reports are slow,performance,MEDIUM,2026-09-08,closed
+200323,10385,Invoice question,billing,MEDIUM,2026-07-23,closed
+200324,10385,Salesforce sync stopped,integration,LOW,2026-08-25,closed
+200325,10385,Sync error with data source,bug,LOW,2026-10-18,open
+200326,10386,API rate limit errors,integration,LOW,2026-09-11,closed
+200327,10386,Sync error with data source,bug,MEDIUM,2026-10-01,open
+200328,10387,API rate limit errors,integration,HIGH,2026-07-22,closed
+200329,10388,Sync error with data source,bug,LOW,2026-11-14,closed
+200330,10388,Reports are slow,performance,LOW,2026-11-21,open
+200331,10390,How do I set up alerts?,how_to,MEDIUM,2026-08-02,closed
+200332,10393,Queries timing out,performance,HIGH,2026-09-27,closed
+200333,10395,Invoice question,billing,MEDIUM,2026-10-23,closed
+200334,10397,Reports are slow,performance,LOW,2026-11-17,open
+200335,10400,Dashboard not loading,bug,HIGH,2026-06-07,closed
+200336,10401,Update billing contact,billing,LOW,2026-09-23,open
+200337,10401,Dashboard not loading,bug,HIGH,2026-07-17,closed
+200338,10402,Salesforce sync stopped,integration,MEDIUM,2026-12-01,open
+200339,10404,Queries timing out,performance,MEDIUM,2026-09-12,closed
+200340,10405,Reports are slow,performance,MEDIUM,2026-11-26,open
+200341,10406,Export fails for large reports,bug,MEDIUM,2026-10-04,closed
+200342,10407,Salesforce sync stopped,integration,LOW,2026-09-26,closed
+200343,10409,Update billing contact,billing,MEDIUM,2026-11-02,closed
+200344,10410,API rate limit errors,integration,MEDIUM,2026-11-09,closed
+200345,10411,Help connecting our warehouse,how_to,HIGH,2026-07-06,closed
+200346,10412,Salesforce sync stopped,integration,LOW,2026-08-11,closed
+200347,10413,Invoice question,billing,MEDIUM,2026-10-11,open
+200348,10414,Help connecting our warehouse,how_to,LOW,2026-07-25,closed
+200349,10414,Dashboard not loading,bug,LOW,2026-11-07,closed
+200350,10415,API rate limit errors,integration,LOW,2026-06-14,closed
+200351,10415,Reports are slow,performance,LOW,2026-06-13,closed
+200352,10420,Salesforce sync stopped,integration,LOW,2026-09-09,open
+200353,10423,API rate limit errors,integration,MEDIUM,2026-06-08,closed
+200354,10423,Salesforce sync stopped,integration,LOW,2026-08-22,closed
+200355,10423,Queries timing out,performance,HIGH,2026-11-25,open
+200356,10423,Queries timing out,performance,HIGH,2026-10-01,closed
+200357,10423,Reports are slow,performance,HIGH,2026-11-02,closed
+200358,10423,Sync error with data source,bug,MEDIUM,2026-11-28,open
+200359,10423,Reports are slow,performance,HIGH,2026-09-09,closed
+200360,10423,Salesforce sync stopped,integration,HIGH,2026-11-03,closed
+200361,10427,Queries timing out,performance,MEDIUM,2026-06-08,closed
+200362,10427,Update billing contact,billing,MEDIUM,2026-11-04,closed
+200363,10428,API rate limit errors,integration,MEDIUM,2026-10-17,closed
+200364,10428,Update billing contact,billing,LOW,2026-11-09,closed
+200365,10432,Question about user permissions,how_to,MEDIUM,2026-10-29,closed
+200366,10434,Help connecting our warehouse,how_to,LOW,2026-09-23,closed
+200367,10435,Invoice question,billing,LOW,2026-11-02,closed
+200368,10436,Dashboard not loading,bug,MEDIUM,2026-09-19,closed
+200369,10436,Dashboard not loading,bug,MEDIUM,2026-07-20,closed
+200370,10437,Salesforce sync stopped,integration,LOW,2026-07-26,closed
+200371,10438,Sync error with data source,bug,LOW,2026-11-07,closed
+200372,10439,Queries timing out,performance,MEDIUM,2026-09-21,open
+200373,10439,How do I set up alerts?,how_to,LOW,2026-10-24,closed
+200374,10439,Queries timing out,performance,LOW,2026-08-05,closed
+200375,10439,Salesforce sync stopped,integration,HIGH,2026-10-28,closed
+200376,10439,Sync error with data source,bug,MEDIUM,2026-11-20,open
+200377,10439,Salesforce sync stopped,integration,MEDIUM,2026-10-03,closed
+200378,10439,Sync error with data source,bug,HIGH,2026-09-22,closed
+200379,10439,Salesforce sync stopped,integration,MEDIUM,2026-09-07,closed
+200380,10440,Reports are slow,performance,HIGH,2026-09-18,closed
+200381,10440,Sync error with data source,bug,LOW,2026-06-09,open
+200382,10440,Invoice question,billing,LOW,2026-11-01,closed
+200383,10441,Queries timing out,performance,MEDIUM,2026-07-14,closed
+200384,10442,Queries timing out,performance,MEDIUM,2026-06-08,closed
+200385,10442,Update billing contact,billing,HIGH,2026-08-05,closed
+200386,10443,Reports are slow,performance,MEDIUM,2026-10-25,open
+200387,10443,Salesforce sync stopped,integration,HIGH,2026-10-10,closed
+200388,10443,Sync error with data source,bug,MEDIUM,2026-10-14,closed
+200389,10443,Reports are slow,performance,MEDIUM,2026-11-21,open
+200390,10443,Queries timing out,performance,HIGH,2026-10-01,closed
+200391,10445,Invoice question,billing,MEDIUM,2026-07-31,closed
+200392,10446,Export fails for large reports,bug,MEDIUM,2026-07-27,closed
+200393,10447,How do I set up alerts?,how_to,LOW,2026-10-12,closed
+200394,10447,Dashboard not loading,bug,LOW,2026-11-27,open
+200395,10449,How do I set up alerts?,how_to,MEDIUM,2026-10-09,closed
+200396,10450,Reports are slow,performance,LOW,2026-09-16,closed
+200397,10450,Invoice question,billing,MEDIUM,2026-07-03,closed
+200398,10457,Update billing contact,billing,MEDIUM,2026-10-15,closed
+200399,10459,Export fails for large reports,bug,MEDIUM,2026-09-30,closed
+200400,10460,Update billing contact,billing,LOW,2026-07-04,closed
+200401,10462,How do I set up alerts?,how_to,LOW,2026-10-17,closed
+200402,10464,Sync error with data source,bug,LOW,2026-11-14,closed
+200403,10465,Dashboard not loading,bug,HIGH,2026-11-12,closed
+200404,10465,Reports are slow,performance,MEDIUM,2026-10-03,open
+200405,10465,Reports are slow,performance,HIGH,2026-10-20,closed
+200406,10465,Reports are slow,performance,MEDIUM,2026-09-28,closed
+200407,10465,Dashboard not loading,bug,HIGH,2026-10-12,open
+200408,10465,API rate limit errors,integration,MEDIUM,2026-10-30,closed
+200409,10467,Help connecting our warehouse,how_to,LOW,2026-10-01,closed
+200410,10470,Reports are slow,performance,MEDIUM,2026-06-22,open
+200411,10471,Update billing contact,billing,LOW,2026-09-17,closed
+200412,10476,Reports are slow,performance,MEDIUM,2026-10-28,open
+200413,10477,Update billing contact,billing,LOW,2026-09-28,closed
+200414,10478,Salesforce sync stopped,integration,MEDIUM,2026-10-07,closed
+200415,10479,Export fails for large reports,bug,LOW,2026-07-07,closed
+200416,10480,Queries timing out,performance,MEDIUM,2026-08-26,closed
+200417,10481,Question about user permissions,how_to,LOW,2026-09-01,closed
+200418,10483,Queries timing out,performance,LOW,2026-10-06,closed
+200419,10484,Invoice question,billing,MEDIUM,2026-10-12,closed
+200420,10486,API rate limit errors,integration,LOW,2026-10-05,closed
+200421,10488,Export fails for large reports,bug,LOW,2026-09-12,closed
+200422,10490,Question about user permissions,how_to,MEDIUM,2026-07-09,open
+200423,10490,Dashboard not loading,bug,LOW,2026-07-23,closed
+200424,10490,Invoice question,billing,LOW,2026-09-16,closed
+200425,10492,Export fails for large reports,bug,LOW,2026-09-25,closed
+200426,10493,Export fails for large reports,bug,MEDIUM,2026-08-28,closed
+200427,10493,Salesforce sync stopped,integration,MEDIUM,2026-11-19,open
+200428,10494,Update billing contact,billing,MEDIUM,2026-09-30,closed
+200429,10496,How do I set up alerts?,how_to,LOW,2026-08-21,open
+200430,10497,Update billing contact,billing,LOW,2026-10-05,closed
+200431,10497,Update billing contact,billing,MEDIUM,2026-11-19,open
+200432,10497,Queries timing out,performance,MEDIUM,2026-07-07,closed
+200433,10499,Help connecting our warehouse,how_to,LOW,2026-08-23,closed
+200434,10500,API rate limit errors,integration,MEDIUM,2026-06-13,closed
+200435,10500,Export fails for large reports,bug,MEDIUM,2026-07-11,closed
+200436,10504,Update billing contact,billing,MEDIUM,2026-09-03,closed
+200437,10505,Export fails for large reports,bug,MEDIUM,2026-10-29,closed
+200438,10505,Question about user permissions,how_to,MEDIUM,2026-11-30,open
+200439,10506,Sync error with data source,bug,LOW,2026-06-25,closed
+200440,10506,Reports are slow,performance,HIGH,2026-07-07,closed
+200441,10506,Export fails for large reports,bug,HIGH,2026-10-06,open
+200442,10506,Dashboard not loading,bug,HIGH,2026-10-13,closed
+200443,10506,Reports are slow,performance,HIGH,2026-10-19,closed
+200444,10509,Question about user permissions,how_to,MEDIUM,2026-06-23,closed
+200445,10510,Salesforce sync stopped,integration,LOW,2026-07-11,closed
+200446,10510,Reports are slow,performance,LOW,2026-11-06,closed
+200447,10511,Help connecting our warehouse,how_to,MEDIUM,2026-07-26,closed
+200448,10511,Invoice question,billing,HIGH,2026-07-22,closed
+200449,10513,Question about user permissions,how_to,MEDIUM,2026-11-23,open
+200450,10514,Salesforce sync stopped,integration,MEDIUM,2026-11-05,closed
+200451,10516,Help connecting our warehouse,how_to,LOW,2026-08-27,closed
+200452,10517,Reports are slow,performance,MEDIUM,2026-08-16,closed
+200453,10518,Salesforce sync stopped,integration,LOW,2026-06-13,closed
+200454,10521,Sync error with data source,bug,LOW,2026-07-21,closed
+200455,10521,API rate limit errors,integration,LOW,2026-08-17,closed
+200456,10521,Sync error with data source,bug,HIGH,2026-07-22,closed
+200457,10523,Invoice question,billing,LOW,2026-09-12,closed
+200458,10524,Salesforce sync stopped,integration,LOW,2026-07-29,closed
+200459,10525,Salesforce sync stopped,integration,MEDIUM,2026-11-21,open
+200460,10526,Dashboard not loading,bug,LOW,2026-06-07,closed
+200461,10526,API rate limit errors,integration,LOW,2026-09-25,closed
+200462,10527,API rate limit errors,integration,LOW,2026-10-23,closed
+200463,10528,Update billing contact,billing,MEDIUM,2026-09-09,open
+200464,10531,Question about user permissions,how_to,LOW,2026-09-05,closed
+200465,10531,API rate limit errors,integration,MEDIUM,2026-11-09,open
+200466,10531,Salesforce sync stopped,integration,MEDIUM,2026-09-07,closed
+200467,10531,Export fails for large reports,bug,MEDIUM,2026-10-01,closed
+200468,10531,Dashboard not loading,bug,HIGH,2026-11-07,closed
+200469,10531,Sync error with data source,bug,MEDIUM,2026-11-29,open
+200470,10534,Salesforce sync stopped,integration,LOW,2026-07-04,open
+200471,10535,Sync error with data source,bug,LOW,2026-09-11,closed
+200472,10536,Question about user permissions,how_to,MEDIUM,2026-09-25,closed
+200473,10536,Dashboard not loading,bug,LOW,2026-10-08,closed
+200474,10536,Question about user permissions,how_to,LOW,2026-06-17,open
+200475,10538,API rate limit errors,integration,LOW,2026-10-18,closed
+200476,10538,Help connecting our warehouse,how_to,MEDIUM,2026-11-06,closed
+200477,10538,How do I set up alerts?,how_to,MEDIUM,2026-10-27,closed
+200478,10539,Queries timing out,performance,MEDIUM,2026-08-25,closed
+200479,10540,Sync error with data source,bug,LOW,2026-08-10,open
+200480,10540,Salesforce sync stopped,integration,MEDIUM,2026-06-29,closed
+200481,10540,API rate limit errors,integration,LOW,2026-06-23,closed
+200482,10546,Invoice question,billing,MEDIUM,2026-08-28,closed
+200483,10547,Salesforce sync stopped,integration,LOW,2026-10-06,closed
+200484,10548,Question about user permissions,how_to,LOW,2026-11-05,closed
+200485,10549,Update billing contact,billing,LOW,2026-08-08,closed
+200486,10550,Dashboard not loading,bug,LOW,2026-07-22,closed
+200487,10550,API rate limit errors,integration,LOW,2026-10-27,closed
+200488,10552,Salesforce sync stopped,integration,MEDIUM,2026-09-25,closed
+200489,10554,Sync error with data source,bug,LOW,2026-10-24,closed
+200490,10555,Reports are slow,performance,MEDIUM,2026-10-05,open
+200491,10555,Sync error with data source,bug,MEDIUM,2026-07-24,closed
+200492,10556,Queries timing out,performance,MEDIUM,2026-06-28,closed
+200493,10556,API rate limit errors,integration,LOW,2026-11-15,closed
+200494,10556,Question about user permissions,how_to,LOW,2026-10-14,open
+200495,10557,Sync error with data source,bug,MEDIUM,2026-07-22,open
+200496,10558,API rate limit errors,integration,HIGH,2026-10-27,closed
+200497,10559,Export fails for large reports,bug,LOW,2026-07-07,open
+200498,10563,Reports are slow,performance,MEDIUM,2026-06-05,closed
+200499,10565,Update billing contact,billing,MEDIUM,2026-10-15,closed
+200500,10566,Reports are slow,performance,MEDIUM,2026-09-09,closed
+200501,10567,Help connecting our warehouse,how_to,MEDIUM,2026-07-13,open
+200502,10568,Dashboard not loading,bug,MEDIUM,2026-06-16,closed
+200503,10568,How do I set up alerts?,how_to,MEDIUM,2026-09-20,closed
+200504,10568,API rate limit errors,integration,LOW,2026-08-15,closed
+200505,10572,Export fails for large reports,bug,LOW,2026-08-15,closed
+200506,10574,Sync error with data source,bug,LOW,2026-09-10,closed
+200507,10574,Question about user permissions,how_to,LOW,2026-07-01,closed
+200508,10577,Sync error with data source,bug,MEDIUM,2026-09-17,closed
+200509,10577,Export fails for large reports,bug,LOW,2026-06-26,closed
+200510,10577,Question about user permissions,how_to,MEDIUM,2026-08-17,closed
+200511,10578,Reports are slow,performance,MEDIUM,2026-10-30,closed
+200512,10578,Queries timing out,performance,MEDIUM,2026-10-19,closed
+200513,10578,Export fails for large reports,bug,HIGH,2026-10-28,open
+200514,10581,Update billing contact,billing,LOW,2026-07-08,open
+200515,10582,Sync error with data source,bug,HIGH,2026-07-28,closed
+200516,10582,Help connecting our warehouse,how_to,LOW,2026-10-21,closed
+200517,10582,Reports are slow,performance,HIGH,2026-10-12,closed
+200518,10582,API rate limit errors,integration,LOW,2026-07-24,closed
+200519,10584,Reports are slow,performance,MEDIUM,2026-07-27,closed
+200520,10585,Question about user permissions,how_to,LOW,2026-11-23,open
+200521,10585,Salesforce sync stopped,integration,HIGH,2026-06-18,closed
+200522,10585,Export fails for large reports,bug,MEDIUM,2026-08-16,closed
+200523,10585,Sync error with data source,bug,MEDIUM,2026-10-27,closed
+200524,10586,Help connecting our warehouse,how_to,MEDIUM,2026-11-11,closed
+200525,10587,Sync error with data source,bug,LOW,2026-07-06,closed
+200526,10591,Export fails for large reports,bug,MEDIUM,2026-08-08,open
+200527,10594,Reports are slow,performance,LOW,2026-10-27,closed
+200528,10595,Queries timing out,performance,LOW,2026-11-05,closed
+200529,10596,Dashboard not loading,bug,LOW,2026-10-22,closed
+200530,10596,Export fails for large reports,bug,HIGH,2026-10-18,open
+200531,10597,Queries timing out,performance,MEDIUM,2026-06-23,closed
+200532,10603,Help connecting our warehouse,how_to,LOW,2026-06-23,closed
+200533,10604,Update billing contact,billing,LOW,2026-10-09,closed
+200534,10605,Salesforce sync stopped,integration,LOW,2026-11-11,open
+200535,10606,Salesforce sync stopped,integration,LOW,2026-07-03,closed
+200536,10607,Reports are slow,performance,MEDIUM,2026-11-05,open
+200537,10609,Help connecting our warehouse,how_to,LOW,2026-09-21,closed
+200538,10610,Salesforce sync stopped,integration,MEDIUM,2026-10-18,closed
+200539,10613,Invoice question,billing,HIGH,2026-11-18,open
+200540,10613,Queries timing out,performance,LOW,2026-06-05,closed
+200541,10614,Dashboard not loading,bug,LOW,2026-08-16,closed
+200542,10614,Queries timing out,performance,MEDIUM,2026-11-07,closed
+200543,10615,Reports are slow,performance,MEDIUM,2026-08-06,closed
+200544,10615,Queries timing out,performance,MEDIUM,2026-08-07,closed
+200545,10616,Help connecting our warehouse,how_to,LOW,2026-09-27,closed
+200546,10618,Dashboard not loading,bug,MEDIUM,2026-11-02,closed
+200547,10619,Salesforce sync stopped,integration,LOW,2026-11-07,closed
+200548,10619,Salesforce sync stopped,integration,LOW,2026-11-27,open
+200549,10620,Export fails for large reports,bug,MEDIUM,2026-09-21,closed
+200550,10620,Help connecting our warehouse,how_to,MEDIUM,2026-06-18,closed
+200551,10620,Sync error with data source,bug,LOW,2026-11-13,closed
+200552,10621,Queries timing out,performance,LOW,2026-11-09,closed
+200553,10621,Export fails for large reports,bug,MEDIUM,2026-11-17,open
+200554,10622,Queries timing out,performance,LOW,2026-07-05,closed
+200555,10622,Salesforce sync stopped,integration,LOW,2026-09-16,closed
+200556,10622,Export fails for large reports,bug,HIGH,2026-06-13,closed
+200557,10622,Dashboard not loading,bug,LOW,2026-06-26,closed
+200558,10624,How do I set up alerts?,how_to,LOW,2026-10-06,closed
+200559,10625,Dashboard not loading,bug,LOW,2026-08-23,open
+200560,10625,Export fails for large reports,bug,MEDIUM,2026-07-10,closed
+200561,10628,API rate limit errors,integration,HIGH,2026-11-28,open
+200562,10629,Invoice question,billing,LOW,2026-06-15,closed
+200563,10630,Help connecting our warehouse,how_to,MEDIUM,2026-08-12,open
+200564,10633,Export fails for large reports,bug,LOW,2026-11-05,closed
+200565,10634,API rate limit errors,integration,HIGH,2026-09-06,open
+200566,10638,Dashboard not loading,bug,LOW,2026-11-24,open
+200567,10641,Help connecting our warehouse,how_to,HIGH,2026-10-13,closed
+200568,10641,Update billing contact,billing,LOW,2026-11-20,open
+200569,10642,Reports are slow,performance,LOW,2026-08-16,closed
+200570,10643,Invoice question,billing,LOW,2026-10-14,open
+200571,10643,Queries timing out,performance,MEDIUM,2026-11-06,open
+200572,10643,Salesforce sync stopped,integration,HIGH,2026-11-17,open
+200573,10643,Salesforce sync stopped,integration,HIGH,2026-09-10,closed
+200574,10643,Queries timing out,performance,MEDIUM,2026-11-01,closed
+200575,10643,Queries timing out,performance,HIGH,2026-11-17,open
+200576,10643,Reports are slow,performance,MEDIUM,2026-10-05,closed
+200577,10644,Question about user permissions,how_to,MEDIUM,2026-10-02,closed
+200578,10645,How do I set up alerts?,how_to,LOW,2026-09-22,closed
+200579,10647,Question about user permissions,how_to,MEDIUM,2026-10-04,open
+200580,10647,Dashboard not loading,bug,LOW,2026-09-15,closed
+200581,10649,Reports are slow,performance,LOW,2026-08-28,closed
+200582,10649,Invoice question,billing,MEDIUM,2026-06-13,closed
+200583,10655,Update billing contact,billing,LOW,2026-09-29,closed
+200584,10656,Help connecting our warehouse,how_to,LOW,2026-08-15,open
+200585,10656,API rate limit errors,integration,MEDIUM,2026-06-07,closed
+200586,10657,Help connecting our warehouse,how_to,HIGH,2026-08-04,closed
+200587,10657,Help connecting our warehouse,how_to,HIGH,2026-10-14,closed
+200588,10658,Sync error with data source,bug,MEDIUM,2026-09-13,closed
+200589,10659,Sync error with data source,bug,LOW,2026-08-20,closed
+200590,10663,Export fails for large reports,bug,HIGH,2026-08-25,closed
+200591,10663,How do I set up alerts?,how_to,LOW,2026-07-26,closed
+200592,10664,Queries timing out,performance,MEDIUM,2026-11-01,closed
+200593,10667,Salesforce sync stopped,integration,LOW,2026-08-13,closed
+200594,10667,Queries timing out,performance,HIGH,2026-10-09,closed
+200595,10667,Salesforce sync stopped,integration,MEDIUM,2026-10-31,open
+200596,10667,Dashboard not loading,bug,HIGH,2026-10-07,closed
+200597,10667,Reports are slow,performance,MEDIUM,2026-11-26,open
+200598,10667,Salesforce sync stopped,integration,HIGH,2026-09-15,closed
+200599,10668,Salesforce sync stopped,integration,LOW,2026-11-24,open
+200600,10670,Sync error with data source,bug,MEDIUM,2026-06-10,closed
+200601,10670,Reports are slow,performance,MEDIUM,2026-09-11,open
+200602,10671,Queries timing out,performance,MEDIUM,2026-10-21,open
+200603,10672,Update billing contact,billing,HIGH,2026-09-05,closed
+200604,10672,Queries timing out,performance,MEDIUM,2026-06-19,closed
+200605,10675,Dashboard not loading,bug,LOW,2026-07-09,closed
+200606,10675,API rate limit errors,integration,HIGH,2026-09-11,closed
+200607,10676,Invoice question,billing,LOW,2026-10-04,closed
+200608,10676,Salesforce sync stopped,integration,LOW,2026-11-14,closed
+200609,10677,Export fails for large reports,bug,MEDIUM,2026-06-21,closed
+200610,10677,Salesforce sync stopped,integration,HIGH,2026-06-29,closed
+200611,10678,API rate limit errors,integration,MEDIUM,2026-11-10,closed
+200612,10680,Update billing contact,billing,MEDIUM,2026-08-06,closed
+200613,10680,Export fails for large reports,bug,LOW,2026-06-20,closed
+200614,10681,Invoice question,billing,LOW,2026-11-12,open
+200615,10682,Update billing contact,billing,LOW,2026-06-21,closed
+200616,10684,Salesforce sync stopped,integration,MEDIUM,2026-06-15,closed
+200617,10684,Invoice question,billing,HIGH,2026-11-24,open
+200618,10685,Export fails for large reports,bug,LOW,2026-07-31,closed
+200619,10685,Update billing contact,billing,LOW,2026-10-08,closed
+200620,10685,API rate limit errors,integration,MEDIUM,2026-07-18,closed
+200621,10689,Reports are slow,performance,LOW,2026-06-14,closed
+200622,10691,Help connecting our warehouse,how_to,LOW,2026-08-17,closed
+200623,10692,API rate limit errors,integration,MEDIUM,2026-08-06,closed
+200624,10693,Question about user permissions,how_to,HIGH,2026-10-07,closed
+200625,10694,Reports are slow,performance,MEDIUM,2026-11-06,open
+200626,10697,Sync error with data source,bug,LOW,2026-11-16,closed
+200627,10705,How do I set up alerts?,how_to,LOW,2026-08-14,closed
+200628,10705,How do I set up alerts?,how_to,LOW,2026-10-04,closed
+200629,10709,Help connecting our warehouse,how_to,MEDIUM,2026-09-12,closed
+200630,10709,Update billing contact,billing,LOW,2026-08-05,closed
+200631,10714,API rate limit errors,integration,MEDIUM,2026-06-15,closed
+200632,10714,Question about user permissions,how_to,MEDIUM,2026-07-15,closed
+200633,10714,Sync error with data source,bug,MEDIUM,2026-11-05,closed
+200634,10714,Queries timing out,performance,MEDIUM,2026-10-27,closed
+200635,10714,Sync error with data source,bug,MEDIUM,2026-10-07,closed
+200636,10714,Queries timing out,performance,MEDIUM,2026-11-20,open
+200637,10715,Queries timing out,performance,LOW,2026-11-20,open
+200638,10715,API rate limit errors,integration,MEDIUM,2026-11-02,closed
+200639,10715,API rate limit errors,integration,LOW,2026-11-16,closed
+200640,10715,Invoice question,billing,LOW,2026-08-17,closed
+200641,10715,Help connecting our warehouse,how_to,LOW,2026-10-18,closed
+200642,10716,Update billing contact,billing,MEDIUM,2026-11-15,closed
+200643,10717,Queries timing out,performance,MEDIUM,2026-11-19,open
+200644,10717,API rate limit errors,integration,MEDIUM,2026-10-03,closed
+200645,10717,Sync error with data source,bug,HIGH,2026-11-10,open
+200646,10718,Invoice question,billing,MEDIUM,2026-07-30,closed
+200647,10721,Salesforce sync stopped,integration,LOW,2026-10-20,closed
+200648,10723,Help connecting our warehouse,how_to,LOW,2026-11-19,open
+200649,10725,Help connecting our warehouse,how_to,LOW,2026-08-05,closed
+200650,10725,Update billing contact,billing,LOW,2026-09-08,closed
+200651,10725,How do I set up alerts?,how_to,MEDIUM,2026-07-11,closed
+200652,10727,Invoice question,billing,MEDIUM,2026-10-08,closed
+200653,10727,Dashboard not loading,bug,MEDIUM,2026-10-27,closed
+200654,10728,Queries timing out,performance,LOW,2026-11-02,closed
+200655,10728,Invoice question,billing,LOW,2026-06-09,closed
+200656,10728,Help connecting our warehouse,how_to,MEDIUM,2026-10-23,closed
+200657,10730,Salesforce sync stopped,integration,MEDIUM,2026-08-24,closed
+200658,10732,Sync error with data source,bug,LOW,2026-10-27,closed
+200659,10732,Help connecting our warehouse,how_to,MEDIUM,2026-08-03,closed
+200660,10732,Help connecting our warehouse,how_to,LOW,2026-10-08,closed
+200661,10732,Dashboard not loading,bug,LOW,2026-10-10,closed
+200662,10734,How do I set up alerts?,how_to,MEDIUM,2026-08-10,closed
+200663,10734,Salesforce sync stopped,integration,MEDIUM,2026-08-12,closed
+200664,10736,Queries timing out,performance,LOW,2026-08-10,closed
+200665,10737,Update billing contact,billing,HIGH,2026-10-07,closed
+200666,10737,Queries timing out,performance,HIGH,2026-10-08,closed
+200667,10737,Salesforce sync stopped,integration,MEDIUM,2026-11-10,closed
+200668,10737,Reports are slow,performance,HIGH,2026-10-06,closed
+200669,10738,Update billing contact,billing,HIGH,2026-07-30,closed
+200670,10739,Dashboard not loading,bug,LOW,2026-07-16,closed
+200671,10740,Queries timing out,performance,MEDIUM,2026-07-14,closed
+200672,10744,Sync error with data source,bug,MEDIUM,2026-06-16,closed
+200673,10744,API rate limit errors,integration,LOW,2026-09-01,closed
+200674,10744,Help connecting our warehouse,how_to,LOW,2026-09-16,open
+200675,10745,Queries timing out,performance,LOW,2026-11-22,open
+200676,10745,Sync error with data source,bug,HIGH,2026-10-20,open
+200677,10746,Help connecting our warehouse,how_to,MEDIUM,2026-07-08,closed
+200678,10747,Help connecting our warehouse,how_to,MEDIUM,2026-07-05,closed
+200679,10751,Invoice question,billing,MEDIUM,2026-06-12,closed
+200680,10751,Salesforce sync stopped,integration,LOW,2026-07-03,closed
+200681,10752,Export fails for large reports,bug,MEDIUM,2026-09-08,closed
+200682,10752,Update billing contact,billing,HIGH,2026-09-07,closed
+200683,10752,Invoice question,billing,LOW,2026-11-13,open
+200684,10754,Queries timing out,performance,MEDIUM,2026-11-29,open
+200685,10755,Help connecting our warehouse,how_to,HIGH,2026-08-09,closed
+200686,10756,Queries timing out,performance,LOW,2026-10-08,closed
+200687,10757,Reports are slow,performance,MEDIUM,2026-06-06,open
+200688,10758,How do I set up alerts?,how_to,LOW,2026-11-08,closed
+200689,10760,Reports are slow,performance,MEDIUM,2026-09-10,closed
+200690,10760,Queries timing out,performance,HIGH,2026-09-06,closed
+200691,10760,API rate limit errors,integration,MEDIUM,2026-10-28,closed
+200692,10760,Salesforce sync stopped,integration,MEDIUM,2026-09-26,closed
+200693,10760,Sync error with data source,bug,MEDIUM,2026-09-25,closed
+200694,10761,Salesforce sync stopped,integration,MEDIUM,2026-09-11,closed
+200695,10763,API rate limit errors,integration,MEDIUM,2026-11-26,open
+200696,10765,API rate limit errors,integration,LOW,2026-06-07,closed
+200697,10767,Sync error with data source,bug,MEDIUM,2026-07-14,closed
+200698,10768,Reports are slow,performance,HIGH,2026-06-13,closed
+200699,10768,Queries timing out,performance,MEDIUM,2026-07-08,closed
+200700,10769,API rate limit errors,integration,LOW,2026-06-12,closed
+200701,10774,Update billing contact,billing,MEDIUM,2026-07-06,closed
+200702,10774,Salesforce sync stopped,integration,MEDIUM,2026-07-07,closed
+200703,10775,Update billing contact,billing,MEDIUM,2026-08-24,open
+200704,10776,Dashboard not loading,bug,MEDIUM,2026-10-26,closed
+200705,10776,Export fails for large reports,bug,MEDIUM,2026-08-14,closed
+200706,10776,API rate limit errors,integration,HIGH,2026-07-26,closed
+200707,10778,API rate limit errors,integration,HIGH,2026-11-03,closed
+200708,10783,Reports are slow,performance,HIGH,2026-07-11,closed
+200709,10786,Sync error with data source,bug,MEDIUM,2026-10-20,closed
+200710,10786,API rate limit errors,integration,LOW,2026-11-17,open
+200711,10787,Salesforce sync stopped,integration,HIGH,2026-11-16,closed
+200712,10787,How do I set up alerts?,how_to,MEDIUM,2026-08-20,open
+200713,10788,Sync error with data source,bug,MEDIUM,2026-06-14,closed
+200714,10789,Reports are slow,performance,LOW,2026-08-08,closed
+200715,10790,Queries timing out,performance,LOW,2026-10-22,closed
+200716,10790,Salesforce sync stopped,integration,MEDIUM,2026-09-01,closed
+200717,10791,Reports are slow,performance,MEDIUM,2026-09-28,closed
+200718,10792,Dashboard not loading,bug,LOW,2026-07-27,closed
+200719,10793,Salesforce sync stopped,integration,MEDIUM,2026-07-06,open
+200720,10795,Question about user permissions,how_to,LOW,2026-11-08,closed
+200721,10796,How do I set up alerts?,how_to,LOW,2026-10-20,closed
+200722,10797,Dashboard not loading,bug,MEDIUM,2026-11-25,open
+200723,10797,Export fails for large reports,bug,HIGH,2026-10-06,closed
+200724,10797,API rate limit errors,integration,MEDIUM,2026-09-04,closed
+200725,10797,Export fails for large reports,bug,HIGH,2026-09-21,closed
+200726,10797,Queries timing out,performance,MEDIUM,2026-09-21,closed
+200727,10797,Export fails for large reports,bug,MEDIUM,2026-11-01,closed
+200728,10797,Salesforce sync stopped,integration,HIGH,2026-09-24,closed
+200729,10798,Update billing contact,billing,MEDIUM,2026-11-13,closed
+200730,10799,Salesforce sync stopped,integration,MEDIUM,2026-06-21,open
+200731,10804,Queries timing out,performance,MEDIUM,2026-10-11,closed
+200732,10810,Update billing contact,billing,MEDIUM,2026-09-30,closed
+200733,10812,Update billing contact,billing,HIGH,2026-11-03,closed
+200734,10813,Sync error with data source,bug,LOW,2026-09-08,closed
+200735,10813,Sync error with data source,bug,MEDIUM,2026-11-29,open
+200736,10815,Reports are slow,performance,LOW,2026-09-13,closed
+200737,10815,Update billing contact,billing,LOW,2026-09-30,closed
+200738,10817,How do I set up alerts?,how_to,MEDIUM,2026-06-23,closed
+200739,10818,Export fails for large reports,bug,MEDIUM,2026-10-04,closed
+200740,10819,Question about user permissions,how_to,LOW,2026-11-25,open
+200741,10819,Queries timing out,performance,LOW,2026-10-05,closed
+200742,10820,Dashboard not loading,bug,LOW,2026-08-30,closed
+200743,10822,Dashboard not loading,bug,LOW,2026-06-05,closed
+200744,10824,Question about user permissions,how_to,MEDIUM,2026-10-25,open
+200745,10825,Update billing contact,billing,LOW,2026-11-16,closed
+200746,10827,How do I set up alerts?,how_to,LOW,2026-08-15,closed
+200747,10827,Salesforce sync stopped,integration,MEDIUM,2026-09-17,closed
+200748,10827,Question about user permissions,how_to,LOW,2026-07-03,closed
+200749,10827,Invoice question,billing,MEDIUM,2026-07-15,closed
+200750,10827,Help connecting our warehouse,how_to,LOW,2026-08-26,closed
+200751,10827,API rate limit errors,integration,MEDIUM,2026-11-06,open
+200752,10827,Sync error with data source,bug,MEDIUM,2026-10-20,closed
+200753,10827,Queries timing out,performance,MEDIUM,2026-11-25,open
+200754,10827,Export fails for large reports,bug,HIGH,2026-11-24,open
+200755,10828,Queries timing out,performance,LOW,2026-09-21,closed
+200756,10830,Salesforce sync stopped,integration,MEDIUM,2026-09-15,closed
+200757,10831,Invoice question,billing,MEDIUM,2026-11-16,closed
+200758,10831,How do I set up alerts?,how_to,MEDIUM,2026-12-01,open
+200759,10836,Reports are slow,performance,LOW,2026-08-01,closed
+200760,10837,API rate limit errors,integration,LOW,2026-07-10,closed
+200761,10839,Reports are slow,performance,LOW,2026-11-08,closed
+200762,10839,Reports are slow,performance,MEDIUM,2026-12-01,open
+200763,10839,Help connecting our warehouse,how_to,LOW,2026-10-17,closed
+200764,10840,Update billing contact,billing,LOW,2026-08-03,closed
+200765,10840,Update billing contact,billing,LOW,2026-09-23,closed
+200766,10840,How do I set up alerts?,how_to,LOW,2026-09-01,closed
+200767,10840,Queries timing out,performance,LOW,2026-11-15,closed
+200768,10844,Update billing contact,billing,LOW,2026-10-27,closed
+200769,10845,Salesforce sync stopped,integration,MEDIUM,2026-11-03,closed
+200770,10846,API rate limit errors,integration,LOW,2026-10-01,closed
+200771,10846,API rate limit errors,integration,MEDIUM,2026-07-13,closed
+200772,10849,Queries timing out,performance,HIGH,2026-11-16,closed
+200773,10851,Update billing contact,billing,HIGH,2026-11-23,open
+200774,10853,Question about user permissions,how_to,MEDIUM,2026-11-10,open
+200775,10854,Sync error with data source,bug,HIGH,2026-06-18,open
+200776,10854,Update billing contact,billing,LOW,2026-09-01,closed
+200777,10854,Salesforce sync stopped,integration,MEDIUM,2026-06-18,closed
+200778,10858,Update billing contact,billing,LOW,2026-11-01,closed
+200779,10859,API rate limit errors,integration,MEDIUM,2026-10-12,closed
+200780,10860,Update billing contact,billing,LOW,2026-08-17,closed
+200781,10861,Salesforce sync stopped,integration,MEDIUM,2026-10-18,closed
+200782,10865,Reports are slow,performance,MEDIUM,2026-09-17,closed
+200783,10868,API rate limit errors,integration,MEDIUM,2026-07-29,open
+200784,10868,Salesforce sync stopped,integration,LOW,2026-08-02,closed
+200785,10869,Queries timing out,performance,LOW,2026-09-02,closed
+200786,10873,Reports are slow,performance,MEDIUM,2026-08-09,closed
+200787,10875,Invoice question,billing,HIGH,2026-10-25,closed
+200788,10875,Salesforce sync stopped,integration,LOW,2026-08-02,closed
+200789,10876,Salesforce sync stopped,integration,MEDIUM,2026-10-14,closed
+200790,10876,Salesforce sync stopped,integration,LOW,2026-11-16,closed
+200791,10876,Salesforce sync stopped,integration,LOW,2026-06-05,closed
+200792,10877,API rate limit errors,integration,MEDIUM,2026-09-09,closed
+200793,10877,Queries timing out,performance,LOW,2026-07-01,closed
+200794,10878,Queries timing out,performance,MEDIUM,2026-09-23,open
+200795,10880,How do I set up alerts?,how_to,LOW,2026-07-14,closed
+200796,10882,How do I set up alerts?,how_to,MEDIUM,2026-10-24,closed
+200797,10882,How do I set up alerts?,how_to,LOW,2026-06-26,closed
+200798,10883,Salesforce sync stopped,integration,LOW,2026-06-23,open
+200799,10884,Update billing contact,billing,HIGH,2026-07-25,closed
+200800,10887,Question about user permissions,how_to,LOW,2026-09-21,closed
+200801,10888,Update billing contact,billing,MEDIUM,2026-07-08,closed
+200802,10888,API rate limit errors,integration,HIGH,2026-11-12,closed
+200803,10889,Update billing contact,billing,MEDIUM,2026-09-28,open
+200804,10889,Help connecting our warehouse,how_to,LOW,2026-07-31,closed
+200805,10896,Dashboard not loading,bug,LOW,2026-09-15,closed
+200806,10896,Update billing contact,billing,HIGH,2026-09-26,closed
+200807,10897,Sync error with data source,bug,LOW,2026-10-30,closed
+200808,10898,Help connecting our warehouse,how_to,HIGH,2026-08-23,closed
+200809,10900,Reports are slow,performance,LOW,2026-06-22,closed
+200810,10902,Queries timing out,performance,LOW,2026-09-27,closed
+200811,10903,Salesforce sync stopped,integration,LOW,2026-11-24,open
+200812,10904,Invoice question,billing,LOW,2026-09-01,open
+200813,10904,Salesforce sync stopped,integration,LOW,2026-06-19,closed
+200814,10904,Reports are slow,performance,HIGH,2026-09-14,closed
+200815,10904,Reports are slow,performance,LOW,2026-09-04,open
+200816,10909,Salesforce sync stopped,integration,MEDIUM,2026-08-24,closed
+200817,10910,Update billing contact,billing,MEDIUM,2026-09-07,closed
+200818,10910,Reports are slow,performance,LOW,2026-09-02,open
+200819,10910,Invoice question,billing,HIGH,2026-07-09,closed
+200820,10910,API rate limit errors,integration,LOW,2026-10-24,closed
+200821,10913,How do I set up alerts?,how_to,MEDIUM,2026-09-14,closed
+200822,10915,Question about user permissions,how_to,LOW,2026-09-09,closed
+200823,10915,Salesforce sync stopped,integration,LOW,2026-11-05,closed
+200824,10920,Reports are slow,performance,LOW,2026-08-03,closed
+200825,10920,Dashboard not loading,bug,MEDIUM,2026-07-26,closed
+200826,10921,Invoice question,billing,LOW,2026-06-23,closed
+200827,10923,Update billing contact,billing,LOW,2026-10-16,closed
+200828,10923,Sync error with data source,bug,MEDIUM,2026-10-27,closed
+200829,10925,Dashboard not loading,bug,MEDIUM,2026-10-17,closed
+200830,10925,Salesforce sync stopped,integration,MEDIUM,2026-09-22,closed
+200831,10925,Queries timing out,performance,MEDIUM,2026-09-07,closed
+200832,10925,Reports are slow,performance,MEDIUM,2026-09-16,closed
+200833,10925,Queries timing out,performance,HIGH,2026-11-20,open
+200834,10925,Export fails for large reports,bug,HIGH,2026-11-14,closed
+200835,10927,Export fails for large reports,bug,LOW,2026-09-16,open
+200836,10927,Update billing contact,billing,MEDIUM,2026-07-30,closed
+200837,10929,How do I set up alerts?,how_to,MEDIUM,2026-08-21,closed
+200838,10929,Queries timing out,performance,MEDIUM,2026-09-05,closed
+200839,10930,Help connecting our warehouse,how_to,LOW,2026-06-11,open
+200840,10932,Invoice question,billing,LOW,2026-09-17,closed
+200841,10932,Help connecting our warehouse,how_to,MEDIUM,2026-07-13,closed
+200842,10935,API rate limit errors,integration,LOW,2026-11-20,open
+200843,10938,Help connecting our warehouse,how_to,LOW,2026-10-06,closed
+200844,10939,Reports are slow,performance,MEDIUM,2026-07-29,closed
+200845,10939,Help connecting our warehouse,how_to,MEDIUM,2026-08-20,closed
+200846,10942,Reports are slow,performance,MEDIUM,2026-10-10,closed
+200847,10943,Reports are slow,performance,LOW,2026-10-21,closed
+200848,10947,Salesforce sync stopped,integration,MEDIUM,2026-06-05,closed
+200849,10951,Invoice question,billing,HIGH,2026-07-07,closed
+200850,10953,Invoice question,billing,MEDIUM,2026-06-30,closed
+200851,10954,Export fails for large reports,bug,LOW,2026-06-11,closed
+200852,10955,Help connecting our warehouse,how_to,LOW,2026-06-09,open
+200853,10956,Export fails for large reports,bug,MEDIUM,2026-07-04,closed
+200854,10960,Salesforce sync stopped,integration,LOW,2026-10-03,closed
+200855,10960,API rate limit errors,integration,LOW,2026-06-09,closed
+200856,10961,API rate limit errors,integration,MEDIUM,2026-08-13,closed
+200857,10961,API rate limit errors,integration,HIGH,2026-10-08,closed
+200858,10961,Export fails for large reports,bug,MEDIUM,2026-06-27,closed
+200859,10963,Queries timing out,performance,MEDIUM,2026-09-11,closed
+200860,10963,Question about user permissions,how_to,LOW,2026-08-22,closed
+200861,10963,Invoice question,billing,LOW,2026-11-13,open
+200862,10964,How do I set up alerts?,how_to,LOW,2026-11-05,closed
+200863,10964,Question about user permissions,how_to,LOW,2026-07-10,closed
+200864,10965,Export fails for large reports,bug,LOW,2026-09-03,closed
+200865,10966,Export fails for large reports,bug,HIGH,2026-07-24,open
+200866,10968,Help connecting our warehouse,how_to,MEDIUM,2026-10-23,open
+200867,10970,Reports are slow,performance,MEDIUM,2026-10-19,closed
+200868,10971,Dashboard not loading,bug,MEDIUM,2026-07-27,closed
+200869,10971,Dashboard not loading,bug,MEDIUM,2026-08-06,closed
+200870,10973,How do I set up alerts?,how_to,LOW,2026-06-20,closed
+200871,10973,Export fails for large reports,bug,LOW,2026-11-06,closed
+200872,10975,API rate limit errors,integration,MEDIUM,2026-07-24,closed
+200873,10976,Dashboard not loading,bug,MEDIUM,2026-10-24,open
+200874,10976,Sync error with data source,bug,MEDIUM,2026-11-07,closed
+200875,10978,Export fails for large reports,bug,LOW,2026-10-01,closed
+200876,10978,Help connecting our warehouse,how_to,MEDIUM,2026-07-31,closed
+200877,10979,Update billing contact,billing,LOW,2026-09-18,closed
+200878,10985,Dashboard not loading,bug,HIGH,2026-09-03,open
+200879,10985,Update billing contact,billing,LOW,2026-11-10,open
+200880,10988,Dashboard not loading,bug,MEDIUM,2026-09-17,closed
+200881,10990,API rate limit errors,integration,MEDIUM,2026-09-09,closed
+200882,10991,Update billing contact,billing,MEDIUM,2026-08-04,open
+200883,10993,How do I set up alerts?,how_to,MEDIUM,2026-07-23,closed
+200884,10994,Export fails for large reports,bug,LOW,2026-09-26,closed
+200885,10996,Salesforce sync stopped,integration,MEDIUM,2026-10-19,closed
+200886,10996,Update billing contact,billing,LOW,2026-11-29,open
+200887,10999,Update billing contact,billing,LOW,2026-06-13,closed
+200888,10999,Queries timing out,performance,MEDIUM,2026-11-20,open
+200889,11000,Dashboard not loading,bug,LOW,2026-11-05,closed
+200890,11000,Update billing contact,billing,MEDIUM,2026-11-25,open
+200891,11002,Update billing contact,billing,MEDIUM,2026-06-25,closed
+200892,11002,Reports are slow,performance,LOW,2026-11-01,closed
+200893,11006,Dashboard not loading,bug,MEDIUM,2026-11-24,open
+200894,11007,How do I set up alerts?,how_to,MEDIUM,2026-11-07,open
+200895,11008,Help connecting our warehouse,how_to,MEDIUM,2026-07-05,closed
+200896,11008,Salesforce sync stopped,integration,MEDIUM,2026-09-26,closed
+200897,11009,Queries timing out,performance,MEDIUM,2026-11-07,closed
+200898,11010,Export fails for large reports,bug,HIGH,2026-09-22,closed
+200899,11010,API rate limit errors,integration,HIGH,2026-10-04,closed
+200900,11010,Queries timing out,performance,MEDIUM,2026-10-27,closed
+200901,11011,Help connecting our warehouse,how_to,LOW,2026-10-10,closed
+200902,11011,Question about user permissions,how_to,MEDIUM,2026-07-27,closed
+200903,11012,Queries timing out,performance,HIGH,2026-06-22,closed
+200904,11013,Queries timing out,performance,MEDIUM,2026-10-16,closed
+200905,11015,Help connecting our warehouse,how_to,MEDIUM,2026-10-10,closed
+200906,11015,Export fails for large reports,bug,MEDIUM,2026-10-22,closed
+200907,11015,Export fails for large reports,bug,LOW,2026-10-26,closed
+200908,11017,Dashboard not loading,bug,MEDIUM,2026-06-24,closed
+200909,11018,Invoice question,billing,MEDIUM,2026-09-21,open
+200910,11019,Dashboard not loading,bug,MEDIUM,2026-11-29,open
+200911,11020,Reports are slow,performance,LOW,2026-06-13,closed
+200912,11020,API rate limit errors,integration,HIGH,2026-10-06,closed
+200913,11020,Sync error with data source,bug,MEDIUM,2026-10-14,closed
+200914,11020,Sync error with data source,bug,HIGH,2026-09-30,closed
+200915,11020,Salesforce sync stopped,integration,HIGH,2026-09-24,closed
+200916,11028,API rate limit errors,integration,LOW,2026-10-26,closed
+200917,11029,Update billing contact,billing,LOW,2026-11-12,closed
+200918,11029,API rate limit errors,integration,MEDIUM,2026-11-07,closed
+200919,11030,Question about user permissions,how_to,MEDIUM,2026-08-15,closed
+200920,11032,Export fails for large reports,bug,LOW,2026-09-13,closed
+200921,11032,Help connecting our warehouse,how_to,HIGH,2026-10-23,closed
+200922,11035,Sync error with data source,bug,MEDIUM,2026-08-11,closed
+200923,11036,Help connecting our warehouse,how_to,MEDIUM,2026-11-15,closed
+200924,11036,How do I set up alerts?,how_to,LOW,2026-09-05,open
+200925,11037,Reports are slow,performance,MEDIUM,2026-07-22,closed
+200926,11039,How do I set up alerts?,how_to,MEDIUM,2026-09-05,closed
+200927,11040,Salesforce sync stopped,integration,HIGH,2026-10-23,closed
+200928,11040,Reports are slow,performance,MEDIUM,2026-09-14,closed
+200929,11040,Reports are slow,performance,HIGH,2026-11-14,closed
+200930,11040,Reports are slow,performance,HIGH,2026-11-28,open
+200931,11040,Sync error with data source,bug,MEDIUM,2026-11-21,open
+200932,11042,Help connecting our warehouse,how_to,LOW,2026-10-04,closed
+200933,11044,How do I set up alerts?,how_to,LOW,2026-10-15,closed
+200934,11045,Reports are slow,performance,MEDIUM,2026-08-24,closed
+200935,11045,Update billing contact,billing,LOW,2026-10-03,closed
+200936,11045,Queries timing out,performance,LOW,2026-08-22,closed
+200937,11045,Update billing contact,billing,LOW,2026-07-26,closed
+200938,11048,Question about user permissions,how_to,MEDIUM,2026-08-18,closed
+200939,11049,Queries timing out,performance,MEDIUM,2026-10-23,closed
+200940,11050,Salesforce sync stopped,integration,HIGH,2026-10-21,closed
+200941,11051,How do I set up alerts?,how_to,MEDIUM,2026-09-25,closed
+200942,11052,Question about user permissions,how_to,HIGH,2026-10-13,closed
+200943,11052,Invoice question,billing,MEDIUM,2026-06-29,closed
+200944,11052,Reports are slow,performance,LOW,2026-11-14,closed
+200945,11057,Question about user permissions,how_to,MEDIUM,2026-10-09,closed
+200946,11057,Queries timing out,performance,LOW,2026-10-12,closed
+200947,11058,API rate limit errors,integration,MEDIUM,2026-09-27,closed
+200948,11058,Salesforce sync stopped,integration,MEDIUM,2026-10-18,closed
+200949,11059,Update billing contact,billing,MEDIUM,2026-08-10,closed
+200950,11060,Reports are slow,performance,LOW,2026-11-10,closed
+200951,11060,Question about user permissions,how_to,MEDIUM,2026-07-19,closed
+200952,11061,Question about user permissions,how_to,MEDIUM,2026-11-29,open
+200953,11064,Salesforce sync stopped,integration,LOW,2026-09-05,closed
+200954,11065,API rate limit errors,integration,LOW,2026-08-20,closed
+200955,11068,Reports are slow,performance,HIGH,2026-06-05,closed
+200956,11068,Sync error with data source,bug,LOW,2026-07-19,closed
+200957,11068,Help connecting our warehouse,how_to,MEDIUM,2026-10-24,closed
+200958,11069,API rate limit errors,integration,LOW,2026-09-24,closed
+200959,11069,Export fails for large reports,bug,HIGH,2026-09-17,closed
+200960,11069,Export fails for large reports,bug,HIGH,2026-10-22,closed
+200961,11069,Reports are slow,performance,MEDIUM,2026-10-23,closed
+200962,11069,API rate limit errors,integration,MEDIUM,2026-09-21,closed
+200963,11070,Export fails for large reports,bug,LOW,2026-07-01,closed
+200964,11071,Invoice question,billing,LOW,2026-08-04,closed
+200965,11073,Dashboard not loading,bug,HIGH,2026-09-27,closed
+200966,11076,Queries timing out,performance,HIGH,2026-10-13,closed
+200967,11076,Export fails for large reports,bug,MEDIUM,2026-07-29,closed
+200968,11077,Sync error with data source,bug,MEDIUM,2026-10-05,closed
+200969,11077,Dashboard not loading,bug,LOW,2026-07-29,closed
+200970,11078,Question about user permissions,how_to,LOW,2026-11-15,closed
+200971,11078,Update billing contact,billing,MEDIUM,2026-07-25,closed
+200972,11079,Reports are slow,performance,MEDIUM,2026-09-29,closed
+200973,11081,Queries timing out,performance,HIGH,2026-08-20,closed
+200974,11089,Update billing contact,billing,MEDIUM,2026-10-17,closed
+200975,11090,Invoice question,billing,MEDIUM,2026-07-10,closed
+200976,11090,API rate limit errors,integration,LOW,2026-06-13,open
+200977,11092,Reports are slow,performance,LOW,2026-07-03,closed
+200978,11094,API rate limit errors,integration,HIGH,2026-08-20,closed
+200979,11094,Question about user permissions,how_to,LOW,2026-11-01,closed
+200980,11097,Export fails for large reports,bug,LOW,2026-08-15,closed
+200981,11097,Question about user permissions,how_to,MEDIUM,2026-10-11,open
+200982,11098,Export fails for large reports,bug,LOW,2026-10-12,closed
+200983,11099,Salesforce sync stopped,integration,LOW,2026-07-22,closed
+200984,11100,Reports are slow,performance,LOW,2026-07-25,closed
+200985,11100,Question about user permissions,how_to,LOW,2026-07-12,closed
+200986,11102,API rate limit errors,integration,LOW,2026-11-17,open
+200987,11102,Dashboard not loading,bug,MEDIUM,2026-07-28,closed
+200988,11103,Question about user permissions,how_to,MEDIUM,2026-06-11,closed
+200989,11104,Invoice question,billing,LOW,2026-08-07,open
+200990,11105,Invoice question,billing,LOW,2026-07-11,closed
+200991,11108,Dashboard not loading,bug,LOW,2026-06-30,open
+200992,11108,Question about user permissions,how_to,LOW,2026-08-22,closed
+200993,11109,Reports are slow,performance,LOW,2026-06-10,closed
+200994,11111,Reports are slow,performance,LOW,2026-08-21,closed
+200995,11112,Reports are slow,performance,HIGH,2026-08-09,closed
+200996,11112,Update billing contact,billing,LOW,2026-09-15,closed
+200997,11112,Salesforce sync stopped,integration,LOW,2026-06-22,closed
+200998,11113,Reports are slow,performance,LOW,2026-10-16,closed
+200999,11115,Question about user permissions,how_to,LOW,2026-10-01,closed
+201000,11115,Queries timing out,performance,LOW,2026-11-02,closed
+201001,11117,API rate limit errors,integration,MEDIUM,2026-08-07,closed
+201002,11117,Update billing contact,billing,HIGH,2026-10-02,open
+201003,11119,How do I set up alerts?,how_to,LOW,2026-09-29,closed
+201004,11120,Reports are slow,performance,HIGH,2026-09-23,closed
+201005,11122,Help connecting our warehouse,how_to,MEDIUM,2026-11-05,closed
+201006,11123,Export fails for large reports,bug,LOW,2026-08-22,closed
+201007,11124,Sync error with data source,bug,MEDIUM,2026-09-27,closed
+201008,11124,How do I set up alerts?,how_to,MEDIUM,2026-08-01,closed
+201009,11126,Question about user permissions,how_to,LOW,2026-07-28,open
+201010,11127,Dashboard not loading,bug,LOW,2026-06-04,closed
+201011,11130,Invoice question,billing,LOW,2026-09-23,open
+201012,11130,API rate limit errors,integration,LOW,2026-09-13,closed
+201013,11131,Salesforce sync stopped,integration,MEDIUM,2026-10-13,closed
+201014,11131,Update billing contact,billing,MEDIUM,2026-06-17,closed
+201015,11133,Question about user permissions,how_to,LOW,2026-08-01,closed
+201016,11134,Queries timing out,performance,MEDIUM,2026-09-13,closed
+201017,11135,Invoice question,billing,MEDIUM,2026-08-02,closed
+201018,11135,Reports are slow,performance,LOW,2026-10-16,closed
+201019,11135,API rate limit errors,integration,LOW,2026-06-10,closed
+201020,11136,Salesforce sync stopped,integration,LOW,2026-08-23,open
+201021,11138,How do I set up alerts?,how_to,HIGH,2026-07-02,closed
+201022,11140,Question about user permissions,how_to,MEDIUM,2026-10-25,closed
+201023,11141,Help connecting our warehouse,how_to,LOW,2026-07-06,open
+201024,11144,Export fails for large reports,bug,HIGH,2026-08-26,closed
+201025,11145,Update billing contact,billing,LOW,2026-07-24,closed
+201026,11146,How do I set up alerts?,how_to,LOW,2026-08-14,closed
+201027,11147,Invoice question,billing,MEDIUM,2026-08-26,open
+201028,11148,Sync error with data source,bug,MEDIUM,2026-11-19,open
+201029,11150,Export fails for large reports,bug,MEDIUM,2026-06-14,open
+201030,11150,Export fails for large reports,bug,MEDIUM,2026-06-21,closed
+201031,11151,Queries timing out,performance,LOW,2026-08-27,open
+201032,11151,How do I set up alerts?,how_to,LOW,2026-11-10,closed
+201033,11152,Update billing contact,billing,LOW,2026-09-05,closed
+201034,11153,API rate limit errors,integration,LOW,2026-07-17,closed
+201035,11153,Queries timing out,performance,LOW,2026-10-03,closed
+201036,11154,Reports are slow,performance,LOW,2026-08-03,closed
+201037,11156,Question about user permissions,how_to,LOW,2026-09-24,closed
+201038,11158,Reports are slow,performance,MEDIUM,2026-11-13,closed
+201039,11159,Sync error with data source,bug,LOW,2026-06-26,closed
+201040,11160,Reports are slow,performance,MEDIUM,2026-10-30,closed
+201041,11160,API rate limit errors,integration,MEDIUM,2026-08-13,closed
+201042,11160,Dashboard not loading,bug,LOW,2026-08-01,closed
+201043,11160,Dashboard not loading,bug,MEDIUM,2026-10-28,closed
+201044,11160,Dashboard not loading,bug,MEDIUM,2026-08-15,closed
+201045,11163,Help connecting our warehouse,how_to,LOW,2026-11-15,closed
+201046,11166,Question about user permissions,how_to,LOW,2026-09-28,closed
+201047,11166,Dashboard not loading,bug,LOW,2026-10-17,closed
+201048,11168,Sync error with data source,bug,MEDIUM,2026-09-11,closed
+201049,11169,API rate limit errors,integration,MEDIUM,2026-11-09,closed
+201050,11169,Help connecting our warehouse,how_to,HIGH,2026-08-05,closed
+201051,11174,Dashboard not loading,bug,MEDIUM,2026-11-07,closed
+201052,11174,Update billing contact,billing,MEDIUM,2026-10-14,closed
+201053,11174,Queries timing out,performance,MEDIUM,2026-09-13,closed
+201054,11175,Salesforce sync stopped,integration,HIGH,2026-08-12,closed
+201055,11175,Dashboard not loading,bug,LOW,2026-10-23,closed
+201056,11177,Salesforce sync stopped,integration,LOW,2026-11-19,open
+201057,11178,Question about user permissions,how_to,LOW,2026-06-04,closed
+201058,11178,Queries timing out,performance,LOW,2026-09-16,closed
+201059,11179,Question about user permissions,how_to,LOW,2026-09-25,closed
+201060,11180,Sync error with data source,bug,MEDIUM,2026-09-26,open
+201061,11180,Reports are slow,performance,HIGH,2026-11-16,closed
+201062,11180,Export fails for large reports,bug,HIGH,2026-09-06,open
+201063,11180,Export fails for large reports,bug,HIGH,2026-09-17,closed
+201064,11180,API rate limit errors,integration,HIGH,2026-11-25,open
+201065,11181,Queries timing out,performance,LOW,2026-09-23,open
+201066,11187,Reports are slow,performance,MEDIUM,2026-06-29,closed
+201067,11188,Salesforce sync stopped,integration,LOW,2026-10-26,closed
+201068,11189,Queries timing out,performance,MEDIUM,2026-10-05,open
+201069,11189,Update billing contact,billing,LOW,2026-10-30,closed
+201070,11193,Question about user permissions,how_to,MEDIUM,2026-11-20,open
+201071,11195,Question about user permissions,how_to,HIGH,2026-09-20,closed
+201072,11197,Update billing contact,billing,HIGH,2026-09-18,closed
+201073,11197,Reports are slow,performance,LOW,2026-10-13,closed
+201074,11198,Queries timing out,performance,LOW,2026-11-05,closed
+201075,11198,Invoice question,billing,MEDIUM,2026-08-19,closed
+201076,11199,Queries timing out,performance,HIGH,2026-07-02,closed
+201077,11200,API rate limit errors,integration,MEDIUM,2026-09-19,closed
+201078,11203,Update billing contact,billing,MEDIUM,2026-06-13,closed
+201079,11203,Question about user permissions,how_to,MEDIUM,2026-08-19,closed
+201080,11203,Sync error with data source,bug,HIGH,2026-08-16,closed
+201081,11204,Invoice question,billing,MEDIUM,2026-11-20,open
+201082,11204,Update billing contact,billing,LOW,2026-11-03,closed
+201083,11208,Export fails for large reports,bug,HIGH,2026-08-25,closed
+201084,11208,Queries timing out,performance,LOW,2026-11-07,closed
+201085,11209,Update billing contact,billing,LOW,2026-10-13,closed
+201086,11209,Export fails for large reports,bug,LOW,2026-08-01,closed
+201087,11210,Reports are slow,performance,LOW,2026-10-06,closed
+201088,11211,Reports are slow,performance,MEDIUM,2026-07-26,closed
+201089,11212,Dashboard not loading,bug,LOW,2026-09-12,closed
+201090,11215,Question about user permissions,how_to,LOW,2026-10-09,closed
+201091,11215,API rate limit errors,integration,LOW,2026-07-07,closed
+201092,11217,API rate limit errors,integration,LOW,2026-09-01,closed
+201093,11217,Help connecting our warehouse,how_to,LOW,2026-12-01,open
+201094,11218,Queries timing out,performance,MEDIUM,2026-07-28,closed
+201095,11218,Dashboard not loading,bug,LOW,2026-09-27,closed
+201096,11220,Help connecting our warehouse,how_to,LOW,2026-11-07,closed
+201097,11220,How do I set up alerts?,how_to,MEDIUM,2026-07-26,closed
+201098,11221,Salesforce sync stopped,integration,LOW,2026-08-14,open
+201099,11224,API rate limit errors,integration,MEDIUM,2026-11-26,open
+201100,11224,Sync error with data source,bug,HIGH,2026-11-20,open
+201101,11224,API rate limit errors,integration,HIGH,2026-11-12,closed
+201102,11226,API rate limit errors,integration,MEDIUM,2026-08-24,closed
+201103,11226,Reports are slow,performance,LOW,2026-10-15,closed
+201104,11227,Invoice question,billing,MEDIUM,2026-10-08,open
+201105,11229,Queries timing out,performance,LOW,2026-11-22,open
+201106,11229,Update billing contact,billing,LOW,2026-07-08,closed
+201107,11229,API rate limit errors,integration,LOW,2026-06-29,closed
+201108,11230,Update billing contact,billing,LOW,2026-09-29,closed
+201109,11233,API rate limit errors,integration,LOW,2026-11-15,closed
+201110,11234,Queries timing out,performance,HIGH,2026-09-16,closed
+201111,11236,API rate limit errors,integration,LOW,2026-09-07,closed
+201112,11237,Sync error with data source,bug,LOW,2026-10-07,closed
+201113,11238,Invoice question,billing,LOW,2026-10-06,closed
+201114,11242,Reports are slow,performance,LOW,2026-07-19,closed
+201115,11243,Export fails for large reports,bug,LOW,2026-07-24,closed
+201116,11244,How do I set up alerts?,how_to,LOW,2026-07-12,closed
+201117,11247,Queries timing out,performance,MEDIUM,2026-09-19,closed
+201118,11252,Export fails for large reports,bug,MEDIUM,2026-10-11,closed
+201119,11252,Export fails for large reports,bug,LOW,2026-09-22,open
+201120,11252,Queries timing out,performance,LOW,2026-11-06,closed
+201121,11254,Queries timing out,performance,LOW,2026-08-14,closed
+201122,11255,Update billing contact,billing,LOW,2026-11-06,closed
+201123,11256,Invoice question,billing,MEDIUM,2026-07-31,closed
+201124,11256,Dashboard not loading,bug,MEDIUM,2026-07-11,closed
+201125,11256,Salesforce sync stopped,integration,MEDIUM,2026-11-16,closed
+201126,11257,Salesforce sync stopped,integration,HIGH,2026-11-17,open
+201127,11257,Reports are slow,performance,LOW,2026-09-29,closed
+201128,11260,Question about user permissions,how_to,LOW,2026-10-27,closed
+201129,11261,Salesforce sync stopped,integration,MEDIUM,2026-11-17,open
+201130,11262,Dashboard not loading,bug,LOW,2026-09-01,closed
+201131,11262,API rate limit errors,integration,MEDIUM,2026-08-23,closed
+201132,11263,Reports are slow,performance,LOW,2026-09-20,closed
+201133,11266,Sync error with data source,bug,MEDIUM,2026-08-16,closed
+201134,11268,Help connecting our warehouse,how_to,LOW,2026-10-13,closed
+201135,11268,Reports are slow,performance,LOW,2026-08-14,closed
+201136,11269,Help connecting our warehouse,how_to,MEDIUM,2026-10-25,closed
+201137,11270,Help connecting our warehouse,how_to,LOW,2026-09-17,closed
+201138,11270,Update billing contact,billing,MEDIUM,2026-07-15,closed
+201139,11270,Salesforce sync stopped,integration,MEDIUM,2026-09-28,open
+201140,11270,Salesforce sync stopped,integration,MEDIUM,2026-10-18,closed
+201141,11270,Reports are slow,performance,MEDIUM,2026-09-16,closed
+201142,11270,Reports are slow,performance,HIGH,2026-10-06,closed
+201143,11272,Update billing contact,billing,MEDIUM,2026-10-11,closed
+201144,11274,Sync error with data source,bug,LOW,2026-10-29,closed
+201145,11275,API rate limit errors,integration,MEDIUM,2026-06-23,closed
+201146,11277,API rate limit errors,integration,LOW,2026-09-15,closed
+201147,11278,API rate limit errors,integration,LOW,2026-09-15,closed
+201148,11279,Export fails for large reports,bug,HIGH,2026-08-10,closed
+201149,11281,Dashboard not loading,bug,MEDIUM,2026-10-01,open
+201150,11281,Update billing contact,billing,MEDIUM,2026-11-09,closed
+201151,11282,Queries timing out,performance,LOW,2026-09-02,closed
+201152,11283,How do I set up alerts?,how_to,LOW,2026-07-18,closed
+201153,11285,API rate limit errors,integration,HIGH,2026-08-31,closed
+201154,11288,Salesforce sync stopped,integration,LOW,2026-08-21,open
+201155,11289,API rate limit errors,integration,LOW,2026-08-10,open
+201156,11292,API rate limit errors,integration,LOW,2026-07-02,closed
+201157,11292,How do I set up alerts?,how_to,LOW,2026-11-22,open
+201158,11292,Queries timing out,performance,LOW,2026-08-07,closed
+201159,11293,API rate limit errors,integration,MEDIUM,2026-10-27,closed
+201160,11294,Queries timing out,performance,LOW,2026-09-18,closed
+201161,11296,Update billing contact,billing,HIGH,2026-07-30,closed
+201162,11296,API rate limit errors,integration,LOW,2026-09-11,closed
+201163,11297,Invoice question,billing,LOW,2026-08-09,closed
+201164,11298,How do I set up alerts?,how_to,MEDIUM,2026-07-26,closed
+201165,11299,Dashboard not loading,bug,MEDIUM,2026-11-02,closed
+201166,11300,Dashboard not loading,bug,LOW,2026-08-01,closed
+201167,11301,Update billing contact,billing,LOW,2026-11-12,open
+201168,11302,Help connecting our warehouse,how_to,LOW,2026-09-05,open
+201169,11304,Salesforce sync stopped,integration,MEDIUM,2026-10-05,open
+201170,11305,Dashboard not loading,bug,MEDIUM,2026-11-09,closed
+201171,11307,Invoice question,billing,MEDIUM,2026-11-15,closed
+201172,11307,Question about user permissions,how_to,LOW,2026-06-11,closed
+201173,11307,Reports are slow,performance,MEDIUM,2026-09-04,closed
+201174,11309,Help connecting our warehouse,how_to,MEDIUM,2026-11-13,closed
+201175,11309,Dashboard not loading,bug,LOW,2026-09-21,closed
+201176,11310,Queries timing out,performance,LOW,2026-10-31,closed
+201177,11310,Question about user permissions,how_to,LOW,2026-07-07,closed
+201178,11310,Invoice question,billing,LOW,2026-11-18,open
+201179,11311,API rate limit errors,integration,LOW,2026-10-18,closed
+201180,11314,Invoice question,billing,HIGH,2026-07-27,closed
+201181,11315,Queries timing out,performance,LOW,2026-07-14,closed
+201182,11315,Invoice question,billing,MEDIUM,2026-07-22,open
+201183,11317,Reports are slow,performance,LOW,2026-08-02,closed
+201184,11322,Dashboard not loading,bug,MEDIUM,2026-11-04,closed
+201185,11324,Sync error with data source,bug,MEDIUM,2026-10-30,closed
+201186,11325,API rate limit errors,integration,HIGH,2026-11-25,open
+201187,11326,Reports are slow,performance,MEDIUM,2026-10-28,closed
+201188,11326,Export fails for large reports,bug,MEDIUM,2026-11-27,open
+201189,11326,Sync error with data source,bug,LOW,2026-08-31,open
+201190,11327,API rate limit errors,integration,LOW,2026-08-28,closed
+201191,11329,Salesforce sync stopped,integration,MEDIUM,2026-09-23,closed
+201192,11329,Queries timing out,performance,MEDIUM,2026-10-12,closed
+201193,11329,Export fails for large reports,bug,MEDIUM,2026-11-08,open
+201194,11329,Reports are slow,performance,MEDIUM,2026-09-06,closed
+201195,11330,How do I set up alerts?,how_to,LOW,2026-11-02,closed
+201196,11330,Reports are slow,performance,LOW,2026-10-25,closed
+201197,11332,Reports are slow,performance,MEDIUM,2026-08-10,open
+201198,11334,Help connecting our warehouse,how_to,MEDIUM,2026-11-01,closed
+201199,11334,Salesforce sync stopped,integration,LOW,2026-07-04,closed
+201200,11334,How do I set up alerts?,how_to,MEDIUM,2026-07-02,closed
+201201,11334,Salesforce sync stopped,integration,MEDIUM,2026-11-26,open
+201202,11336,API rate limit errors,integration,LOW,2026-08-10,closed
+201203,11339,API rate limit errors,integration,MEDIUM,2026-06-27,closed
+201204,11339,API rate limit errors,integration,MEDIUM,2026-09-16,closed
+201205,11339,Question about user permissions,how_to,MEDIUM,2026-06-14,closed
+201206,11341,Export fails for large reports,bug,LOW,2026-10-13,open
+201207,11342,How do I set up alerts?,how_to,LOW,2026-08-06,closed
+201208,11343,Question about user permissions,how_to,LOW,2026-09-27,closed
+201209,11344,Export fails for large reports,bug,LOW,2026-08-23,closed
+201210,11348,Reports are slow,performance,LOW,2026-07-07,closed
+201211,11352,Reports are slow,performance,MEDIUM,2026-09-13,closed
+201212,11352,Salesforce sync stopped,integration,LOW,2026-10-08,closed
+201213,11352,Queries timing out,performance,MEDIUM,2026-07-21,closed
+201214,11352,Update billing contact,billing,LOW,2026-08-03,closed
+201215,11355,Update billing contact,billing,LOW,2026-07-27,closed
+201216,11355,Update billing contact,billing,MEDIUM,2026-06-18,closed
+201217,11355,Question about user permissions,how_to,MEDIUM,2026-09-11,closed
+201218,11357,API rate limit errors,integration,HIGH,2026-07-09,closed
+201219,11363,Help connecting our warehouse,how_to,MEDIUM,2026-11-28,open
+201220,11363,Help connecting our warehouse,how_to,MEDIUM,2026-11-04,closed
+201221,11363,Reports are slow,performance,MEDIUM,2026-07-20,closed
+201222,11364,Queries timing out,performance,LOW,2026-09-12,closed
+201223,11365,Update billing contact,billing,MEDIUM,2026-07-21,closed
+201224,11366,How do I set up alerts?,how_to,MEDIUM,2026-08-18,closed
+201225,11366,Invoice question,billing,MEDIUM,2026-07-19,closed
+201226,11368,Update billing contact,billing,MEDIUM,2026-06-30,closed
+201227,11371,API rate limit errors,integration,MEDIUM,2026-07-16,closed
+201228,11371,Queries timing out,performance,MEDIUM,2026-11-29,open
+201229,11372,API rate limit errors,integration,MEDIUM,2026-10-22,closed
+201230,11373,Reports are slow,performance,MEDIUM,2026-07-23,closed
+201231,11373,Invoice question,billing,LOW,2026-07-03,closed
+201232,11374,Question about user permissions,how_to,LOW,2026-08-04,closed
+201233,11374,Dashboard not loading,bug,LOW,2026-11-13,open
+201234,11375,Invoice question,billing,LOW,2026-10-20,open
+201235,11375,Help connecting our warehouse,how_to,LOW,2026-08-06,closed
+201236,11375,Help connecting our warehouse,how_to,LOW,2026-08-12,closed
+201237,11376,Salesforce sync stopped,integration,MEDIUM,2026-06-16,open
+201238,11381,How do I set up alerts?,how_to,LOW,2026-09-17,closed
+201239,11381,API rate limit errors,integration,LOW,2026-09-26,closed
+201240,11381,Salesforce sync stopped,integration,LOW,2026-11-10,closed
+201241,11384,Question about user permissions,how_to,MEDIUM,2026-10-17,closed
+201242,11386,Reports are slow,performance,LOW,2026-06-09,closed
+201243,11387,Salesforce sync stopped,integration,LOW,2026-10-07,closed
+201244,11388,Sync error with data source,bug,LOW,2026-10-18,open
+201245,11389,Question about user permissions,how_to,LOW,2026-08-17,closed
+201246,11390,API rate limit errors,integration,MEDIUM,2026-12-01,open
+201247,11395,Question about user permissions,how_to,MEDIUM,2026-07-06,closed
+201248,11396,Salesforce sync stopped,integration,LOW,2026-11-19,open
+201249,11397,Question about user permissions,how_to,MEDIUM,2026-11-18,open
+201250,11397,Sync error with data source,bug,LOW,2026-11-09,closed
+201251,11398,Reports are slow,performance,LOW,2026-11-07,open
+201252,11399,Queries timing out,performance,LOW,2026-11-15,closed
+201253,11400,Question about user permissions,how_to,HIGH,2026-10-04,closed
+201254,11400,API rate limit errors,integration,LOW,2026-11-17,open
+201255,11403,Salesforce sync stopped,integration,HIGH,2026-07-21,open
+201256,11405,Invoice question,billing,MEDIUM,2026-09-09,open
+201257,11405,Invoice question,billing,LOW,2026-10-28,closed
+201258,11405,Invoice question,billing,MEDIUM,2026-06-30,open
+201259,11406,API rate limit errors,integration,HIGH,2026-09-12,closed
+201260,11407,Queries timing out,performance,LOW,2026-10-08,closed
+201261,11408,Question about user permissions,how_to,LOW,2026-07-17,closed
+201262,11408,Queries timing out,performance,LOW,2026-10-31,closed
+201263,11409,Question about user permissions,how_to,MEDIUM,2026-07-01,closed
+201264,11411,Update billing contact,billing,MEDIUM,2026-10-24,open
+201265,11411,Invoice question,billing,MEDIUM,2026-06-26,open
+201266,11414,Dashboard not loading,bug,HIGH,2026-09-08,closed
+201267,11414,API rate limit errors,integration,HIGH,2026-11-21,open
+201268,11414,Salesforce sync stopped,integration,HIGH,2026-09-05,closed
+201269,11414,Salesforce sync stopped,integration,HIGH,2026-10-17,closed
+201270,11414,Dashboard not loading,bug,MEDIUM,2026-11-19,open
+201271,11414,Sync error with data source,bug,MEDIUM,2026-10-19,closed
+201272,11415,API rate limit errors,integration,LOW,2026-08-18,closed
+201273,11415,Update billing contact,billing,HIGH,2026-08-03,closed
+201274,11419,API rate limit errors,integration,LOW,2026-11-04,closed
+201275,11421,API rate limit errors,integration,LOW,2026-09-20,closed
+201276,11422,Update billing contact,billing,MEDIUM,2026-07-14,closed
+201277,11422,How do I set up alerts?,how_to,MEDIUM,2026-09-16,closed
+201278,11423,Reports are slow,performance,MEDIUM,2026-09-12,open
+201279,11424,Reports are slow,performance,LOW,2026-10-07,closed
+201280,11425,Queries timing out,performance,LOW,2026-11-17,open
+201281,11426,Sync error with data source,bug,LOW,2026-09-11,closed
+201282,11426,Reports are slow,performance,MEDIUM,2026-06-05,closed
+201283,11426,Reports are slow,performance,HIGH,2026-11-05,closed
+201284,11430,Export fails for large reports,bug,LOW,2026-08-13,closed
+201285,11431,Queries timing out,performance,MEDIUM,2026-06-29,closed
+201286,11433,Reports are slow,performance,LOW,2026-09-17,closed
+201287,11433,Salesforce sync stopped,integration,LOW,2026-07-22,closed
+201288,11434,Reports are slow,performance,LOW,2026-08-28,open
+201289,11436,Invoice question,billing,LOW,2026-11-22,open
+201290,11437,Help connecting our warehouse,how_to,HIGH,2026-07-28,open
+201291,11437,Export fails for large reports,bug,HIGH,2026-07-10,closed
+201292,11440,Question about user permissions,how_to,LOW,2026-11-16,closed
+201293,11441,Question about user permissions,how_to,MEDIUM,2026-06-30,closed
+201294,11441,Export fails for large reports,bug,LOW,2026-10-22,closed
+201295,11443,Reports are slow,performance,LOW,2026-09-14,closed
+201296,11445,How do I set up alerts?,how_to,HIGH,2026-10-12,closed
+201297,11445,Salesforce sync stopped,integration,LOW,2026-08-01,closed
+201298,11445,Invoice question,billing,LOW,2026-06-27,closed
+201299,11447,Invoice question,billing,LOW,2026-11-29,open
+201300,11447,API rate limit errors,integration,HIGH,2026-10-19,closed
+201301,11447,API rate limit errors,integration,MEDIUM,2026-11-20,open
+201302,11447,Export fails for large reports,bug,MEDIUM,2026-10-30,open
+201303,11448,Update billing contact,billing,MEDIUM,2026-09-11,closed
+201304,11450,Update billing contact,billing,LOW,2026-07-30,closed
+201305,11450,Dashboard not loading,bug,MEDIUM,2026-08-12,open
+201306,11451,Invoice question,billing,MEDIUM,2026-06-11,closed
+201307,11452,Queries timing out,performance,LOW,2026-09-24,closed
+201308,11452,API rate limit errors,integration,LOW,2026-10-11,closed
+201309,11455,Queries timing out,performance,LOW,2026-07-06,closed
+201310,11455,API rate limit errors,integration,LOW,2026-11-27,open
+201311,11455,Export fails for large reports,bug,LOW,2026-06-27,closed
+201312,11458,Export fails for large reports,bug,MEDIUM,2026-08-23,closed
+201313,11458,Help connecting our warehouse,how_to,MEDIUM,2026-11-09,closed
+201314,11459,Queries timing out,performance,HIGH,2026-10-21,closed
+201315,11459,Update billing contact,billing,MEDIUM,2026-10-07,closed
+201316,11459,Salesforce sync stopped,integration,LOW,2026-10-20,closed
+201317,11459,Reports are slow,performance,LOW,2026-09-24,closed
+201318,11461,Invoice question,billing,MEDIUM,2026-10-26,closed
+201319,11462,Update billing contact,billing,LOW,2026-07-28,closed
+201320,11462,Reports are slow,performance,MEDIUM,2026-09-26,closed
+201321,11462,Dashboard not loading,bug,MEDIUM,2026-08-24,closed
+201322,11463,Help connecting our warehouse,how_to,LOW,2026-07-01,closed
+201323,11463,How do I set up alerts?,how_to,MEDIUM,2026-11-27,open
+201324,11464,Dashboard not loading,bug,LOW,2026-11-28,open
+201325,11464,Update billing contact,billing,MEDIUM,2026-07-08,closed
+201326,11465,API rate limit errors,integration,MEDIUM,2026-06-19,closed
+201327,11466,Queries timing out,performance,MEDIUM,2026-08-22,open
+201328,11466,Export fails for large reports,bug,LOW,2026-10-12,closed
+201329,11468,Question about user permissions,how_to,LOW,2026-08-26,closed
+201330,11469,Reports are slow,performance,MEDIUM,2026-06-25,closed
+201331,11470,Queries timing out,performance,LOW,2026-09-11,closed
+201332,11471,Update billing contact,billing,LOW,2026-09-07,closed
+201333,11471,Update billing contact,billing,HIGH,2026-08-16,closed
+201334,11473,Queries timing out,performance,MEDIUM,2026-07-18,closed
+201335,11476,Question about user permissions,how_to,LOW,2026-11-16,closed
+201336,11477,How do I set up alerts?,how_to,MEDIUM,2026-08-26,closed
+201337,11478,Question about user permissions,how_to,LOW,2026-06-18,closed
+201338,11479,Help connecting our warehouse,how_to,MEDIUM,2026-08-27,closed
+201339,11480,Question about user permissions,how_to,MEDIUM,2026-11-23,open
+201340,11481,Export fails for large reports,bug,MEDIUM,2026-06-20,closed
+201341,11482,Queries timing out,performance,HIGH,2026-07-06,closed
+201342,11482,Sync error with data source,bug,LOW,2026-07-11,open
+201343,11482,Queries timing out,performance,MEDIUM,2026-07-20,closed
+201344,11483,Reports are slow,performance,LOW,2026-10-05,closed
+201345,11483,Question about user permissions,how_to,LOW,2026-07-24,closed
+201346,11484,Help connecting our warehouse,how_to,LOW,2026-10-23,closed
+201347,11485,Reports are slow,performance,MEDIUM,2026-10-30,open
+201348,11485,How do I set up alerts?,how_to,LOW,2026-10-30,closed
+201349,11488,Export fails for large reports,bug,MEDIUM,2026-10-17,closed
+201350,11488,API rate limit errors,integration,LOW,2026-08-01,closed
+201351,11491,Update billing contact,billing,HIGH,2026-07-01,closed
+201352,11491,Reports are slow,performance,MEDIUM,2026-09-20,closed
+201353,11492,Queries timing out,performance,LOW,2026-11-20,open
+201354,11496,Question about user permissions,how_to,LOW,2026-08-21,closed
+201355,11497,Invoice question,billing,HIGH,2026-09-18,closed
+201356,11498,How do I set up alerts?,how_to,MEDIUM,2026-07-16,closed
+201357,11499,Invoice question,billing,LOW,2026-12-01,open
+201358,11500,API rate limit errors,integration,HIGH,2026-11-04,closed
+201359,11500,Salesforce sync stopped,integration,MEDIUM,2026-09-07,closed
+201360,11500,Dashboard not loading,bug,HIGH,2026-09-21,closed
+201361,11500,Export fails for large reports,bug,MEDIUM,2026-09-26,closed
+201362,11500,Salesforce sync stopped,integration,MEDIUM,2026-10-03,closed
+201363,11500,Export fails for large reports,bug,HIGH,2026-11-22,open
+201364,11502,API rate limit errors,integration,LOW,2026-11-24,open
+201365,11502,Sync error with data source,bug,LOW,2026-08-26,closed
+201366,11503,Invoice question,billing,LOW,2026-07-19,closed
+201367,11503,Invoice question,billing,LOW,2026-08-29,closed
+201368,11504,Question about user permissions,how_to,LOW,2026-07-14,open
+201369,11504,Export fails for large reports,bug,MEDIUM,2026-11-01,closed
+201370,11504,Reports are slow,performance,HIGH,2026-11-22,open
+201371,11504,Export fails for large reports,bug,MEDIUM,2026-09-30,closed
+201372,11504,Sync error with data source,bug,MEDIUM,2026-11-02,closed
+201373,11505,How do I set up alerts?,how_to,MEDIUM,2026-07-15,closed
+201374,11507,Salesforce sync stopped,integration,MEDIUM,2026-10-24,closed
+201375,11510,API rate limit errors,integration,MEDIUM,2026-06-12,closed
+201376,11511,Reports are slow,performance,MEDIUM,2026-10-21,closed
+201377,11513,API rate limit errors,integration,HIGH,2026-11-28,open
+201378,11513,How do I set up alerts?,how_to,LOW,2026-09-17,closed
+201379,11514,Question about user permissions,how_to,LOW,2026-09-28,closed
+201380,11515,Help connecting our warehouse,how_to,MEDIUM,2026-09-12,closed
+201381,11515,Dashboard not loading,bug,MEDIUM,2026-10-21,closed
+201382,11516,Queries timing out,performance,LOW,2026-11-24,open
+201383,11518,Question about user permissions,how_to,LOW,2026-06-10,closed
+201384,11518,API rate limit errors,integration,MEDIUM,2026-10-31,closed
+201385,11520,How do I set up alerts?,how_to,LOW,2026-06-29,closed
+201386,11521,Update billing contact,billing,MEDIUM,2026-11-24,open
+201387,11521,API rate limit errors,integration,MEDIUM,2026-10-16,open
+201388,11522,How do I set up alerts?,how_to,LOW,2026-09-17,closed
+201389,11524,Salesforce sync stopped,integration,LOW,2026-09-29,open
+201390,11525,Dashboard not loading,bug,MEDIUM,2026-07-10,closed
+201391,11526,Help connecting our warehouse,how_to,MEDIUM,2026-11-03,closed
+201392,11527,Question about user permissions,how_to,LOW,2026-06-19,closed
+201393,11528,Question about user permissions,how_to,LOW,2026-11-17,open
+201394,11528,Invoice question,billing,MEDIUM,2026-08-27,closed
+201395,11530,Update billing contact,billing,MEDIUM,2026-11-16,closed
+201396,11532,Invoice question,billing,MEDIUM,2026-07-02,closed
+201397,11533,Queries timing out,performance,MEDIUM,2026-09-04,closed
+201398,11533,Sync error with data source,bug,MEDIUM,2026-09-03,closed
+201399,11533,Queries timing out,performance,HIGH,2026-09-16,closed
+201400,11533,Queries timing out,performance,HIGH,2026-11-26,open
+201401,11533,Salesforce sync stopped,integration,HIGH,2026-09-15,closed
+201402,11535,Update billing contact,billing,LOW,2026-11-16,closed
+201403,11537,Salesforce sync stopped,integration,MEDIUM,2026-10-12,closed
+201404,11540,Help connecting our warehouse,how_to,LOW,2026-11-29,open
+201405,11542,Salesforce sync stopped,integration,LOW,2026-07-21,closed
+201406,11544,Reports are slow,performance,MEDIUM,2026-10-29,closed
+201407,11544,Question about user permissions,how_to,MEDIUM,2026-11-29,open
+201408,11545,How do I set up alerts?,how_to,HIGH,2026-09-25,closed
+201409,11545,Help connecting our warehouse,how_to,MEDIUM,2026-08-28,closed
+201410,11546,Queries timing out,performance,LOW,2026-09-03,closed
+201411,11549,Invoice question,billing,MEDIUM,2026-11-07,closed
+201412,11551,Question about user permissions,how_to,LOW,2026-11-05,closed
+201413,11554,Salesforce sync stopped,integration,MEDIUM,2026-10-17,closed
+201414,11554,Dashboard not loading,bug,MEDIUM,2026-11-22,open
+201415,11555,API rate limit errors,integration,MEDIUM,2026-07-17,closed
+201416,11556,Invoice question,billing,LOW,2026-07-09,closed
+201417,11556,Sync error with data source,bug,MEDIUM,2026-06-28,open
+201418,11556,API rate limit errors,integration,HIGH,2026-06-27,closed
+201419,11557,API rate limit errors,integration,LOW,2026-07-19,open
+201420,11559,Reports are slow,performance,LOW,2026-08-10,closed
+201421,11561,Invoice question,billing,MEDIUM,2026-06-04,closed
+201422,11563,Salesforce sync stopped,integration,MEDIUM,2026-06-22,closed
+201423,11566,Invoice question,billing,MEDIUM,2026-09-10,closed
+201424,11566,Queries timing out,performance,LOW,2026-08-11,closed
+201425,11567,Salesforce sync stopped,integration,LOW,2026-10-02,closed
+201426,11567,Reports are slow,performance,LOW,2026-09-14,open
+201427,11567,Reports are slow,performance,LOW,2026-09-22,closed
+201428,11571,How do I set up alerts?,how_to,LOW,2026-07-16,closed
+201429,11571,Update billing contact,billing,LOW,2026-10-09,closed
+201430,11573,Reports are slow,performance,MEDIUM,2026-11-26,open
+201431,11574,How do I set up alerts?,how_to,MEDIUM,2026-06-23,open
+201432,11574,Sync error with data source,bug,HIGH,2026-10-11,closed
+201433,11574,Queries timing out,performance,HIGH,2026-11-27,open
+201434,11574,Queries timing out,performance,MEDIUM,2026-11-19,open
+201435,11574,Queries timing out,performance,MEDIUM,2026-10-20,closed
+201436,11574,Reports are slow,performance,MEDIUM,2026-10-05,closed
+201437,11576,Dashboard not loading,bug,LOW,2026-11-10,closed
+201438,11576,API rate limit errors,integration,MEDIUM,2026-07-30,closed
+201439,11576,Sync error with data source,bug,MEDIUM,2026-10-13,closed
+201440,11578,Queries timing out,performance,MEDIUM,2026-11-08,closed
+201441,11578,Help connecting our warehouse,how_to,MEDIUM,2026-10-19,closed
+201442,11578,Queries timing out,performance,LOW,2026-11-19,open
+201443,11582,API rate limit errors,integration,MEDIUM,2026-11-20,open
+201444,11582,Invoice question,billing,MEDIUM,2026-11-01,closed
+201445,11583,Sync error with data source,bug,LOW,2026-11-05,open
+201446,11585,Update billing contact,billing,MEDIUM,2026-11-09,open
+201447,11587,Dashboard not loading,bug,MEDIUM,2026-06-05,closed
+201448,11592,Export fails for large reports,bug,HIGH,2026-06-09,closed
+201449,11592,Help connecting our warehouse,how_to,LOW,2026-06-16,open
+201450,11593,Reports are slow,performance,HIGH,2026-06-21,closed
+201451,11595,Invoice question,billing,MEDIUM,2026-10-13,closed
+201452,11595,Queries timing out,performance,LOW,2026-07-20,closed
+201453,11595,Question about user permissions,how_to,LOW,2026-10-21,closed
+201454,11597,Update billing contact,billing,LOW,2026-06-12,closed
+201455,11597,Queries timing out,performance,MEDIUM,2026-08-13,closed
+201456,11606,Salesforce sync stopped,integration,HIGH,2026-10-24,open
+201457,11608,Question about user permissions,how_to,LOW,2026-09-28,closed
+201458,11609,Invoice question,billing,LOW,2026-09-24,closed
+201459,11610,Dashboard not loading,bug,LOW,2026-08-04,closed
+201460,11612,Help connecting our warehouse,how_to,LOW,2026-10-29,closed
+201461,11614,Dashboard not loading,bug,MEDIUM,2026-07-24,closed
+201462,11616,API rate limit errors,integration,MEDIUM,2026-10-20,closed
+201463,11616,Sync error with data source,bug,MEDIUM,2026-09-17,closed
+201464,11616,Sync error with data source,bug,HIGH,2026-09-04,closed
+201465,11616,API rate limit errors,integration,MEDIUM,2026-09-04,closed
+201466,11616,Queries timing out,performance,MEDIUM,2026-10-28,closed
+201467,11621,API rate limit errors,integration,MEDIUM,2026-10-14,open
+201468,11621,Update billing contact,billing,MEDIUM,2026-11-22,open
+201469,11622,Sync error with data source,bug,LOW,2026-07-28,closed
+201470,11622,Help connecting our warehouse,how_to,MEDIUM,2026-11-17,open
+201471,11622,Queries timing out,performance,LOW,2026-08-01,open
+201472,11622,API rate limit errors,integration,LOW,2026-07-26,closed
+201473,11622,Queries timing out,performance,LOW,2026-06-12,closed
+201474,11624,API rate limit errors,integration,HIGH,2026-08-29,open
+201475,11626,Reports are slow,performance,MEDIUM,2026-08-27,closed
+201476,11628,Update billing contact,billing,LOW,2026-08-08,closed
+201477,11630,Dashboard not loading,bug,LOW,2026-07-05,closed
+201478,11631,Invoice question,billing,MEDIUM,2026-11-15,closed
+201479,11632,Export fails for large reports,bug,LOW,2026-06-28,closed
+201480,11632,Update billing contact,billing,MEDIUM,2026-08-28,closed
+201481,11633,Update billing contact,billing,LOW,2026-09-23,closed
+201482,11634,Queries timing out,performance,MEDIUM,2026-10-03,closed
+201483,11634,Dashboard not loading,bug,MEDIUM,2026-11-22,open
+201484,11634,Reports are slow,performance,HIGH,2026-09-17,closed
+201485,11635,Salesforce sync stopped,integration,LOW,2026-09-22,closed
+201486,11635,Queries timing out,performance,MEDIUM,2026-10-18,closed
+201487,11637,Dashboard not loading,bug,HIGH,2026-10-25,closed
+201488,11637,API rate limit errors,integration,HIGH,2026-11-04,closed
+201489,11637,Export fails for large reports,bug,HIGH,2026-11-21,open
+201490,11637,Dashboard not loading,bug,MEDIUM,2026-10-23,open
+201491,11637,Dashboard not loading,bug,MEDIUM,2026-09-16,closed
+201492,11637,API rate limit errors,integration,HIGH,2026-09-28,closed
+201493,11637,Dashboard not loading,bug,HIGH,2026-10-14,closed
+201494,11638,Invoice question,billing,HIGH,2026-11-19,open
+201495,11638,Invoice question,billing,MEDIUM,2026-10-20,closed
+201496,11645,Queries timing out,performance,HIGH,2026-11-27,open
+201497,11648,Reports are slow,performance,LOW,2026-06-29,closed
+201498,11652,Reports are slow,performance,MEDIUM,2026-09-06,closed
+201499,11653,API rate limit errors,integration,LOW,2026-07-02,open
+201500,11654,Invoice question,billing,MEDIUM,2026-08-17,closed
+201501,11654,Queries timing out,performance,MEDIUM,2026-09-24,closed
+201502,11655,Question about user permissions,how_to,MEDIUM,2026-08-18,closed
+201503,11655,Queries timing out,performance,MEDIUM,2026-09-27,closed
+201504,11655,Salesforce sync stopped,integration,HIGH,2026-11-12,closed
+201505,11655,Export fails for large reports,bug,HIGH,2026-09-22,closed
+201506,11656,Reports are slow,performance,LOW,2026-11-13,closed
+201507,11658,Reports are slow,performance,LOW,2026-07-04,closed
+201508,11659,How do I set up alerts?,how_to,LOW,2026-07-11,closed
+201509,11660,Salesforce sync stopped,integration,MEDIUM,2026-06-22,closed
+201510,11661,Sync error with data source,bug,MEDIUM,2026-06-24,closed
+201511,11664,Export fails for large reports,bug,MEDIUM,2026-10-15,closed
+201512,11666,Queries timing out,performance,MEDIUM,2026-10-07,closed
+201513,11668,Export fails for large reports,bug,HIGH,2026-07-17,closed
+201514,11669,API rate limit errors,integration,LOW,2026-08-23,open
+201515,11670,Queries timing out,performance,MEDIUM,2026-08-21,open
+201516,11671,Salesforce sync stopped,integration,LOW,2026-10-22,closed
+201517,11673,Invoice question,billing,MEDIUM,2026-08-01,closed
+201518,11673,Sync error with data source,bug,LOW,2026-06-11,closed
+201519,11674,API rate limit errors,integration,LOW,2026-08-26,open
+201520,11675,Help connecting our warehouse,how_to,MEDIUM,2026-09-05,open
+201521,11677,Salesforce sync stopped,integration,LOW,2026-11-17,open
+201522,11681,Queries timing out,performance,LOW,2026-11-19,open
+201523,11682,Sync error with data source,bug,MEDIUM,2026-06-05,open
+201524,11682,Dashboard not loading,bug,HIGH,2026-08-31,closed
+201525,11682,Queries timing out,performance,LOW,2026-09-27,closed
+201526,11684,Invoice question,billing,LOW,2026-09-29,closed
+201527,11685,Invoice question,billing,MEDIUM,2026-10-14,closed
+201528,11686,API rate limit errors,integration,MEDIUM,2026-08-06,closed
+201529,11687,Help connecting our warehouse,how_to,LOW,2026-11-09,closed
+201530,11687,API rate limit errors,integration,MEDIUM,2026-06-16,closed
+201531,11687,Reports are slow,performance,MEDIUM,2026-07-26,closed
+201532,11688,API rate limit errors,integration,MEDIUM,2026-07-12,closed
+201533,11688,How do I set up alerts?,how_to,MEDIUM,2026-06-09,open
+201534,11689,Salesforce sync stopped,integration,MEDIUM,2026-06-17,open
+201535,11692,API rate limit errors,integration,MEDIUM,2026-09-01,closed
+201536,11692,Invoice question,billing,MEDIUM,2026-09-28,closed
+201537,11693,API rate limit errors,integration,LOW,2026-07-10,closed
+201538,11694,Salesforce sync stopped,integration,HIGH,2026-09-28,closed
+201539,11695,Export fails for large reports,bug,LOW,2026-10-08,closed
+201540,11696,Reports are slow,performance,LOW,2026-08-05,closed
+201541,11696,Salesforce sync stopped,integration,MEDIUM,2026-09-25,closed
+201542,11698,Invoice question,billing,MEDIUM,2026-07-28,closed
+201543,11699,Help connecting our warehouse,how_to,LOW,2026-10-27,closed
+201544,11702,Queries timing out,performance,HIGH,2026-10-05,closed
+201545,11702,Question about user permissions,how_to,LOW,2026-07-08,closed
+201546,11707,Queries timing out,performance,MEDIUM,2026-11-11,open
+201547,11707,Queries timing out,performance,MEDIUM,2026-09-19,closed
+201548,11708,Invoice question,billing,LOW,2026-07-25,closed
+201549,11708,Help connecting our warehouse,how_to,LOW,2026-11-09,closed
+201550,11710,How do I set up alerts?,how_to,MEDIUM,2026-09-07,closed
+201551,11711,How do I set up alerts?,how_to,LOW,2026-08-21,closed
+201552,11712,Question about user permissions,how_to,MEDIUM,2026-10-11,closed
+201553,11716,Help connecting our warehouse,how_to,LOW,2026-09-19,closed
+201554,11718,Question about user permissions,how_to,MEDIUM,2026-09-21,closed
+201555,11718,Dashboard not loading,bug,MEDIUM,2026-08-19,closed
+201556,11718,Export fails for large reports,bug,HIGH,2026-09-26,open
+201557,11718,Reports are slow,performance,HIGH,2026-09-18,closed
+201558,11718,Salesforce sync stopped,integration,MEDIUM,2026-11-21,open
+201559,11720,Salesforce sync stopped,integration,LOW,2026-07-30,closed
+201560,11720,Dashboard not loading,bug,MEDIUM,2026-09-19,closed
+201561,11721,Dashboard not loading,bug,MEDIUM,2026-08-31,closed
+201562,11723,Sync error with data source,bug,LOW,2026-07-05,closed
+201563,11725,How do I set up alerts?,how_to,LOW,2026-06-06,closed
+201564,11725,Invoice question,billing,LOW,2026-11-07,closed
+201565,11726,Question about user permissions,how_to,LOW,2026-09-18,closed
+201566,11727,How do I set up alerts?,how_to,MEDIUM,2026-11-05,closed
+201567,11727,Invoice question,billing,LOW,2026-11-12,closed
+201568,11728,How do I set up alerts?,how_to,LOW,2026-07-28,closed
+201569,11728,Reports are slow,performance,HIGH,2026-10-14,closed
+201570,11729,Update billing contact,billing,MEDIUM,2026-10-25,closed
+201571,11730,Queries timing out,performance,MEDIUM,2026-10-28,closed
+201572,11731,Reports are slow,performance,LOW,2026-07-17,closed
+201573,11731,Salesforce sync stopped,integration,MEDIUM,2026-08-30,closed
+201574,11733,Queries timing out,performance,MEDIUM,2026-07-17,closed
+201575,11735,Update billing contact,billing,MEDIUM,2026-07-18,closed
+201576,11736,Salesforce sync stopped,integration,LOW,2026-06-17,closed
+201577,11736,Export fails for large reports,bug,LOW,2026-08-14,open
+201578,11740,Reports are slow,performance,HIGH,2026-08-15,closed
+201579,11741,How do I set up alerts?,how_to,MEDIUM,2026-11-22,open
+201580,11741,Export fails for large reports,bug,LOW,2026-09-19,open
+201581,11742,Update billing contact,billing,LOW,2026-08-09,closed
+201582,11742,Update billing contact,billing,MEDIUM,2026-07-29,closed
+201583,11743,Salesforce sync stopped,integration,LOW,2026-06-09,closed
+201584,11744,Reports are slow,performance,MEDIUM,2026-07-26,closed
+201585,11744,Question about user permissions,how_to,LOW,2026-06-18,closed
+201586,11744,Salesforce sync stopped,integration,LOW,2026-10-05,open
+201587,11745,Salesforce sync stopped,integration,MEDIUM,2026-06-06,closed
+201588,11745,Sync error with data source,bug,MEDIUM,2026-10-28,closed
+201589,11745,Invoice question,billing,LOW,2026-08-30,open
+201590,11745,API rate limit errors,integration,MEDIUM,2026-11-16,closed
+201591,11746,Invoice question,billing,MEDIUM,2026-11-16,closed
+201592,11750,API rate limit errors,integration,LOW,2026-10-30,closed
+201593,11751,How do I set up alerts?,how_to,MEDIUM,2026-11-07,open
+201594,11752,Reports are slow,performance,MEDIUM,2026-09-10,open
+201595,11752,Queries timing out,performance,MEDIUM,2026-08-17,closed
+201596,11754,Salesforce sync stopped,integration,HIGH,2026-10-13,closed
+201597,11754,Reports are slow,performance,LOW,2026-11-28,open
+201598,11756,Invoice question,billing,MEDIUM,2026-11-25,open
+201599,11756,Dashboard not loading,bug,LOW,2026-11-30,open
+201600,11756,Salesforce sync stopped,integration,LOW,2026-11-15,closed
+201601,11757,Salesforce sync stopped,integration,MEDIUM,2026-11-24,open
+201602,11758,Help connecting our warehouse,how_to,LOW,2026-06-11,closed
+201603,11759,Export fails for large reports,bug,MEDIUM,2026-06-15,closed
+201604,11759,How do I set up alerts?,how_to,LOW,2026-11-09,closed
+201605,11763,Salesforce sync stopped,integration,MEDIUM,2026-08-25,closed
+201606,11764,Dashboard not loading,bug,LOW,2026-08-18,open
+201607,11765,Queries timing out,performance,HIGH,2026-10-27,closed
+201608,11766,Reports are slow,performance,MEDIUM,2026-09-15,closed
+201609,11766,Help connecting our warehouse,how_to,LOW,2026-09-23,closed
+201610,11766,Export fails for large reports,bug,MEDIUM,2026-09-13,open
+201611,11766,Export fails for large reports,bug,MEDIUM,2026-10-02,closed
+201612,11768,Dashboard not loading,bug,HIGH,2026-09-29,open
+201613,11771,Help connecting our warehouse,how_to,LOW,2026-08-08,closed
+201614,11771,Help connecting our warehouse,how_to,LOW,2026-08-20,closed
+201615,11772,Update billing contact,billing,LOW,2026-06-16,closed
+201616,11773,Invoice question,billing,HIGH,2026-10-06,closed
+201617,11774,Dashboard not loading,bug,LOW,2026-11-19,open
+201618,11774,Update billing contact,billing,MEDIUM,2026-10-03,closed
+201619,11775,How do I set up alerts?,how_to,LOW,2026-10-23,closed
+201620,11775,Invoice question,billing,MEDIUM,2026-07-17,closed
+201621,11776,Update billing contact,billing,LOW,2026-10-18,closed
+201622,11776,Sync error with data source,bug,MEDIUM,2026-07-29,closed
+201623,11776,Sync error with data source,bug,LOW,2026-08-21,closed
+201624,11777,Invoice question,billing,HIGH,2026-08-29,closed
+201625,11777,Invoice question,billing,MEDIUM,2026-07-06,closed
+201626,11777,Invoice question,billing,LOW,2026-06-21,closed
+201627,11779,Salesforce sync stopped,integration,MEDIUM,2026-08-16,open
+201628,11779,Queries timing out,performance,MEDIUM,2026-11-13,closed
+201629,11779,Reports are slow,performance,LOW,2026-08-20,open
+201630,11780,Sync error with data source,bug,LOW,2026-09-19,closed
+201631,11781,Salesforce sync stopped,integration,HIGH,2026-07-14,closed
+201632,11783,API rate limit errors,integration,HIGH,2026-11-03,closed
+201633,11784,Update billing contact,billing,LOW,2026-11-05,closed
+201634,11784,Help connecting our warehouse,how_to,LOW,2026-08-07,open
+201635,11784,Update billing contact,billing,LOW,2026-07-28,closed
+201636,11786,Update billing contact,billing,LOW,2026-10-20,closed
+201637,11787,Salesforce sync stopped,integration,HIGH,2026-06-13,closed
+201638,11788,Update billing contact,billing,MEDIUM,2026-09-13,closed
+201639,11789,Help connecting our warehouse,how_to,MEDIUM,2026-06-29,closed
+201640,11790,Update billing contact,billing,MEDIUM,2026-07-10,closed
+201641,11790,Invoice question,billing,MEDIUM,2026-11-13,closed
+201642,11790,Dashboard not loading,bug,LOW,2026-08-01,closed
+201643,11790,Help connecting our warehouse,how_to,MEDIUM,2026-09-09,closed
+201644,11792,Salesforce sync stopped,integration,LOW,2026-09-01,closed
+201645,11794,Reports are slow,performance,MEDIUM,2026-11-03,closed
+201646,11799,Help connecting our warehouse,how_to,LOW,2026-10-13,closed
+201647,11799,Update billing contact,billing,MEDIUM,2026-10-12,closed
+201648,11799,Update billing contact,billing,LOW,2026-10-27,closed
+201649,11799,Reports are slow,performance,LOW,2026-08-25,closed
+201650,11799,Reports are slow,performance,MEDIUM,2026-10-25,closed
+201651,11800,API rate limit errors,integration,MEDIUM,2026-07-22,closed
+201652,11801,How do I set up alerts?,how_to,HIGH,2026-10-24,closed
+201653,11801,How do I set up alerts?,how_to,MEDIUM,2026-11-01,closed
+201654,11802,Invoice question,billing,MEDIUM,2026-08-23,closed
+201655,11805,API rate limit errors,integration,LOW,2026-08-10,closed
+201656,11806,Sync error with data source,bug,MEDIUM,2026-08-13,closed
+201657,11806,Export fails for large reports,bug,MEDIUM,2026-10-03,closed
+201658,11807,Queries timing out,performance,MEDIUM,2026-07-27,closed
+201659,11807,Update billing contact,billing,MEDIUM,2026-07-23,open
+201660,11808,Export fails for large reports,bug,LOW,2026-07-21,closed
+201661,11809,Invoice question,billing,LOW,2026-09-02,closed
+201662,11812,Invoice question,billing,LOW,2026-06-23,open
+201663,11813,Sync error with data source,bug,LOW,2026-07-29,closed
+201664,11814,API rate limit errors,integration,LOW,2026-10-05,closed
+201665,11816,API rate limit errors,integration,LOW,2026-11-28,open
+201666,11816,Invoice question,billing,HIGH,2026-11-02,closed
+201667,11820,Dashboard not loading,bug,LOW,2026-11-27,open
+201668,11821,How do I set up alerts?,how_to,MEDIUM,2026-10-27,closed
+201669,11824,Update billing contact,billing,MEDIUM,2026-12-01,open
+201670,11826,Export fails for large reports,bug,HIGH,2026-06-17,closed
+201671,11832,Update billing contact,billing,LOW,2026-06-29,closed
+201672,11835,Sync error with data source,bug,MEDIUM,2026-10-11,closed
+201673,11835,How do I set up alerts?,how_to,MEDIUM,2026-09-08,closed
+201674,11836,API rate limit errors,integration,MEDIUM,2026-11-11,closed
+201675,11837,Dashboard not loading,bug,LOW,2026-07-07,closed
+201676,11837,Dashboard not loading,bug,MEDIUM,2026-10-28,closed
+201677,11843,Reports are slow,performance,LOW,2026-11-27,open
+201678,11843,Reports are slow,performance,LOW,2026-06-14,closed
+201679,11843,Salesforce sync stopped,integration,LOW,2026-08-27,closed
+201680,11844,Queries timing out,performance,MEDIUM,2026-09-28,closed
+201681,11845,Reports are slow,performance,MEDIUM,2026-08-28,closed
+201682,11846,API rate limit errors,integration,LOW,2026-09-10,closed
+201683,11846,Sync error with data source,bug,HIGH,2026-11-17,open
+201684,11847,How do I set up alerts?,how_to,LOW,2026-07-05,open
+201685,11848,Help connecting our warehouse,how_to,MEDIUM,2026-08-12,closed
+201686,11848,Salesforce sync stopped,integration,LOW,2026-08-26,open
+201687,11851,Salesforce sync stopped,integration,LOW,2026-10-29,closed
+201688,11854,API rate limit errors,integration,LOW,2026-09-12,closed
+201689,11857,Queries timing out,performance,LOW,2026-09-02,open
+201690,11861,Help connecting our warehouse,how_to,HIGH,2026-09-25,closed
+201691,11862,Salesforce sync stopped,integration,MEDIUM,2026-06-07,closed
+201692,11862,Salesforce sync stopped,integration,LOW,2026-07-23,closed
+201693,11864,Question about user permissions,how_to,LOW,2026-08-16,closed
+201694,11864,API rate limit errors,integration,MEDIUM,2026-08-10,closed
+201695,11866,Sync error with data source,bug,LOW,2026-08-24,closed
+201696,11866,Sync error with data source,bug,LOW,2026-08-13,open
+201697,11867,Reports are slow,performance,HIGH,2026-09-30,closed
+201698,11868,Dashboard not loading,bug,MEDIUM,2026-11-19,open
+201699,11868,API rate limit errors,integration,LOW,2026-07-23,closed
+201700,11869,Question about user permissions,how_to,MEDIUM,2026-07-21,closed
+201701,11872,Invoice question,billing,MEDIUM,2026-07-09,closed
+201702,11872,Invoice question,billing,LOW,2026-10-26,closed
+201703,11873,Update billing contact,billing,MEDIUM,2026-11-30,open
+201704,11873,API rate limit errors,integration,MEDIUM,2026-11-09,closed
+201705,11873,How do I set up alerts?,how_to,LOW,2026-09-10,open
+201706,11875,How do I set up alerts?,how_to,MEDIUM,2026-10-21,closed
+201707,11877,Reports are slow,performance,MEDIUM,2026-09-28,closed
+201708,11878,How do I set up alerts?,how_to,HIGH,2026-07-21,closed
+201709,11878,Sync error with data source,bug,LOW,2026-11-02,closed
+201710,11882,API rate limit errors,integration,LOW,2026-09-22,closed
+201711,11882,Queries timing out,performance,MEDIUM,2026-08-30,closed
+201712,11882,Sync error with data source,bug,MEDIUM,2026-10-06,closed
+201713,11885,Dashboard not loading,bug,MEDIUM,2026-10-30,closed
+201714,11885,Sync error with data source,bug,MEDIUM,2026-09-28,closed
+201715,11886,Queries timing out,performance,MEDIUM,2026-06-05,closed
+201716,11887,Invoice question,billing,MEDIUM,2026-11-05,closed
+201717,11887,Export fails for large reports,bug,LOW,2026-09-26,closed
+201718,11888,How do I set up alerts?,how_to,LOW,2026-10-16,closed
+201719,11888,Question about user permissions,how_to,LOW,2026-09-11,closed
+201720,11889,Reports are slow,performance,LOW,2026-09-25,closed
+201721,11890,Help connecting our warehouse,how_to,MEDIUM,2026-08-12,closed
+201722,11891,Salesforce sync stopped,integration,MEDIUM,2026-10-13,open
+201723,11891,Export fails for large reports,bug,MEDIUM,2026-09-19,closed
+201724,11891,Reports are slow,performance,HIGH,2026-09-03,closed
+201725,11891,Sync error with data source,bug,HIGH,2026-09-15,closed
+201726,11892,Salesforce sync stopped,integration,MEDIUM,2026-10-26,open
+201727,11892,API rate limit errors,integration,MEDIUM,2026-11-06,closed
+201728,11892,Export fails for large reports,bug,MEDIUM,2026-10-21,closed
+201729,11892,Salesforce sync stopped,integration,HIGH,2026-11-21,open
+201730,11896,Salesforce sync stopped,integration,MEDIUM,2026-08-07,closed
+201731,11898,Salesforce sync stopped,integration,HIGH,2026-09-30,closed
+201732,11898,Queries timing out,performance,MEDIUM,2026-11-21,open
+201733,11898,Dashboard not loading,bug,HIGH,2026-11-16,closed
+201734,11898,Queries timing out,performance,HIGH,2026-10-01,closed
+201735,11900,Update billing contact,billing,HIGH,2026-11-01,closed
+201736,11900,Dashboard not loading,bug,LOW,2026-11-22,open
+201737,11901,Sync error with data source,bug,LOW,2026-06-13,closed
+201738,11903,Update billing contact,billing,MEDIUM,2026-06-05,closed
+201739,11904,Reports are slow,performance,MEDIUM,2026-10-25,closed
+201740,11904,Sync error with data source,bug,MEDIUM,2026-11-13,closed
+201741,11905,Invoice question,billing,LOW,2026-09-09,closed
+201742,11907,Queries timing out,performance,LOW,2026-09-11,closed
+201743,11907,API rate limit errors,integration,LOW,2026-06-27,open
+201744,11910,How do I set up alerts?,how_to,LOW,2026-10-29,closed
+201745,11917,Queries timing out,performance,HIGH,2026-09-11,closed
+201746,11917,API rate limit errors,integration,LOW,2026-10-19,closed
+201747,11917,How do I set up alerts?,how_to,HIGH,2026-08-09,closed
+201748,11921,Help connecting our warehouse,how_to,LOW,2026-07-13,closed
+201749,11921,Invoice question,billing,MEDIUM,2026-06-11,closed
+201750,11922,Invoice question,billing,LOW,2026-12-01,open
+201751,11923,Reports are slow,performance,MEDIUM,2026-08-29,closed
+201752,11924,Help connecting our warehouse,how_to,LOW,2026-06-21,closed
+201753,11925,Update billing contact,billing,LOW,2026-08-12,open
+201754,11927,Salesforce sync stopped,integration,MEDIUM,2026-07-29,closed
+201755,11930,Queries timing out,performance,MEDIUM,2026-11-29,open
+201756,11933,Queries timing out,performance,LOW,2026-10-19,closed
+201757,11933,Update billing contact,billing,LOW,2026-06-26,closed
+201758,11934,Update billing contact,billing,HIGH,2026-07-26,closed
+201759,11939,Salesforce sync stopped,integration,MEDIUM,2026-11-09,open
+201760,11939,Invoice question,billing,LOW,2026-08-31,closed
+201761,11941,Sync error with data source,bug,LOW,2026-12-01,open
+201762,11945,Update billing contact,billing,LOW,2026-07-16,closed
+201763,11947,Update billing contact,billing,MEDIUM,2026-10-07,open
+201764,11950,Dashboard not loading,bug,MEDIUM,2026-07-10,closed
+201765,11956,Invoice question,billing,MEDIUM,2026-11-18,open
+201766,11956,API rate limit errors,integration,LOW,2026-08-12,closed
+201767,11957,Salesforce sync stopped,integration,MEDIUM,2026-07-25,closed
+201768,11958,Salesforce sync stopped,integration,LOW,2026-09-16,closed
+201769,11958,Reports are slow,performance,MEDIUM,2026-11-24,open
+201770,11959,Sync error with data source,bug,LOW,2026-06-18,closed
+201771,11961,Reports are slow,performance,HIGH,2026-08-29,closed
+201772,11962,API rate limit errors,integration,LOW,2026-10-19,closed
+201773,11965,Help connecting our warehouse,how_to,LOW,2026-11-10,closed
+201774,11966,Invoice question,billing,LOW,2026-06-18,open
+201775,11967,Reports are slow,performance,MEDIUM,2026-10-11,open
+201776,11968,Reports are slow,performance,LOW,2026-12-01,open
+201777,11969,Question about user permissions,how_to,HIGH,2026-08-08,closed
+201778,11971,Reports are slow,performance,HIGH,2026-10-06,closed
+201779,11972,Reports are slow,performance,LOW,2026-08-08,closed
+201780,11973,Sync error with data source,bug,MEDIUM,2026-10-27,closed
+201781,11973,Sync error with data source,bug,HIGH,2026-09-29,closed
+201782,11973,API rate limit errors,integration,MEDIUM,2026-11-02,closed
+201783,11973,Sync error with data source,bug,MEDIUM,2026-11-16,closed
+201784,11973,Salesforce sync stopped,integration,MEDIUM,2026-10-01,closed
+201785,11974,Invoice question,billing,LOW,2026-06-21,open
+201786,11974,Export fails for large reports,bug,HIGH,2026-10-11,closed
+201787,11975,API rate limit errors,integration,LOW,2026-09-06,closed
+201788,11977,Update billing contact,billing,HIGH,2026-08-14,closed
+201789,11978,Help connecting our warehouse,how_to,MEDIUM,2026-10-04,closed
+201790,11978,Update billing contact,billing,MEDIUM,2026-10-17,closed
+201791,11981,Export fails for large reports,bug,LOW,2026-08-26,open
+201792,11983,Reports are slow,performance,LOW,2026-09-21,closed
+201793,11983,Reports are slow,performance,MEDIUM,2026-06-28,closed
+201794,11983,Reports are slow,performance,MEDIUM,2026-09-14,open
+201795,11984,Update billing contact,billing,LOW,2026-09-03,closed
+201796,11987,Salesforce sync stopped,integration,LOW,2026-09-14,open
+201797,11987,Reports are slow,performance,LOW,2026-07-06,closed
+201798,11990,Export fails for large reports,bug,HIGH,2026-06-10,closed
+201799,11990,Dashboard not loading,bug,MEDIUM,2026-11-24,open
+201800,11990,Dashboard not loading,bug,HIGH,2026-11-15,closed
+201801,11990,Salesforce sync stopped,integration,MEDIUM,2026-10-22,open
+201802,11990,Salesforce sync stopped,integration,MEDIUM,2026-11-13,closed
+201803,11991,How do I set up alerts?,how_to,LOW,2026-07-31,closed
+201804,11993,API rate limit errors,integration,LOW,2026-09-15,closed
+201805,11996,Update billing contact,billing,MEDIUM,2026-06-18,closed
+201806,11996,Update billing contact,billing,LOW,2026-06-05,closed
+201807,11997,Export fails for large reports,bug,LOW,2026-09-06,closed

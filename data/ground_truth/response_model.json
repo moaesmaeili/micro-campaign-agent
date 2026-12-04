@@ -1,0 +1,61 @@
+{
+  "_note": "Hidden from the agent. Used in phase 3 to simulate replies, so we can test whether the agent learns which angles work for which people.",
+  "base_reply_rate": 0.03,
+  "affinities": [
+    {
+      "when": {
+        "role_family": "Operations",
+        "employee_band": "200-499"
+      },
+      "angle": "peer_proof",
+      "multiplier": 3.0
+    },
+    {
+      "when": {
+        "role_family": "Finance"
+      },
+      "angle": "roi_framing",
+      "multiplier": 2.5
+    },
+    {
+      "when": {
+        "seniority": "C-level"
+      },
+      "angle": "value_recap",
+      "multiplier": 2.0
+    },
+    {
+      "when": {
+        "seniority": "IC"
+      },
+      "angle": "feedback_ask",
+      "multiplier": 2.2
+    },
+    {
+      "when": {
+        "role_family": "IT"
+      },
+      "angle": "capacity_warning",
+      "multiplier": 2.0
+    },
+    {
+      "when": {
+        "role_family": "Sales"
+      },
+      "angle": "roi_framing",
+      "multiplier": 1.8
+    },
+    {
+      "when": {
+        "role_family": "Marketing"
+      },
+      "angle": "peer_proof",
+      "multiplier": 0.6
+    }
+  ],
+  "modifiers": {
+    "sent_by_csm_and_account_has_open_tickets": 1.5,
+    "generic_copy": 0.5,
+    "contact_does_not_fit_cohort": 0.4
+  }
+}
