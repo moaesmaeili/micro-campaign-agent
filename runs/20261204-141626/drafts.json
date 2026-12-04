@@ -1,0 +1,152 @@
+[
+  {
+    "cohort_id": "champion_left-01",
+    "playbook": "champion_left",
+    "angle": "continuity_intro",
+    "angle_rationale": "Continuity_intro has the strongest reply history at 3.9%. It also fits the situation honestly: these Finance Directors lost their main point of contact (F9), and a CSM introduction gives them a clear owner ahead of the upcoming renewal window. Success_plan_offer is weaker overall and underperforms in the 200-499 employee band. The email avoids specific renewal timing because the fact sheet gives 91-180d, which conflicts with the note about an under-60-day renewal.",
+    "subject": "Your Acme Analytics contact going forward",
+    "body": "Hi {{first_name}},\n\nI'm {{csm_owner}}, the customer success manager for {{company}}'s Acme Analytics account. Your team's previous point of contact is no longer reachable, so I wanted to introduce myself directly and make sure you have someone to go to.\n\nFor context, here's where the account stands on the Growth plan: active seats {{seats_active}} of {{seats_purchased}}, and key features in use: {{key_features_adopted}}.\n\nWould you be open to a short call in the next couple of weeks? I'd like to hear what your finance team needs from the platform and make sure the right people have access. If someone else on your side should own this, just point me to them.\n\nBest,\n{{csm_owner}}",
+    "facts_used": [
+      "F1",
+      "F2",
+      "F3",
+      "F9"
+    ],
+    "checks": {
+      "unknown_merge_tags": [],
+      "unverified_numbers": [],
+      "word_count": 111,
+      "passed": true
+    },
+    "history_ranking": [
+      {
+        "angle": "continuity_intro",
+        "expected_reply_rate": 0.0394,
+        "drivers": []
+      },
+      {
+        "angle": "value_recap",
+        "expected_reply_rate": 0.0278,
+        "drivers": []
+      },
+      {
+        "angle": "success_plan_offer",
+        "expected_reply_rate": 0.024,
+        "drivers": [
+          "employee_band=200-499: 0.8x (1 replies / 108 sends)"
+        ]
+      }
+    ],
+    "preview_first_recipient": "Subject: Your Acme Analytics contact going forward\n\nHi Camila,\n\nI'm Sam Carter, the customer success manager for Truepath Clinic's Acme Analytics account. Your team's previous point of contact is no longer reachable, so I wanted to introduce myself directly and make sure you have someone to go to.\n\nFor context, here's where the account stands on the Growth plan: active seats 51 of 84, and key features in use: 6.\n\nWould you be open to a short call in the next couple of weeks? I'd like to hear what your finance team needs from the platform and make sure the right people have access. If someone else on your side should own this, just point me to them.\n\nBest,\nSam Carter",
+    "recipients": [
+      "camila.romano@truepathclinic.example",
+      "hugo.dubois@vertexgatecare.example",
+      "samuel.johnson@tandemlinecommerce.example",
+      "daniel.hughes@northgatesoftware.example",
+      "olivia.lopez@lumenforgehealth.example",
+      "felix.silva@vistapointlabs.example"
+    ],
+    "status": "pending_review"
+  },
+  {
+    "cohort_id": "champion_left-02",
+    "playbook": "champion_left",
+    "angle": "value_recap",
+    "angle_rationale": "value_recap has the strongest send history. The per-person merge tags (active and purchased seats, key features adopted, plan tier) let us recap each account's actual usage honestly. With a renewal due within 60 days and a new contact who may not know the account, a short factual snapshot plus a short call gives them context without a sales pitch. The peer benchmark is left out because it covers 50-199 employee companies, which may not match every account in the cohort.",
+    "subject": "A quick snapshot of {{company}}'s Acme Analytics account",
+    "body": "Hi {{first_name}},\n\nI'm the customer success manager for {{company}} at Acme Analytics. Your team's previous point of contact is no longer reachable, so I want to make sure you have a direct line to me and a clear view of the account.\n\nWhere your {{plan_tier}} account stands today:\n- Active seats: {{seats_active}} of {{seats_purchased}} purchased\n- Key features adopted: {{key_features_adopted}}\n\nYour renewal falls within the next 60 days. Would you be open to a 20-minute call in the next two weeks? We can go over what your team relies on and anything that would make the platform more useful. This won't be a sales conversation.\n\nBest,\n{{csm_owner}}",
+    "facts_used": [
+      "F1",
+      "F2",
+      "F3",
+      "F9"
+    ],
+    "checks": {
+      "unknown_merge_tags": [],
+      "unverified_numbers": [
+        "20"
+      ],
+      "word_count": 107,
+      "passed": false
+    },
+    "history_ranking": [
+      {
+        "angle": "value_recap",
+        "expected_reply_rate": 0.0346,
+        "drivers": []
+      },
+      {
+        "angle": "success_plan_offer",
+        "expected_reply_rate": 0.0344,
+        "drivers": []
+      },
+      {
+        "angle": "continuity_intro",
+        "expected_reply_rate": 0.0342,
+        "drivers": []
+      }
+    ],
+    "preview_first_recipient": "Subject: A quick snapshot of Summit Retail's Acme Analytics account\n\nHi Layla,\n\nI'm the customer success manager for Summit Retail at Acme Analytics. Your team's previous point of contact is no longer reachable, so I want to make sure you have a direct line to me and a clear view of the account.\n\nWhere your Pro account stands today:\n- Active seats: 2 of 3 purchased\n- Key features adopted: 4\n\nYour renewal falls within the next 60 days. Would you be open to a 20-minute call in the next two weeks? We can go over what your team relies on and anything that would make the platform more useful. This won't be a sales conversation.\n\nBest,\nPriya Shah",
+    "recipients": [
+      "layla.johnson@summitretail.example",
+      "victor.sato@novacloud.example",
+      "victor.silva@vertexpathcare.example",
+      "mateo.nguyen@riverpathbank.example",
+      "zara.jansen@waveforgeindustries.example"
+    ],
+    "status": "pending_review"
+  },
+  {
+    "cohort_id": "renewal_at_risk-01",
+    "playbook": "renewal_at_risk",
+    "angle": "problem_acknowledgement",
+    "angle_rationale": "Every person in this cohort has support tickets in the last 90 days, and the cooling signal is support_heavy. The playbook also requires acknowledging open tickets. Opening with the problem is the most honest approach, and its reply history ties for the strongest. A value recap would read as glossing over friction they are actively reporting.",
+    "subject": "Your recent support tickets at {{company}}",
+    "body": "Hi {{first_name}},\n\nYour team has had to contact our support team over the last few months, and I don't want to treat that as business as usual. The main topic on your account has been {{top_ticket_category}}. Open tickets right now: {{open_tickets}}.\n\nI'd like to go through these with you and tell you plainly what's resolved, what isn't yet, and what we're doing about it. If anything is getting in the way of your team's work in Acme Analytics, I'd rather hear it directly from you.\n\nWould you have 30 minutes next week for a call? Reply with a time that suits you and I'll send an invite.\n\n{{csm_owner}}",
+    "facts_used": [
+      "F1",
+      "F2",
+      "F3",
+      "F7"
+    ],
+    "checks": {
+      "unknown_merge_tags": [],
+      "unverified_numbers": [
+        "30"
+      ],
+      "word_count": 108,
+      "passed": false
+    },
+    "history_ranking": [
+      {
+        "angle": "problem_acknowledgement",
+        "expected_reply_rate": 0.035,
+        "drivers": []
+      },
+      {
+        "angle": "value_recap",
+        "expected_reply_rate": 0.0346,
+        "drivers": []
+      },
+      {
+        "angle": "success_plan_offer",
+        "expected_reply_rate": 0.0344,
+        "drivers": []
+      }
+    ],
+    "preview_first_recipient": "Subject: Your recent support tickets at Vertexgate Commerce\n\nHi Nina,\n\nYour team has had to contact our support team over the last few months, and I don't want to treat that as business as usual. The main topic on your account has been integration. Open tickets right now: 2.\n\nI'd like to go through these with you and tell you plainly what's resolved, what isn't yet, and what we're doing about it. If anything is getting in the way of your team's work in Acme Analytics, I'd rather hear it directly from you.\n\nWould you have 30 minutes next week for a call? Reply with a time that suits you and I'll send an invite.\n\nYuki Mori",
+    "recipients": [
+      "nina.ivanova@vertexgatecommerce.example",
+      "amara.sato@tandemleaflabs.example",
+      "ravi.schmidt@emberpointrobotics.example",
+      "priya.hughes@bluegroup.example",
+      "oscar.ali@summitstacklogistics.example",
+      "fatima.novak@summitbridgesystems.example",
+      "maya.patel@novastackpartners.example",
+      "aisha.tanaka@swiftsystems.example",
+      "ingrid.patel@primelogistics.example",
+      "aisha.singh@granitepathhealth.example"
+    ],
+    "status": "pending_review"
+  }
+]

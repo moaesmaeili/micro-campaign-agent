@@ -1,0 +1,60 @@
+hs_object_id,firstname,lastname,email,jobtitle,company,arr,csm_owner
+50186,Noah,Hughes,noah.hughes@brightbridgepayments.example,"Sales Manager, APAC",Brightbridge Payments,7992,Lena Vogel
+50776,Grace,Bakker,grace.bakker@silverbridgestudio.example,Controller,Silverbridge Studio,2460,Ama Owusu
+50814,Hana,Silva,hana.silva@openfieldindustries.example,VP Product,Openfield Industries,6072,Tom Becker
+51154,Mia,Garcia,mia.garcia@signalleafcloud.example,VP Operations,Signalleaf Cloud,42384,Rachel Ortiz
+51155,Nora,Jansen,nora.jansen@signalleafcloud.example,CEO - North America,Signalleaf Cloud,42384,Rachel Ortiz
+51157,Ethan,Lindqvist,ethan.lindqvist@signalleafcloud.example,Head of Product,Signalleaf Cloud,42384,Rachel Ortiz
+51360,Daniel,Lindqvist,daniel.lindqvist@blueleafsystems.example,IT Manager,Blueleaf Systems,3036,Priya Shah
+51362,Marco,Ali,marco.ali@blueleafsystems.example,Head of Marketing,Blueleaf Systems,3036,Priya Shah
+51591,Aisha,Romano,aisha.romano@vistastackcloud.example,VP Data,Vistastack Cloud,7356,Lena Vogel
+51605,Lars,Rossi,lars.rossi@stonefieldhealth.example,Regional Sales Manager,Stonefield Health,22584,Priya Shah
+51606,Diego,Kowalski,diego.kowalski@stonefieldhealth.example,Finance Director,Stonefield Health,22584,Priya Shah
+51607,Omar,Muller,omar.muller@stonefieldhealth.example,Marketing Director,Stonefield Health,22584,Priya Shah
+51608,Sara,Nguyen,sara.nguyen@stonefieldhealth.example,vice president sales,Stonefield Health,22584,Priya Shah
+51651,Noah,Larsen,noah.larsen@vertexgatecommerce.example,Head of Customer Success,Vertexgate Commerce,7056,Yuki Mori
+51902,Ethan,Cohen,ethan.cohen@emberpointrobotics.example,VP Customer Success,Emberpoint Robotics,22020,Priya Shah
+51995,Kenji,Brown,kenji.brown@maplefieldpublishing.example,customer success team manager,Maplefield Publishing,8796,Ama Owusu
+52095,Samuel,Patel,samuel.patel@pinepointgroup.example,Product Lead,Pinepoint Group,22032,Rachel Ortiz
+52123,Olivia,Berg,olivia.berg@swiftlinefreight.example,Sales Manager,Swiftline Freight,18060,Sam Carter
+52124,Hana,Wright,hana.wright@swiftlinefreight.example,owner,Swiftline Freight,18060,Sam Carter
+52176,Arjun,Garcia,arjun.garcia@harborbridgegoods.example,Product Lead,Harborbridge Goods,12156,Diego Ramos
+52517,Julia,Johnson,julia.johnson@stonepathledger.example,COO,Stonepath Ledger,2184,Priya Shah
+52618,Kofi,Jansen,kofi.jansen@openlinebank.example,,Openline Bank,20868,Diego Ramos
+52619,Liam,Cohen,liam.cohen@openlinebank.example,Owner,Openline Bank,20868,Diego Ramos
+52691,Zara,Lopez,zara.lopez@polarfieldgoods.example,Sales Director,Polarfield Goods,31248,Tom Becker
+52692,Isla,Smith,isla.smith@polarfieldgoods.example,Co-Founder,Polarfield Goods,31248,Tom Becker
+52693,Aisha,Muller,aisha.muller@polarfieldgoods.example,head of marketing,Polarfield Goods,31248,Tom Becker
+52694,Leila,Kaur,leila.kaur@polarfieldgoods.example,Chief Financial Officer,Polarfield Goods,31248,Tom Becker
+52702,Fatima,Johnson,fatima.johnson@northpointcloud.example,"Manager, Business Operations",Northpoint Cloud,2760,Ama Owusu
+52946,Lars,Sato,lars.sato@falconfieldclinic.example,Sales Director,Falconfield Clinic,7320,Rachel Ortiz
+52947,Grace,Hughes,grace.hughes@falconfieldclinic.example,Finance Manager,Falconfield Clinic,7320,Rachel Ortiz
+53113,Olivia,Lopez,olivia.lopez@pinebridgepayments.example,,Pinebridge Payments,3516,Priya Shah
+53608,Diego,Kim,diego.kim@silvergatenetworks.example,VP Growth,Silvergate Networks,14028,Rachel Ortiz
+53820,Ethan,Romano,ethan.romano@wavepathpayments.example,Regional Sales Manager,Wavepath Payments,3120,Priya Shah
+54002,Olivia,Larsen,olivia.larsen@lumenfieldgoods.example,Operations Manager,Lumenfield Goods,2040,Diego Ramos
+54079,Camila,Nguyen,camila.nguyen@pinepointpublishing.example,head of product,Pinepoint Publishing,8664,Ama Owusu
+54197,Andre,Bakker,andre.bakker@onyxpathsoftware.example,"VP Data, APAC",Onyxpath Software,12072,Sam Carter
+54587,Julia,Kaur,julia.kaur@summitbridgesystems.example,Director of IT,Summitbridge Systems,11880,Tom Becker
+54770,Chloe,Cohen,chloe.cohen@falconbridgelabs.example,Director of Sales,Falconbridge Labs,9888,Sam Carter
+55060,Andre,Romano,andre.romano@signalgatecommerce.example,Data Team Lead,Signalgate Commerce,3684,Priya Shah
+55443,Andre,Taylor,andre.taylor@swiftsystems.example,IT Manager,Swift Systems,7392,Sam Carter
+55636,Ava,Chen,ava.chen@vistapayments.example,head of growth,Vista Payments,12444,Diego Ramos
+55637,Isla,Schmidt,isla.schmidt@vistapayments.example,Chief Financial Officer,Vista Payments,12444,Diego Ramos
+55638,Victor,Garcia,victor.garcia@vistapayments.example,"Marketing Director, APAC",Vista Payments,12444,Diego Ramos
+55651,Noah,Larsen,noah.larsen@tandemlabs.example,Data Team Lead,Tandem Labs,12204,Rachel Ortiz
+55770,Lars,Jansen,lars.jansen@vertexpathshop.example,head of sales,Vertexpath Shop,2760,Lena Vogel
+55771,Tomas,Berg,tomas.berg@vertexpathshop.example,Founder & CEO,Vertexpath Shop,2760,Lena Vogel
+55861,Felix,Mensah,felix.mensah@beaconbridgeretail.example,Head of Operations,Beaconbridge Retail,3132,Diego Ramos
+55926,Nina,Kowalski,nina.kowalski@rivergateretail.example,Head of Data,Rivergate Retail,960,Ama Owusu
+56149,Kofi,Johnson,kofi.johnson@primelogistics.example,CTO,Prime Logistics,9444,Rachel Ortiz
+56732,Kenji,Singh,kenji.singh@swiftgateconsulting.example,VP of Product,Swiftgate Consulting,15996,Rachel Ortiz
+56837,Arjun,Rossi,arjun.rossi@novastackcloud.example,ae team lead,Novastack Cloud,3480,Sam Carter
+56840,Elena,Chen,elena.chen@novastackcloud.example,"Director, Operations",Novastack Cloud,3480,Sam Carter
+57052,Jonas,Berg,jonas.berg@falconleafeducation.example,Lifecycle Marketing Manager,Falconleaf Education,27900,Priya Shah
+57118,Hugo,Silva,hugo.silva@rallyforgepayments.example,IT Manager,Rallyforge Payments,8196,Priya Shah
+57121,Oscar,Ali,oscar.ali@truegategroup.example,,Truegate Group,960,Tom Becker
+57147,Grace,Mensah,grace.mensah@granitepathhealth.example,Head of Customer Success,Granitepath Health,5712,Ama Owusu
+57444,Diego,Haddad,diego.haddad@pinelineadvisory.example,Finance Manager,Pineline Advisory,5184,Sam Carter
+57445,Kofi,Brown,kofi.brown@pinelineadvisory.example,COO,Pineline Advisory,5184,Sam Carter
+57446,Andre,Bakker,andre.bakker@pinelineadvisory.example,Finance Director - North America,Pineline Advisory,5184,Sam Carter

@@ -1,0 +1,1738 @@
+{
+ "AE Team Lead": {
+  "role_family": "Sales",
+  "seniority": "Manager"
+ },
+ "AE Team Lead (EMEA)": {
+  "role_family": "Sales",
+  "seniority": "Manager"
+ },
+ "AE Team Lead - North America": {
+  "role_family": "Sales",
+  "seniority": "Manager"
+ },
+ "AE Team Lead | Remote": {
+  "role_family": "Sales",
+  "seniority": "Manager"
+ },
+ "AE Team Lead, APAC": {
+  "role_family": "Sales",
+  "seniority": "Manager"
+ },
+ "Account Executive": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
+ "Account Executive (EMEA)": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
+ "Account Executive | Remote": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
+ "Account Executive, APAC": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
+ "Accountant": {
+  "role_family": "Finance",
+  "seniority": "IC"
+ },
+ "Accounting Manager": {
+  "role_family": "Finance",
+  "seniority": "Manager"
+ },
+ "Accounting Manager (EMEA)": {
+  "role_family": "Finance",
+  "seniority": "Manager"
+ },
+ "Accounting Manager - North America": {
+  "role_family": "Finance",
+  "seniority": "Manager"
+ },
+ "Accounting Manager | Remote": {
+  "role_family": "Finance",
+  "seniority": "Manager"
+ },
+ "Accounting Manager, APAC": {
+  "role_family": "Finance",
+  "seniority": "Manager"
+ },
+ "Analytics Engineer": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
+ "Analytics Engineer (EMEA)": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
+ "Associate Product Manager": {
+  "role_family": "Product",
+  "seniority": "IC"
+ },
+ "Associate Product Manager, APAC": {
+  "role_family": "Product",
+  "seniority": "IC"
+ },
+ "Business Operations Analyst": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
+ "Business Operations Analyst - North America": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
+ "CEO": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "CEO - North America": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "CEO | Remote": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "CEO, APAC": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "CFO": {
+  "role_family": "Finance",
+  "seniority": "C-level"
+ },
+ "CFO - North America": {
+  "role_family": "Finance",
+  "seniority": "C-level"
+ },
+ "CFO, APAC": {
+  "role_family": "Finance",
+  "seniority": "C-level"
+ },
+ "CIO": {
+  "role_family": "IT",
+  "seniority": "C-level"
+ },
+ "CMO": {
+  "role_family": "Marketing",
+  "seniority": "C-level"
+ },
+ "COO": {
+  "role_family": "Operations",
+  "seniority": "C-level"
+ },
+ "CPO": {
+  "role_family": "Product",
+  "seniority": "C-level"
+ },
+ "CRO": {
+  "role_family": "Sales",
+  "seniority": "C-level"
+ },
+ "CRO (EMEA)": {
+  "role_family": "Sales",
+  "seniority": "C-level"
+ },
+ "CS Team Lead": {
+  "role_family": "Customer Success",
+  "seniority": "Manager"
+ },
+ "CS Team Lead, APAC": {
+  "role_family": "Customer Success",
+  "seniority": "Manager"
+ },
+ "CTO": {
+  "role_family": "IT",
+  "seniority": "C-level"
+ },
+ "Chief Customer Officer": {
+  "role_family": "Customer Success",
+  "seniority": "C-level"
+ },
+ "Chief Data Officer": {
+  "role_family": "IT",
+  "seniority": "C-level"
+ },
+ "Chief Data Officer (EMEA)": {
+  "role_family": "IT",
+  "seniority": "C-level"
+ },
+ "Chief Financial Officer": {
+  "role_family": "Finance",
+  "seniority": "C-level"
+ },
+ "Chief Financial Officer - North America": {
+  "role_family": "Finance",
+  "seniority": "C-level"
+ },
+ "Chief Financial Officer | Remote": {
+  "role_family": "Finance",
+  "seniority": "C-level"
+ },
+ "Chief Financial Officer, APAC": {
+  "role_family": "Finance",
+  "seniority": "C-level"
+ },
+ "Chief Marketing Officer": {
+  "role_family": "Marketing",
+  "seniority": "C-level"
+ },
+ "Chief Marketing Officer (EMEA)": {
+  "role_family": "Marketing",
+  "seniority": "C-level"
+ },
+ "Chief Marketing Officer - North America": {
+  "role_family": "Marketing",
+  "seniority": "C-level"
+ },
+ "Chief Operating Officer": {
+  "role_family": "Operations",
+  "seniority": "C-level"
+ },
+ "Chief Product Officer": {
+  "role_family": "Product",
+  "seniority": "C-level"
+ },
+ "Chief Product Officer | Remote": {
+  "role_family": "Product",
+  "seniority": "C-level"
+ },
+ "Chief Revenue Officer": {
+  "role_family": "Sales",
+  "seniority": "C-level"
+ },
+ "Chief Revenue Officer - North America": {
+  "role_family": "Sales",
+  "seniority": "C-level"
+ },
+ "Co-Founder": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "Co-Founder (EMEA)": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "Co-Founder | Remote": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "Co-Founder, APAC": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "Content Marketing Specialist": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Content Marketing Specialist, APAC": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Controller": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "Controller (EMEA)": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "Controller - North America": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "Controller | Remote": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "Controller, APAC": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "Customer Success Associate": {
+  "role_family": "Customer Success",
+  "seniority": "IC"
+ },
+ "Customer Success Associate - North America": {
+  "role_family": "Customer Success",
+  "seniority": "IC"
+ },
+ "Customer Success Associate | Remote": {
+  "role_family": "Customer Success",
+  "seniority": "IC"
+ },
+ "Customer Success Manager": {
+  "role_family": "Customer Success",
+  "seniority": "IC"
+ },
+ "Customer Success Manager - North America": {
+  "role_family": "Customer Success",
+  "seniority": "IC"
+ },
+ "Customer Success Manager | Remote": {
+  "role_family": "Customer Success",
+  "seniority": "IC"
+ },
+ "Customer Success Manager, APAC": {
+  "role_family": "Customer Success",
+  "seniority": "IC"
+ },
+ "Customer Success Team Manager": {
+  "role_family": "Customer Success",
+  "seniority": "Manager"
+ },
+ "Customer Success Team Manager | Remote": {
+  "role_family": "Customer Success",
+  "seniority": "Manager"
+ },
+ "Customer Success Team Manager, APAC": {
+  "role_family": "Customer Success",
+  "seniority": "Manager"
+ },
+ "Data Engineer": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
+ "Data Engineer | Remote": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
+ "Data Engineer, APAC": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
+ "Data Team Lead": {
+  "role_family": "IT",
+  "seniority": "Manager"
+ },
+ "Data Team Lead (EMEA)": {
+  "role_family": "IT",
+  "seniority": "Manager"
+ },
+ "Data Team Lead - North America": {
+  "role_family": "IT",
+  "seniority": "Manager"
+ },
+ "Data Team Lead, APAC": {
+  "role_family": "IT",
+  "seniority": "Manager"
+ },
+ "Demand Gen Manager": {
+  "role_family": "Marketing",
+  "seniority": "Manager"
+ },
+ "Demand Gen Manager (EMEA)": {
+  "role_family": "Marketing",
+  "seniority": "Manager"
+ },
+ "Demand Gen Manager - North America": {
+  "role_family": "Marketing",
+  "seniority": "Manager"
+ },
+ "Demand Gen Manager, APAC": {
+  "role_family": "Marketing",
+  "seniority": "Manager"
+ },
+ "Director of Customer Success": {
+  "role_family": "Customer Success",
+  "seniority": "Director"
+ },
+ "Director of Customer Success (EMEA)": {
+  "role_family": "Customer Success",
+  "seniority": "Director"
+ },
+ "Director of Customer Success - North America": {
+  "role_family": "Customer Success",
+  "seniority": "Director"
+ },
+ "Director of Customer Success | Remote": {
+  "role_family": "Customer Success",
+  "seniority": "Director"
+ },
+ "Director of Customer Success, APAC": {
+  "role_family": "Customer Success",
+  "seniority": "Director"
+ },
+ "Director of Finance": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "Director of Finance (EMEA)": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "Director of Finance - North America": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "Director of Finance | Remote": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "Director of Finance, APAC": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "Director of IT": {
+  "role_family": "IT",
+  "seniority": "Director"
+ },
+ "Director of IT (EMEA)": {
+  "role_family": "IT",
+  "seniority": "Director"
+ },
+ "Director of IT | Remote": {
+  "role_family": "IT",
+  "seniority": "Director"
+ },
+ "Director of Marketing": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "Director of Marketing - North America": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "Director of Operations": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
+ "Director of Operations (EMEA)": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
+ "Director of Operations, APAC": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
+ "Director of Product": {
+  "role_family": "Product",
+  "seniority": "Director"
+ },
+ "Director of Product (EMEA)": {
+  "role_family": "Product",
+  "seniority": "Director"
+ },
+ "Director of Product - North America": {
+  "role_family": "Product",
+  "seniority": "Director"
+ },
+ "Director of Product, APAC": {
+  "role_family": "Product",
+  "seniority": "Director"
+ },
+ "Director of Sales": {
+  "role_family": "Sales",
+  "seniority": "Director"
+ },
+ "Director of Sales - North America": {
+  "role_family": "Sales",
+  "seniority": "Director"
+ },
+ "Director of Sales, APAC": {
+  "role_family": "Sales",
+  "seniority": "Director"
+ },
+ "Director, Data & Analytics": {
+  "role_family": "IT",
+  "seniority": "Director"
+ },
+ "Director, Data & Analytics (EMEA)": {
+  "role_family": "IT",
+  "seniority": "Director"
+ },
+ "Director, Data & Analytics - North America": {
+  "role_family": "IT",
+  "seniority": "Director"
+ },
+ "Director, Data & Analytics | Remote": {
+  "role_family": "IT",
+  "seniority": "Director"
+ },
+ "Director, Operations": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
+ "Director, Operations (EMEA)": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
+ "Director, Operations | Remote": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
+ "Engineering Manager": {
+  "role_family": "IT",
+  "seniority": "Manager"
+ },
+ "Engineering Manager (EMEA)": {
+  "role_family": "IT",
+  "seniority": "Manager"
+ },
+ "Engineering Manager - North America": {
+  "role_family": "IT",
+  "seniority": "Manager"
+ },
+ "Engineering Manager | Remote": {
+  "role_family": "IT",
+  "seniority": "Manager"
+ },
+ "FP&A Analyst": {
+  "role_family": "Finance",
+  "seniority": "IC"
+ },
+ "Finance Director": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "Finance Director - North America": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "Finance Director | Remote": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "Finance Director, APAC": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "Finance Manager": {
+  "role_family": "Finance",
+  "seniority": "Manager"
+ },
+ "Finance Manager (EMEA)": {
+  "role_family": "Finance",
+  "seniority": "Manager"
+ },
+ "Finance Manager - North America": {
+  "role_family": "Finance",
+  "seniority": "Manager"
+ },
+ "Finance Manager, APAC": {
+  "role_family": "Finance",
+  "seniority": "Manager"
+ },
+ "Financial Analyst": {
+  "role_family": "Finance",
+  "seniority": "IC"
+ },
+ "Founder & CEO": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "Founder & CEO | Remote": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "General Manager": {
+  "role_family": "Executive",
+  "seniority": "VP"
+ },
+ "General Manager (EMEA)": {
+  "role_family": "Executive",
+  "seniority": "VP"
+ },
+ "General Manager | Remote": {
+  "role_family": "Executive",
+  "seniority": "VP"
+ },
+ "General Manager, APAC": {
+  "role_family": "Executive",
+  "seniority": "VP"
+ },
+ "Group Product Manager": {
+  "role_family": "Product",
+  "seniority": "Manager"
+ },
+ "Group Product Manager (EMEA)": {
+  "role_family": "Product",
+  "seniority": "Manager"
+ },
+ "Group Product Manager, APAC": {
+  "role_family": "Product",
+  "seniority": "Manager"
+ },
+ "Growth Marketer": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Head of Customer Success": {
+  "role_family": "Customer Success",
+  "seniority": "Director"
+ },
+ "Head of Customer Success (EMEA)": {
+  "role_family": "Customer Success",
+  "seniority": "Director"
+ },
+ "Head of Customer Success - North America": {
+  "role_family": "Customer Success",
+  "seniority": "Director"
+ },
+ "Head of Customer Success | Remote": {
+  "role_family": "Customer Success",
+  "seniority": "Director"
+ },
+ "Head of Customer Success, APAC": {
+  "role_family": "Customer Success",
+  "seniority": "Director"
+ },
+ "Head of Data": {
+  "role_family": "IT",
+  "seniority": "Director"
+ },
+ "Head of Data (EMEA)": {
+  "role_family": "IT",
+  "seniority": "Director"
+ },
+ "Head of Data | Remote": {
+  "role_family": "IT",
+  "seniority": "Director"
+ },
+ "Head of Finance": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "Head of Finance | Remote": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "Head of Finance, APAC": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "Head of Growth": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "Head of Growth (EMEA)": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "Head of Marketing": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "Head of Marketing (EMEA)": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "Head of Marketing - North America": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "Head of Marketing | Remote": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "Head of Marketing, APAC": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "Head of Operations": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
+ "Head of Operations | Remote": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
+ "Head of Product": {
+  "role_family": "Product",
+  "seniority": "Director"
+ },
+ "Head of Product (EMEA)": {
+  "role_family": "Product",
+  "seniority": "Director"
+ },
+ "Head of Product - North America": {
+  "role_family": "Product",
+  "seniority": "Director"
+ },
+ "Head of Product | Remote": {
+  "role_family": "Product",
+  "seniority": "Director"
+ },
+ "Head of Product, APAC": {
+  "role_family": "Product",
+  "seniority": "Director"
+ },
+ "Head of Sales": {
+  "role_family": "Sales",
+  "seniority": "Director"
+ },
+ "Head of Sales | Remote": {
+  "role_family": "Sales",
+  "seniority": "Director"
+ },
+ "Head of Sales, APAC": {
+  "role_family": "Sales",
+  "seniority": "Director"
+ },
+ "Head of Support": {
+  "role_family": "Customer Success",
+  "seniority": "Director"
+ },
+ "Head of Support (EMEA)": {
+  "role_family": "Customer Success",
+  "seniority": "Director"
+ },
+ "Head of Support - North America": {
+  "role_family": "Customer Success",
+  "seniority": "Director"
+ },
+ "Head of Support | Remote": {
+  "role_family": "Customer Success",
+  "seniority": "Director"
+ },
+ "Head of Support, APAC": {
+  "role_family": "Customer Success",
+  "seniority": "Director"
+ },
+ "IT Manager": {
+  "role_family": "IT",
+  "seniority": "Manager"
+ },
+ "IT Manager (EMEA)": {
+  "role_family": "IT",
+  "seniority": "Manager"
+ },
+ "IT Manager - North America": {
+  "role_family": "IT",
+  "seniority": "Manager"
+ },
+ "IT Manager | Remote": {
+  "role_family": "IT",
+  "seniority": "Manager"
+ },
+ "IT Manager, APAC": {
+  "role_family": "IT",
+  "seniority": "Manager"
+ },
+ "IT Specialist": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
+ "IT Specialist (EMEA)": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
+ "IT Specialist | Remote": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
+ "IT Specialist, APAC": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
+ "Lifecycle Marketing Manager": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Lifecycle Marketing Manager (EMEA)": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Lifecycle Marketing Manager - North America": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Lifecycle Marketing Manager | Remote": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Lifecycle Marketing Manager, APAC": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Manager, Business Operations": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
+ "Manager, Business Operations - North America": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
+ "Manager, Business Operations | Remote": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
+ "Managing Director": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "Managing Director - North America": {
+  "role_family": "Executive",
+  "seniority": "VP"
+ },
+ "Managing Director | Remote": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "Managing Director, APAC": {
+  "role_family": "Executive",
+  "seniority": "VP"
+ },
+ "Marketing Coordinator": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Marketing Coordinator (EMEA)": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Marketing Coordinator - North America": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Marketing Coordinator | Remote": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Marketing Director": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "Marketing Director (EMEA)": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "Marketing Director - North America": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "Marketing Director, APAC": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "Marketing Manager": {
+  "role_family": "Marketing",
+  "seniority": "Manager"
+ },
+ "Marketing Manager (EMEA)": {
+  "role_family": "Marketing",
+  "seniority": "Manager"
+ },
+ "Marketing Manager - North America": {
+  "role_family": "Marketing",
+  "seniority": "Manager"
+ },
+ "Marketing Manager | Remote": {
+  "role_family": "Marketing",
+  "seniority": "Manager"
+ },
+ "Marketing Specialist": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Marketing Specialist (EMEA)": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Marketing Specialist - North America": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Marketing Specialist | Remote": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Marketing Specialist, APAC": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Operations Analyst": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
+ "Operations Analyst (EMEA)": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
+ "Operations Analyst - North America": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
+ "Operations Analyst | Remote": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
+ "Operations Analyst, APAC": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
+ "Operations Manager": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
+ "Operations Manager (EMEA)": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
+ "Operations Manager - North America": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
+ "Operations Manager | Remote": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
+ "Operations Manager, APAC": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
+ "Operations Specialist": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
+ "Operations Specialist (EMEA)": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
+ "Operations Specialist | Remote": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
+ "Ops Associate": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
+ "Ops Associate (EMEA)": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
+ "Ops Associate, APAC": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
+ "Ops Director": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
+ "Ops Director (EMEA)": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
+ "Ops Manager": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
+ "Ops Manager (EMEA)": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
+ "Ops Manager, APAC": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
+ "Owner": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "Owner (EMEA)": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "Owner - North America": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "Owner | Remote": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "Owner, APAC": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "President": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "President (EMEA)": {
+  "role_family": "Executive",
+  "seniority": "VP"
+ },
+ "President | Remote": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "President, APAC": {
+  "role_family": "Executive",
+  "seniority": "VP"
+ },
+ "Product Analyst": {
+  "role_family": "Product",
+  "seniority": "IC"
+ },
+ "Product Analyst (EMEA)": {
+  "role_family": "Product",
+  "seniority": "IC"
+ },
+ "Product Lead": {
+  "role_family": "Product",
+  "seniority": "Manager"
+ },
+ "Product Lead (EMEA)": {
+  "role_family": "Product",
+  "seniority": "Manager"
+ },
+ "Product Lead | Remote": {
+  "role_family": "Product",
+  "seniority": "Manager"
+ },
+ "Product Manager": {
+  "role_family": "Product",
+  "seniority": "IC"
+ },
+ "Regional Sales Manager": {
+  "role_family": "Sales",
+  "seniority": "Manager"
+ },
+ "Regional Sales Manager | Remote": {
+  "role_family": "Sales",
+  "seniority": "Manager"
+ },
+ "Regional Sales Manager, APAC": {
+  "role_family": "Sales",
+  "seniority": "Manager"
+ },
+ "SDR": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
+ "SDR - North America": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
+ "Sales Development Rep": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
+ "Sales Development Rep (EMEA)": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
+ "Sales Development Rep - North America": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
+ "Sales Development Rep | Remote": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
+ "Sales Development Rep, APAC": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
+ "Sales Director": {
+  "role_family": "Sales",
+  "seniority": "Director"
+ },
+ "Sales Director (EMEA)": {
+  "role_family": "Sales",
+  "seniority": "Director"
+ },
+ "Sales Director - North America": {
+  "role_family": "Sales",
+  "seniority": "Director"
+ },
+ "Sales Manager": {
+  "role_family": "Sales",
+  "seniority": "Manager"
+ },
+ "Sales Manager (EMEA)": {
+  "role_family": "Sales",
+  "seniority": "Manager"
+ },
+ "Sales Manager | Remote": {
+  "role_family": "Sales",
+  "seniority": "Manager"
+ },
+ "Sales Manager, APAC": {
+  "role_family": "Sales",
+  "seniority": "Manager"
+ },
+ "Sales Representative": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
+ "Sales Representative, APAC": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
+ "Senior Operations Manager": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
+ "Senior Operations Manager | Remote": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
+ "Senior Operations Manager, APAC": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
+ "Senior Product Manager": {
+  "role_family": "Product",
+  "seniority": "IC"
+ },
+ "Senior Product Manager (EMEA)": {
+  "role_family": "Product",
+  "seniority": "IC"
+ },
+ "Senior Product Manager - North America": {
+  "role_family": "Product",
+  "seniority": "IC"
+ },
+ "Senior Product Manager | Remote": {
+  "role_family": "Product",
+  "seniority": "IC"
+ },
+ "Senior Product Manager, APAC": {
+  "role_family": "Product",
+  "seniority": "IC"
+ },
+ "Support Manager": {
+  "role_family": "Customer Success",
+  "seniority": "Manager"
+ },
+ "Support Manager (EMEA)": {
+  "role_family": "Customer Success",
+  "seniority": "Manager"
+ },
+ "Support Manager - North America": {
+  "role_family": "Customer Success",
+  "seniority": "Manager"
+ },
+ "Support Manager | Remote": {
+  "role_family": "Customer Success",
+  "seniority": "Manager"
+ },
+ "Support Manager, APAC": {
+  "role_family": "Customer Success",
+  "seniority": "Manager"
+ },
+ "Support Specialist": {
+  "role_family": "Customer Success",
+  "seniority": "IC"
+ },
+ "Support Specialist, APAC": {
+  "role_family": "Customer Success",
+  "seniority": "IC"
+ },
+ "Systems Administrator": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
+ "Systems Administrator | Remote": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
+ "VP Customer Success": {
+  "role_family": "Customer Success",
+  "seniority": "VP"
+ },
+ "VP Customer Success (EMEA)": {
+  "role_family": "Customer Success",
+  "seniority": "VP"
+ },
+ "VP Customer Success, APAC": {
+  "role_family": "Customer Success",
+  "seniority": "VP"
+ },
+ "VP Data": {
+  "role_family": "IT",
+  "seniority": "VP"
+ },
+ "VP Data (EMEA)": {
+  "role_family": "IT",
+  "seniority": "VP"
+ },
+ "VP Data, APAC": {
+  "role_family": "IT",
+  "seniority": "VP"
+ },
+ "VP Engineering": {
+  "role_family": "IT",
+  "seniority": "VP"
+ },
+ "VP Engineering, APAC": {
+  "role_family": "IT",
+  "seniority": "VP"
+ },
+ "VP Finance": {
+  "role_family": "Finance",
+  "seniority": "VP"
+ },
+ "VP Finance | Remote": {
+  "role_family": "Finance",
+  "seniority": "VP"
+ },
+ "VP Finance, APAC": {
+  "role_family": "Finance",
+  "seniority": "VP"
+ },
+ "VP Growth": {
+  "role_family": "Marketing",
+  "seniority": "VP"
+ },
+ "VP Growth | Remote": {
+  "role_family": "Marketing",
+  "seniority": "VP"
+ },
+ "VP Growth, APAC": {
+  "role_family": "Marketing",
+  "seniority": "VP"
+ },
+ "VP Marketing": {
+  "role_family": "Marketing",
+  "seniority": "VP"
+ },
+ "VP Marketing (EMEA)": {
+  "role_family": "Marketing",
+  "seniority": "VP"
+ },
+ "VP Marketing, APAC": {
+  "role_family": "Marketing",
+  "seniority": "VP"
+ },
+ "VP Operations": {
+  "role_family": "Operations",
+  "seniority": "VP"
+ },
+ "VP Ops": {
+  "role_family": "Operations",
+  "seniority": "VP"
+ },
+ "VP Product": {
+  "role_family": "Product",
+  "seniority": "VP"
+ },
+ "VP Product (EMEA)": {
+  "role_family": "Product",
+  "seniority": "VP"
+ },
+ "VP Product | Remote": {
+  "role_family": "Product",
+  "seniority": "VP"
+ },
+ "VP Sales": {
+  "role_family": "Sales",
+  "seniority": "VP"
+ },
+ "VP Sales (EMEA)": {
+  "role_family": "Sales",
+  "seniority": "VP"
+ },
+ "VP Sales | Remote": {
+  "role_family": "Sales",
+  "seniority": "VP"
+ },
+ "VP of IT": {
+  "role_family": "IT",
+  "seniority": "VP"
+ },
+ "VP of Marketing": {
+  "role_family": "Marketing",
+  "seniority": "VP"
+ },
+ "VP of Product": {
+  "role_family": "Product",
+  "seniority": "VP"
+ },
+ "VP of Product - North America": {
+  "role_family": "Product",
+  "seniority": "VP"
+ },
+ "VP of Sales": {
+  "role_family": "Sales",
+  "seniority": "VP"
+ },
+ "VP of Sales - North America": {
+  "role_family": "Sales",
+  "seniority": "VP"
+ },
+ "VP of Sales | Remote": {
+  "role_family": "Sales",
+  "seniority": "VP"
+ },
+ "VP, Customer Experience": {
+  "role_family": "Customer Success",
+  "seniority": "VP"
+ },
+ "VP, Customer Experience (EMEA)": {
+  "role_family": "Customer Success",
+  "seniority": "VP"
+ },
+ "VP, Finance": {
+  "role_family": "Finance",
+  "seniority": "VP"
+ },
+ "VP, Finance (EMEA)": {
+  "role_family": "Finance",
+  "seniority": "VP"
+ },
+ "VP, Finance - North America": {
+  "role_family": "Finance",
+  "seniority": "VP"
+ },
+ "VP, Finance | Remote": {
+  "role_family": "Finance",
+  "seniority": "VP"
+ },
+ "VP, Finance, APAC": {
+  "role_family": "Finance",
+  "seniority": "VP"
+ },
+ "VP, Operations": {
+  "role_family": "Operations",
+  "seniority": "VP"
+ },
+ "VP, Operations (EMEA)": {
+  "role_family": "Operations",
+  "seniority": "VP"
+ },
+ "Vice President Sales": {
+  "role_family": "Sales",
+  "seniority": "VP"
+ },
+ "Vice President Sales | Remote": {
+  "role_family": "Sales",
+  "seniority": "VP"
+ },
+ "Vice President of Operations": {
+  "role_family": "Operations",
+  "seniority": "VP"
+ },
+ "Vice President, Marketing": {
+  "role_family": "Marketing",
+  "seniority": "VP"
+ },
+ "account executive": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
+ "accountant": {
+  "role_family": "Finance",
+  "seniority": "IC"
+ },
+ "accounting manager": {
+  "role_family": "Finance",
+  "seniority": "Manager"
+ },
+ "ae team lead": {
+  "role_family": "Sales",
+  "seniority": "Manager"
+ },
+ "analytics engineer": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
+ "associate product manager": {
+  "role_family": "Product",
+  "seniority": "IC"
+ },
+ "business operations analyst": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
+ "ceo": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "cfo": {
+  "role_family": "Finance",
+  "seniority": "C-level"
+ },
+ "chief customer officer": {
+  "role_family": "Customer Success",
+  "seniority": "C-level"
+ },
+ "chief data officer": {
+  "role_family": "IT",
+  "seniority": "C-level"
+ },
+ "chief financial officer": {
+  "role_family": "Finance",
+  "seniority": "C-level"
+ },
+ "chief marketing officer": {
+  "role_family": "Marketing",
+  "seniority": "C-level"
+ },
+ "chief revenue officer": {
+  "role_family": "Sales",
+  "seniority": "C-level"
+ },
+ "cio": {
+  "role_family": "IT",
+  "seniority": "C-level"
+ },
+ "co-founder": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "content marketing specialist": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "controller": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "coo": {
+  "role_family": "Operations",
+  "seniority": "C-level"
+ },
+ "cpo": {
+  "role_family": "Product",
+  "seniority": "C-level"
+ },
+ "cro": {
+  "role_family": "Sales",
+  "seniority": "C-level"
+ },
+ "cs team lead": {
+  "role_family": "Customer Success",
+  "seniority": "Manager"
+ },
+ "cto": {
+  "role_family": "IT",
+  "seniority": "C-level"
+ },
+ "customer success associate": {
+  "role_family": "Customer Success",
+  "seniority": "IC"
+ },
+ "customer success manager": {
+  "role_family": "Customer Success",
+  "seniority": "IC"
+ },
+ "customer success team manager": {
+  "role_family": "Customer Success",
+  "seniority": "Manager"
+ },
+ "data engineer": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
+ "data team lead": {
+  "role_family": "IT",
+  "seniority": "Manager"
+ },
+ "demand gen manager": {
+  "role_family": "Marketing",
+  "seniority": "Manager"
+ },
+ "director of customer success": {
+  "role_family": "Customer Success",
+  "seniority": "Director"
+ },
+ "director of finance": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "director of it": {
+  "role_family": "IT",
+  "seniority": "Director"
+ },
+ "director of marketing": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "director of operations": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
+ "director of product": {
+  "role_family": "Product",
+  "seniority": "Director"
+ },
+ "director of sales": {
+  "role_family": "Sales",
+  "seniority": "Director"
+ },
+ "director, data & analytics": {
+  "role_family": "IT",
+  "seniority": "Director"
+ },
+ "director, operations": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
+ "engineering manager": {
+  "role_family": "IT",
+  "seniority": "Manager"
+ },
+ "finance director": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "finance manager": {
+  "role_family": "Finance",
+  "seniority": "Manager"
+ },
+ "financial analyst": {
+  "role_family": "Finance",
+  "seniority": "IC"
+ },
+ "founder & ceo": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "fp&a analyst": {
+  "role_family": "Finance",
+  "seniority": "IC"
+ },
+ "general manager": {
+  "role_family": "Executive",
+  "seniority": "VP"
+ },
+ "group product manager": {
+  "role_family": "Product",
+  "seniority": "Manager"
+ },
+ "growth marketer": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "head of customer success": {
+  "role_family": "Customer Success",
+  "seniority": "Director"
+ },
+ "head of data": {
+  "role_family": "IT",
+  "seniority": "Director"
+ },
+ "head of finance": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "head of growth": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "head of marketing": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "head of operations": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
+ "head of product": {
+  "role_family": "Product",
+  "seniority": "Director"
+ },
+ "head of sales": {
+  "role_family": "Sales",
+  "seniority": "Director"
+ },
+ "head of support": {
+  "role_family": "Customer Success",
+  "seniority": "Director"
+ },
+ "it manager": {
+  "role_family": "IT",
+  "seniority": "Manager"
+ },
+ "it specialist": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
+ "lifecycle marketing manager": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "manager, business operations": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
+ "managing director": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "marketing coordinator": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "marketing director": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "marketing manager": {
+  "role_family": "Marketing",
+  "seniority": "Manager"
+ },
+ "marketing specialist": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "operations analyst": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
+ "operations manager": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
+ "operations specialist": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
+ "ops associate": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
+ "ops director": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
+ "ops manager": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
+ "owner": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "president": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "product analyst": {
+  "role_family": "Product",
+  "seniority": "IC"
+ },
+ "product lead": {
+  "role_family": "Product",
+  "seniority": "Manager"
+ },
+ "product manager": {
+  "role_family": "Product",
+  "seniority": "IC"
+ },
+ "regional sales manager": {
+  "role_family": "Sales",
+  "seniority": "Manager"
+ },
+ "sales development rep": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
+ "sales director": {
+  "role_family": "Sales",
+  "seniority": "Director"
+ },
+ "sales manager": {
+  "role_family": "Sales",
+  "seniority": "Manager"
+ },
+ "sales representative": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
+ "sdr": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
+ "senior operations manager": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
+ "senior product manager": {
+  "role_family": "Product",
+  "seniority": "IC"
+ },
+ "support manager": {
+  "role_family": "Customer Success",
+  "seniority": "Manager"
+ },
+ "support specialist": {
+  "role_family": "Customer Success",
+  "seniority": "IC"
+ },
+ "systems administrator": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
+ "vice president of operations": {
+  "role_family": "Operations",
+  "seniority": "VP"
+ },
+ "vice president sales": {
+  "role_family": "Sales",
+  "seniority": "VP"
+ },
+ "vice president, marketing": {
+  "role_family": "Marketing",
+  "seniority": "VP"
+ },
+ "vp customer success": {
+  "role_family": "Customer Success",
+  "seniority": "VP"
+ },
+ "vp engineering": {
+  "role_family": "IT",
+  "seniority": "VP"
+ },
+ "vp finance": {
+  "role_family": "Finance",
+  "seniority": "VP"
+ },
+ "vp growth": {
+  "role_family": "Marketing",
+  "seniority": "VP"
+ },
+ "vp marketing": {
+  "role_family": "Marketing",
+  "seniority": "VP"
+ },
+ "vp of it": {
+  "role_family": "IT",
+  "seniority": "VP"
+ },
+ "vp of marketing": {
+  "role_family": "Marketing",
+  "seniority": "VP"
+ },
+ "vp of product": {
+  "role_family": "Product",
+  "seniority": "VP"
+ },
+ "vp of sales": {
+  "role_family": "Sales",
+  "seniority": "VP"
+ },
+ "vp operations": {
+  "role_family": "Operations",
+  "seniority": "VP"
+ },
+ "vp ops": {
+  "role_family": "Operations",
+  "seniority": "VP"
+ },
+ "vp product": {
+  "role_family": "Product",
+  "seniority": "VP"
+ },
+ "vp sales": {
+  "role_family": "Sales",
+  "seniority": "VP"
+ },
+ "vp, customer experience": {
+  "role_family": "Customer Success",
+  "seniority": "VP"
+ },
+ "vp, finance": {
+  "role_family": "Finance",
+  "seniority": "VP"
+ },
+ "vp, operations": {
+  "role_family": "Operations",
+  "seniority": "VP"
+ }
+}

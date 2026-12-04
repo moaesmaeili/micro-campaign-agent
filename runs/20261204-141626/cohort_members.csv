@@ -1,0 +1,162 @@
+cohort_id,playbook,similarity,hs_object_id,firstname,lastname,email,jobtitle,role_family,seniority,company,arr
+champion_left-01,champion_left,0.85,53711,Camila,Romano,camila.romano@truepathclinic.example,Controller,Finance,Director,Truepath Clinic,96180
+champion_left-01,champion_left,0.85,50422,Hugo,Dubois,hugo.dubois@vertexgatecare.example,Director of Finance,Finance,Director,Vertexgate Care,30720
+champion_left-01,champion_left,0.85,50555,Samuel,Johnson,samuel.johnson@tandemlinecommerce.example,Head of Finance,Finance,Director,Tandemline Commerce,24972
+champion_left-01,champion_left,0.85,50985,Daniel,Hughes,daniel.hughes@northgatesoftware.example,Finance Director,Finance,Director,Northgate Software,1680
+champion_left-01,champion_left,0.85,55431,Olivia,Lopez,olivia.lopez@lumenforgehealth.example,Head of Finance,Finance,Director,Lumenforge Health,3528
+champion_left-01,champion_left,0.85,55020,Felix,Silva,felix.silva@vistapointlabs.example,Finance Director,Finance,Director,Vistapoint Labs,31764
+champion_left-02,champion_left,0.86,51272,Layla,Johnson,layla.johnson@summitretail.example,Director of Finance,Finance,Director,Summit Retail,2520
+champion_left-02,champion_left,0.86,50889,Victor,Sato,victor.sato@novacloud.example,Finance Director,Finance,Director,Nova Cloud,100140
+champion_left-02,champion_left,0.86,56026,Victor,Silva,victor.silva@vertexpathcare.example,Controller,Finance,Director,Vertexpath Care,45876
+champion_left-02,champion_left,0.86,56916,Mateo,Nguyen,mateo.nguyen@riverpathbank.example,Finance Director,Finance,Director,Riverpath Bank,3228
+champion_left-02,champion_left,0.86,50570,Zara,Jansen,zara.jansen@waveforgeindustries.example,Controller,Finance,Director,Waveforge Industries,3168
+champion_left-03,champion_left,0.933,56208,Zara,Patel,zara.patel@cedarpointmanufacturing.example,Founder & CEO,Executive,C-level,Cedarpoint Manufacturing,39876
+champion_left-03,champion_left,0.933,56572,Ben,Dubois,ben.dubois@rivercloud.example,owner,Executive,C-level,River Cloud,18876
+champion_left-03,champion_left,0.933,52329,Chloe,Rossi,chloe.rossi@deltastackretail.example,Co-Founder,Executive,C-level,Deltastack Retail,27048
+champion_left-03,champion_left,0.933,51467,Andre,Walsh,andre.walsh@swiftstackgroup.example,Managing Director,Executive,C-level,Swiftstack Group,17820
+champion_left-03,champion_left,0.933,51391,Chloe,Larsen,chloe.larsen@cobaltfieldacademy.example,President,Executive,C-level,Cobaltfield Academy,12468
+champion_left-03,champion_left,0.933,50225,Elena,Dubois,elena.dubois@truestacknetworks.example,President,Executive,C-level,Truestack Networks,5460
+champion_left-04,champion_left,0.85,53034,Daniel,Fischer,daniel.fischer@primeforgerobotics.example,CFO,Finance,C-level,Primeforge Robotics,2736
+champion_left-04,champion_left,0.85,56414,Ingrid,Larsen,ingrid.larsen@northfieldmanufacturing.example,Chief Financial Officer,Finance,C-level,Northfield Manufacturing,9948
+champion_left-04,champion_left,0.85,55605,Kenji,Walsh,kenji.walsh@cedarforgenetworks.example,Chief Financial Officer,Finance,C-level,Cedarforge Networks,9372
+champion_left-04,champion_left,0.85,54977,Mateo,Lopez,mateo.lopez@deltaleafcommerce.example,CFO,Finance,C-level,Deltaleaf Commerce,27864
+champion_left-04,champion_left,0.85,50119,Oscar,Larsen,oscar.larsen@vistagatepartners.example,CFO,Finance,C-level,Vistagate Partners,1968
+champion_left-04,champion_left,0.85,56221,Emma,Tanaka,emma.tanaka@zenithleafledger.example,cfo,Finance,C-level,Zenithleaf Ledger,1428
+renewal_at_risk-01,renewal_at_risk,1.0,51652,Nina,Ivanova,nina.ivanova@vertexgatecommerce.example,finance manager,Finance,Manager,Vertexgate Commerce,7056
+renewal_at_risk-01,renewal_at_risk,1.0,51668,Amara,Sato,amara.sato@tandemleaflabs.example,Finance Director,Finance,Director,Tandemleaf Labs,3564
+renewal_at_risk-01,renewal_at_risk,1.0,51903,Ravi,Schmidt,ravi.schmidt@emberpointrobotics.example,Head of Finance,Finance,Director,Emberpoint Robotics,22020
+renewal_at_risk-01,renewal_at_risk,1.0,53466,Priya,Hughes,priya.hughes@bluegroup.example,Chief Financial Officer,Finance,C-level,Blue Group,20208
+renewal_at_risk-01,renewal_at_risk,1.0,53895,Oscar,Ali,oscar.ali@summitstacklogistics.example,"VP, Finance",Finance,VP,Summitstack Logistics,3132
+renewal_at_risk-01,renewal_at_risk,1.0,54588,Fatima,Novak,fatima.novak@summitbridgesystems.example,Director of Finance,Finance,Director,Summitbridge Systems,11880
+renewal_at_risk-01,renewal_at_risk,1.0,54989,Maya,Patel,maya.patel@novastackpartners.example,"VP, Finance",Finance,VP,Novastack Partners,5268
+renewal_at_risk-01,renewal_at_risk,1.0,55444,Aisha,Tanaka,aisha.tanaka@swiftsystems.example,accounting manager,Finance,Manager,Swift Systems,7392
+renewal_at_risk-01,renewal_at_risk,1.0,56148,Ingrid,Patel,ingrid.patel@primelogistics.example,Accounting Manager,Finance,Manager,Prime Logistics,9444
+renewal_at_risk-01,renewal_at_risk,1.0,57148,Aisha,Singh,aisha.singh@granitepathhealth.example,Head of Finance,Finance,Director,Granitepath Health,5712
+renewal_at_risk-02,renewal_at_risk,1.0,53606,Julia,Bakker,julia.bakker@silvergatenetworks.example,Head of Finance,Finance,Director,Silvergate Networks,14028
+renewal_at_risk-02,renewal_at_risk,1.0,54080,Layla,Kowalski,layla.kowalski@pinepointpublishing.example,Director of Finance | Remote,Finance,Director,Pinepoint Publishing,8664
+renewal_at_risk-02,renewal_at_risk,1.0,55061,Leila,Dubois,leila.dubois@signalgatecommerce.example,VP Finance,Finance,VP,Signalgate Commerce,3684
+renewal_at_risk-02,renewal_at_risk,1.0,55343,Dev,Bakker,dev.bakker@pixelbridgecare.example,VP Finance,Finance,VP,Pixelbridge Care,7932
+renewal_at_risk-02,renewal_at_risk,1.0,55862,Yusuf,Kowalski,yusuf.kowalski@beaconbridgeretail.example,Finance Director | Remote,Finance,Director,Beaconbridge Retail,3132
+renewal_at_risk-02,renewal_at_risk,1.0,56733,Chloe,Lindqvist,chloe.lindqvist@swiftgateconsulting.example,Accounting Manager,Finance,Manager,Swiftgate Consulting,15996
+renewal_at_risk-02,renewal_at_risk,1.0,57053,Victor,Garcia,victor.garcia@falconleafeducation.example,Accounting Manager,Finance,Manager,Falconleaf Education,27900
+renewal_at_risk-02,renewal_at_risk,1.0,57438,Aisha,Jansen,aisha.jansen@riverleafeducation.example,Accounting Manager,Finance,Manager,Riverleaf Education,11436
+renewal_at_risk-03,renewal_at_risk,0.87,57277,Marco,Schmidt,marco.schmidt@amberpathfreight.example,cs team lead,Customer Success,Manager,Amberpath Freight,13164
+renewal_at_risk-03,renewal_at_risk,0.87,57437,Camila,Smith,camila.smith@riverleafeducation.example,Customer Success Team Manager,Customer Success,Manager,Riverleaf Education,11436
+renewal_at_risk-03,renewal_at_risk,0.87,55342,Isla,Johnson,isla.johnson@pixelbridgecare.example,Head of Support,Customer Success,Director,Pixelbridge Care,7932
+renewal_at_risk-03,renewal_at_risk,0.87,55063,Fatima,Rossi,fatima.rossi@signalgatecommerce.example,director of customer success,Customer Success,Director,Signalgate Commerce,3684
+renewal_at_risk-03,renewal_at_risk,0.87,52096,Ben,Okafor,ben.okafor@pinepointgroup.example,Managing Director,Executive,C-level,Pinepoint Group,22032
+renewal_at_risk-03,renewal_at_risk,0.87,53607,Noah,Nguyen,noah.nguyen@silvergatenetworks.example,Owner,Executive,C-level,Silvergate Networks,14028
+renewal_at_risk-03,renewal_at_risk,0.87,57278,Mia,Taylor,mia.taylor@amberpathfreight.example,Co-Founder,Executive,C-level,Amberpath Freight,13164
+renewal_at_risk-03,renewal_at_risk,0.87,54196,Diego,Nguyen,diego.nguyen@onyxpathsoftware.example,Owner,Executive,C-level,Onyxpath Software,12072
+renewal_at_risk-03,renewal_at_risk,0.87,56838,Amara,Muller,amara.muller@novastackcloud.example,Head of Finance,Finance,Director,Novastack Cloud,3480
+renewal_at_risk-03,renewal_at_risk,0.87,54195,Zara,Kim,zara.kim@onyxpathsoftware.example,Director of IT,IT,Director,Onyxpath Software,12072
+renewal_at_risk-04,renewal_at_risk,0.967,57443,Grace,Novak,grace.novak@pinelineadvisory.example,Head of Product,Product,Director,Pineline Advisory,5184
+renewal_at_risk-04,renewal_at_risk,0.967,50775,Samuel,Haddad,samuel.haddad@silverbridgestudio.example,Head of Product,Product,Director,Silverbridge Studio,2460
+renewal_at_risk-04,renewal_at_risk,0.967,51900,Nina,Kowalski,nina.kowalski@emberpointrobotics.example,Head of Product,Product,Director,Emberpoint Robotics,22020
+renewal_at_risk-04,renewal_at_risk,0.967,53465,Elena,Patel,elena.patel@bluegroup.example,Senior Product Manager,Product,IC,Blue Group,20208
+renewal_at_risk-04,renewal_at_risk,0.967,56472,Ravi,Ivanova,ravi.ivanova@atlasstackmobility.example,VP of Product,Product,VP,Atlasstack Mobility,15708
+renewal_at_risk-04,renewal_at_risk,0.967,54767,Leila,Haddad,leila.haddad@falconbridgelabs.example,Director of Product,Product,Director,Falconbridge Labs,9888
+renewal_at_risk-05,renewal_at_risk,1.0,51592,Julia,Larsen,julia.larsen@vistastackcloud.example,Co-Founder,Executive,C-level,Vistastack Cloud,7356
+renewal_at_risk-05,renewal_at_risk,1.0,51901,Yusuf,Moreau,yusuf.moreau@emberpointrobotics.example,CEO,Executive,C-level,Emberpoint Robotics,22020
+renewal_at_risk-05,renewal_at_risk,1.0,51996,Dev,Silva,dev.silva@maplefieldpublishing.example,President,Executive,C-level,Maplefield Publishing,8796
+renewal_at_risk-05,renewal_at_risk,1.0,54416,Emma,Patel,emma.patel@atlaspointcare.example,"President, APAC",Executive,VP,Atlaspoint Care,5196
+renewal_at_risk-05,renewal_at_risk,1.0,54768,Kofi,Wright,kofi.wright@falconbridgelabs.example,CEO,Executive,C-level,Falconbridge Labs,9888
+renewal_at_risk-05,renewal_at_risk,1.0,56231,Camila,Jansen,camila.jansen@bluepathbio.example,President,Executive,C-level,Bluepath Bio,13056
+renewal_at_risk-06,renewal_at_risk,0.862,56159,Aisha,Walsh,aisha.walsh@swiftgatemanufacturing.example,Co-Founder,Executive,C-level,Swiftgate Manufacturing,20520
+renewal_at_risk-06,renewal_at_risk,0.862,50837,Amara,Mensah,amara.mensah@peakleafcare.example,General Manager,Executive,VP,Peakleaf Care,12912
+renewal_at_risk-06,renewal_at_risk,0.862,56081,Felix,Novak,felix.novak@vertexsoftware.example,Founder & CEO,Executive,C-level,Vertex Software,8040
+renewal_at_risk-06,renewal_at_risk,0.862,55316,Noah,Kaur,noah.kaur@wavegatefreight.example,Finance Director - North America,Finance,Director,Wavegate Freight,2388
+renewal_at_risk-06,renewal_at_risk,0.862,50612,Tomas,Tanaka,tomas.tanaka@northpathworks.example,Chief Financial Officer,Finance,C-level,Northpath Works,21936
+renewal_at_risk-06,renewal_at_risk,0.862,56158,Dev,Sato,dev.sato@swiftgatemanufacturing.example,Engineering Manager,IT,Manager,Swiftgate Manufacturing,20520
+renewal_at_risk-06,renewal_at_risk,0.862,50611,Julia,Jansen,julia.jansen@northpathworks.example,Head of Growth,Marketing,Director,Northpath Works,21936
+renewal_at_risk-06,renewal_at_risk,0.862,50836,Lucas,Wright,lucas.wright@peakleafcare.example,VP of Marketing,Marketing,VP,Peakleaf Care,12912
+renewal_at_risk-07,renewal_at_risk,1.0,53140,Kofi,Kim,kofi.kim@signalsoftware.example,director of sales,Sales,Director,Signal Software,2640
+renewal_at_risk-07,renewal_at_risk,1.0,53605,Noah,Smith,noah.smith@silvergatenetworks.example,Head of Sales,Sales,Director,Silvergate Networks,14028
+renewal_at_risk-07,renewal_at_risk,1.0,55344,Isla,Ali,isla.ali@pixelbridgecare.example,VP Sales,Sales,VP,Pixelbridge Care,7932
+renewal_at_risk-07,renewal_at_risk,1.0,57054,Kofi,Lindqvist,kofi.lindqvist@falconleafeducation.example,VP of Sales,Sales,VP,Falconleaf Education,27900
+renewal_at_risk-07,renewal_at_risk,1.0,57440,Daniel,Rossi,daniel.rossi@riverleafeducation.example,Director of Sales,Sales,Director,Riverleaf Education,11436
+renewal_at_risk-08,renewal_at_risk,0.886,57371,Kenji,Cohen,kenji.cohen@openforgelabs.example,President,Executive,C-level,Openforge Labs,12372
+renewal_at_risk-08,renewal_at_risk,0.886,50764,Emma,Mensah,emma.mensah@peaksoftware.example,Owner,Executive,C-level,Peak Software,8916
+renewal_at_risk-08,renewal_at_risk,0.886,54814,Camila,Reyes,camila.reyes@brightsystems.example,Managing Director,Executive,C-level,Bright Systems,4608
+renewal_at_risk-08,renewal_at_risk,0.886,50010,Amara,Smith,amara.smith@cedarleafsupply.example,Co-Founder,Executive,C-level,Cedarleaf Supply,4596
+renewal_at_risk-08,renewal_at_risk,0.886,55475,Mia,Nguyen,mia.nguyen@graniteleafconsulting.example,Finance Manager,Finance,Manager,Graniteleaf Consulting,20100
+renewal_at_risk-08,renewal_at_risk,0.886,54972,Priya,Taylor,priya.taylor@graniteforgeretail.example,Director of IT,IT,Director,Graniteforge Retail,5844
+renewal_at_risk-08,renewal_at_risk,0.886,55478,Andre,Lindqvist,andre.lindqvist@graniteleafconsulting.example,Marketing Director,Marketing,Director,Graniteleaf Consulting,20100
+renewal_at_risk-09,renewal_at_risk,0.886,57303,Yusuf,Romano,yusuf.romano@swiftgatesystems.example,VP Marketing,Marketing,VP,Swiftgate Systems,9312
+renewal_at_risk-09,renewal_at_risk,0.886,54975,Dev,Brown,dev.brown@graniteforgeretail.example,VP Growth,Marketing,VP,Graniteforge Retail,5844
+renewal_at_risk-09,renewal_at_risk,0.886,53823,Ava,Johnson,ava.johnson@emberlinesupply.example,Operations Manager,Operations,Manager,Emberline Supply,6804
+renewal_at_risk-09,renewal_at_risk,0.886,54813,Julia,Novak,julia.novak@brightsystems.example,"Director, Operations",Operations,Director,Bright Systems,4608
+renewal_at_risk-09,renewal_at_risk,0.886,50009,Marco,Novak,marco.novak@cedarleafsupply.example,Director of Operations,Operations,Director,Cedarleaf Supply,4596
+renewal_at_risk-09,renewal_at_risk,0.886,56585,Mei,Smith,mei.smith@novabridgegoods.example,Head of Sales,Sales,Director,Novabridge Goods,12936
+renewal_at_risk-09,renewal_at_risk,0.886,50763,Felix,Smith,felix.smith@peaksoftware.example,regional sales manager,Sales,Manager,Peak Software,8916
+renewal_at_risk-10,renewal_at_risk,0.875,50838,Amara,Lopez,amara.lopez@peakleafcare.example,VP of Marketing,Marketing,VP,Peakleaf Care,12912
+renewal_at_risk-10,renewal_at_risk,0.875,56080,Mateo,Kaur,mateo.kaur@vertexsoftware.example,Lifecycle Marketing Manager,Marketing,IC,Vertex Software,8040
+renewal_at_risk-10,renewal_at_risk,0.875,55315,Elena,Garcia,elena.garcia@wavegatefreight.example,"Manager, Business Operations",Operations,Manager,Wavegate Freight,2388
+renewal_at_risk-10,renewal_at_risk,0.875,55317,Julia,Taylor,julia.taylor@wavegatefreight.example,VP Sales | Remote,Sales,VP,Wavegate Freight,2388
+renewal_at_risk-10,renewal_at_risk,0.875,50613,Chloe,Ivanova,chloe.ivanova@northpathworks.example,Chief Revenue Officer,Sales,C-level,Northpath Works,21936
+renewal_at_risk-10,renewal_at_risk,0.875,57507,Kenji,Johnson,kenji.johnson@cedarstackledger.example,Sales Manager,Sales,Manager,Cedarstack Ledger,6960
+renewal_at_risk-10,renewal_at_risk,0.875,57509,Amara,Muller,amara.muller@cedarstackledger.example,Chief Revenue Officer,Sales,C-level,Cedarstack Ledger,6960
+renewal_at_risk-10,renewal_at_risk,0.875,57508,Sofia,Muller,sofia.muller@cedarstackledger.example,,Unknown,Unknown,Cedarstack Ledger,6960
+renewal_at_risk-11,renewal_at_risk,0.98,55474,Ben,Singh,ben.singh@graniteleafconsulting.example,Support Manager,Customer Success,Manager,Graniteleaf Consulting,20100
+renewal_at_risk-11,renewal_at_risk,0.98,57368,Sara,Andersson,sara.andersson@openforgelabs.example,Director of Customer Success,Customer Success,Director,Openforge Labs,12372
+renewal_at_risk-11,renewal_at_risk,0.98,50766,Kenji,Bakker,kenji.bakker@peaksoftware.example,"VP, Customer Experience",Customer Success,VP,Peak Software,8916
+renewal_at_risk-11,renewal_at_risk,0.98,56918,Liam,Schmidt,liam.schmidt@clearbridgesystems.example,VP Customer Success (EMEA),Customer Success,VP,Clearbridge Systems,5652
+renewal_at_risk-11,renewal_at_risk,0.98,56047,Chloe,Jansen,chloe.jansen@zenithpathsupply.example,Head of Support,Customer Success,Director,Zenithpath Supply,2232
+renewal_at_risk-12,renewal_at_risk,1.0,51593,Ingrid,Muller,ingrid.muller@vistastackcloud.example,Head of Marketing,Marketing,Director,Vistastack Cloud,7356
+renewal_at_risk-12,renewal_at_risk,1.0,51998,Nora,Patel,nora.patel@maplefieldpublishing.example,Head of Marketing,Marketing,Director,Maplefield Publishing,8796
+renewal_at_risk-12,renewal_at_risk,1.0,53112,Leila,Reyes,leila.reyes@pinebridgepayments.example,Marketing Manager (EMEA),Marketing,Manager,Pinebridge Payments,3516
+renewal_at_risk-12,renewal_at_risk,1.0,53894,Lucas,Wright,lucas.wright@summitstacklogistics.example,Head of Marketing,Marketing,Director,Summitstack Logistics,3132
+renewal_at_risk-12,renewal_at_risk,1.0,54988,Arjun,Jansen,arjun.jansen@novastackpartners.example,Marketing Manager,Marketing,Manager,Novastack Partners,5268
+renewal_at_risk-12,renewal_at_risk,1.0,55445,Ravi,Ivanova,ravi.ivanova@swiftsystems.example,"vice president, marketing",Marketing,VP,Swift Systems,7392
+renewal_at_risk-12,renewal_at_risk,1.0,56230,Samuel,Andersson,samuel.andersson@bluepathbio.example,Marketing Director,Marketing,Director,Bluepath Bio,13056
+renewal_at_risk-13,renewal_at_risk,1.0,53824,Aisha,Berg,aisha.berg@emberlinesupply.example,Chief Financial Officer,Finance,C-level,Emberline Supply,6804
+renewal_at_risk-13,renewal_at_risk,1.0,56586,Daniel,Lindqvist,daniel.lindqvist@novabridgegoods.example,Finance Director,Finance,Director,Novabridge Goods,12936
+renewal_at_risk-13,renewal_at_risk,1.0,56588,Omar,Andersson,omar.andersson@novabridgegoods.example,Chief Financial Officer,Finance,C-level,Novabridge Goods,12936
+renewal_at_risk-13,renewal_at_risk,1.0,56919,Maya,Smith,maya.smith@clearbridgesystems.example,Finance Director,Finance,Director,Clearbridge Systems,5652
+renewal_at_risk-13,renewal_at_risk,1.0,57304,Jonas,Haddad,jonas.haddad@swiftgatesystems.example,"VP, Finance",Finance,VP,Swiftgate Systems,9312
+renewal_at_risk-13,renewal_at_risk,1.0,57369,Tomas,Johnson,tomas.johnson@openforgelabs.example,Head of Finance,Finance,Director,Openforge Labs,12372
+renewal_at_risk-14,renewal_at_risk,0.857,52519,Felix,Okafor,felix.okafor@stonepathledger.example,VP Customer Success,Customer Success,VP,Stonepath Ledger,2184
+renewal_at_risk-14,renewal_at_risk,0.857,52518,Camila,Wright,camila.wright@stonepathledger.example,owner,Executive,C-level,Stonepath Ledger,2184
+renewal_at_risk-14,renewal_at_risk,0.857,52520,Isla,Novak,isla.novak@stonepathledger.example,Founder & CEO,Executive,C-level,Stonepath Ledger,2184
+renewal_at_risk-14,renewal_at_risk,0.857,57119,Mia,Dubois,mia.dubois@rallyforgepayments.example,CEO,Executive,C-level,Rallyforge Payments,8196
+renewal_at_risk-14,renewal_at_risk,0.857,50815,Nora,Smith,nora.smith@openfieldindustries.example,Owner,Executive,C-level,Openfield Industries,6072
+renewal_at_risk-14,renewal_at_risk,0.857,55652,Noah,Singh,noah.singh@tandemlabs.example,Accounting Manager,Finance,Manager,Tandem Labs,12204
+renewal_at_risk-14,renewal_at_risk,0.857,50187,Julia,Jansen,julia.jansen@brightbridgepayments.example,Finance Manager,Finance,Manager,Brightbridge Payments,7992
+renewal_at_risk-15,renewal_at_risk,1.0,51654,Aisha,Chen,aisha.chen@vertexgatecommerce.example,VP Ops,Operations,VP,Vertexgate Commerce,7056
+renewal_at_risk-15,renewal_at_risk,1.0,51667,Ravi,Berg,ravi.berg@tandemleaflabs.example,Operations Manager,Operations,Manager,Tandemleaf Labs,3564
+renewal_at_risk-15,renewal_at_risk,1.0,54415,Mia,Haddad,mia.haddad@atlaspointcare.example,Head of Operations,Operations,Director,Atlaspoint Care,5196
+renewal_at_risk-15,renewal_at_risk,1.0,55446,Samuel,Chen,samuel.chen@swiftsystems.example,"VP, Operations",Operations,VP,Swift Systems,7392
+renewal_at_risk-15,renewal_at_risk,1.0,56147,Camila,Silva,camila.silva@primelogistics.example,Director of Operations,Operations,Director,Prime Logistics,9444
+renewal_at_risk-16,renewal_at_risk,0.914,53783,Ben,Mensah,ben.mensah@ironfieldpayments.example,VP Customer Success,Customer Success,VP,Ironfield Payments,8436
+renewal_at_risk-16,renewal_at_risk,0.914,52862,Maya,Lindqvist,maya.lindqvist@vertexstackgroup.example,Head of Customer Success,Customer Success,Director,Vertexstack Group,5196
+renewal_at_risk-16,renewal_at_risk,0.914,52864,Diego,Sato,diego.sato@vertexstackgroup.example,Head of Customer Success (EMEA),Customer Success,Director,Vertexstack Group,5196
+renewal_at_risk-16,renewal_at_risk,0.914,52773,Ava,Bakker,ava.bakker@vistabridgecloud.example,Head of Customer Success,Customer Success,Director,Vistabridge Cloud,1524
+renewal_at_risk-16,renewal_at_risk,0.914,53784,Daniel,Schmidt,daniel.schmidt@ironfieldpayments.example,CEO,Executive,C-level,Ironfield Payments,8436
+renewal_at_risk-16,renewal_at_risk,0.914,52774,Grace,Haddad,grace.haddad@vistabridgecloud.example,Founder & CEO,Executive,C-level,Vistabridge Cloud,1524
+renewal_at_risk-16,renewal_at_risk,0.914,51753,Emma,Muller,emma.muller@falconmanufacturing.example,Director of Finance,Finance,Director,Falcon Manufacturing,6900
+renewal_at_risk-17,renewal_at_risk,0.857,52425,Ethan,Okafor,ethan.okafor@stoneforgelabs.example,CFO,Finance,C-level,Stoneforge Labs,4464
+renewal_at_risk-17,renewal_at_risk,0.857,53000,Chloe,Silva,chloe.silva@pixelfieldlogistics.example,Head of Finance,Finance,Director,Pixelfield Logistics,2508
+renewal_at_risk-17,renewal_at_risk,0.857,52424,Samuel,Johnson,samuel.johnson@stoneforgelabs.example,Data Team Lead,IT,Manager,Stoneforge Labs,4464
+renewal_at_risk-17,renewal_at_risk,0.857,53002,Emma,Kim,emma.kim@pixelfieldlogistics.example,"director, data & analytics",IT,Director,Pixelfield Logistics,2508
+renewal_at_risk-17,renewal_at_risk,0.857,51755,Noah,Tanaka,noah.tanaka@falconmanufacturing.example,head of operations,Operations,Director,Falcon Manufacturing,6900
+renewal_at_risk-17,renewal_at_risk,0.857,52999,Kofi,Hughes,kofi.hughes@pixelfieldlogistics.example,AE Team Lead,Sales,Manager,Pixelfield Logistics,2508
+renewal_at_risk-17,renewal_at_risk,0.857,51752,Nora,Brown,nora.brown@falconmanufacturing.example,,Unknown,Unknown,Falcon Manufacturing,6900
+renewal_at_risk-18,renewal_at_risk,0.857,54004,Marco,Okafor,marco.okafor@lumenfieldgoods.example,VP Customer Success,Customer Success,VP,Lumenfield Goods,2040
+renewal_at_risk-18,renewal_at_risk,0.857,53821,Noah,Ivanova,noah.ivanova@wavepathpayments.example,Owner,Executive,C-level,Wavepath Payments,3120
+renewal_at_risk-18,renewal_at_risk,0.857,51361,Chloe,Silva,chloe.silva@blueleafsystems.example,Co-Founder,Executive,C-level,Blueleaf Systems,3036
+renewal_at_risk-18,renewal_at_risk,0.857,57122,Mia,Tanaka,mia.tanaka@truegategroup.example,General Manager,Executive,VP,Truegate Group,960
+renewal_at_risk-18,renewal_at_risk,0.857,55927,Mia,Schmidt,mia.schmidt@rivergateretail.example,Accounting Manager,Finance,Manager,Rivergate Retail,960
+renewal_at_risk-18,renewal_at_risk,0.857,52703,Daniel,Rossi,daniel.rossi@northpointcloud.example,chief financial officer,Finance,C-level,Northpoint Cloud,2760
+renewal_at_risk-18,renewal_at_risk,0.857,57124,Mei,Okafor,mei.okafor@truegategroup.example,Head of Finance,Finance,Director,Truegate Group,960
+renewal_at_risk-19,renewal_at_risk,0.917,56057,Mia,Kowalski,mia.kowalski@maplelinecare.example,Head of Customer Success,Customer Success,Director,Mapleline Care,3216
+renewal_at_risk-19,renewal_at_risk,0.917,56058,Ben,Ivanova,ben.ivanova@maplelinecare.example,CEO | Remote,Executive,C-level,Mapleline Care,3216
+renewal_at_risk-19,renewal_at_risk,0.917,57010,Nora,Johnson,nora.johnson@tandempointconsulting.example,co-founder,Executive,C-level,Tandempoint Consulting,3000
+renewal_at_risk-19,renewal_at_risk,0.917,57011,Jonas,Hughes,jonas.hughes@tandempointconsulting.example,Co-Founder,Executive,C-level,Tandempoint Consulting,3000
+renewal_at_risk-19,renewal_at_risk,0.917,56023,Ben,Wright,ben.wright@zenithbridgeacademy.example,CEO,Executive,C-level,Zenithbridge Academy,2136
+renewal_at_risk-19,renewal_at_risk,0.917,53304,Mateo,Johnson,mateo.johnson@pinepathgroup.example,CFO,Finance,C-level,Pinepath Group,864
+renewal_at_risk-20,renewal_at_risk,0.85,55665,Ben,Taylor,ben.taylor@deltanetworks.example,Head of Finance,Finance,Director,Delta Networks,2724
+renewal_at_risk-20,renewal_at_risk,0.85,55666,Layla,Johnson,layla.johnson@deltanetworks.example,Director of Marketing,Marketing,Director,Delta Networks,2724
+renewal_at_risk-20,renewal_at_risk,0.85,56022,Liam,Lindqvist,liam.lindqvist@zenithbridgeacademy.example,"Vice President, Marketing",Marketing,VP,Zenithbridge Academy,2136
+renewal_at_risk-20,renewal_at_risk,0.85,57009,Hana,Novak,hana.novak@tandempointconsulting.example,VP Product,Product,VP,Tandempoint Consulting,3000
+renewal_at_risk-20,renewal_at_risk,0.85,55664,Ben,Okafor,ben.okafor@deltanetworks.example,Director of Product,Product,Director,Delta Networks,2724
+renewal_at_risk-20,renewal_at_risk,0.85,53303,Arjun,Kowalski,arjun.kowalski@pinepathgroup.example,"Head of Sales, APAC",Sales,Director,Pinepath Group,864
