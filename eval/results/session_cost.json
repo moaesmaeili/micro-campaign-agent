@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "prices_per_mtok": {
+    "input": 4.0,
+    "output": 20.0,
+    "cache_read": 0.2,
+    "cache_write": 5.0
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "user": "NRR slipped last quarter. Protect the renewals coming up in the next 90 days. Metric: gross renewal rate. CSMs can handle about 15 cohorts this month.",
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1745,
+      "cache_read_tokens": 6713,
+      "cache_write_tokens": 5301,
+      "cost_usd": 0.0628,
+      "seconds": 25
+    },
+    {
+      "turn": 2,
+      "user": "Agreed, go with your recommendation and build the cohorts at your suggested threshold.",
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 2758,
+      "cache_read_tokens": 18379,
+      "cache_write_tokens": 3991,
+      "cost_usd": 0.0788,
+      "seconds": 30
+    },
+    {
+      "turn": 3,
+      "user": "Draft emails for the top 3 cohorts.",
+      "calls": 5,
+      "input_tokens": 5600,
+      "output_tokens": 5067,
+      "cache_read_tokens": 21058,
+      "cache_write_tokens": 4628,
+      "cost_usd": 0.1511,
+      "seconds": 33
+    }
+  ],
+  "total": {
+    "calls": 11,
+    "input_tokens": 5616,
+    "output_tokens": 9570,
+    "cache_read_tokens": 46150,
+    "cache_write_tokens": 13920,
+    "cost_usd": 0.2927
+  }
+}

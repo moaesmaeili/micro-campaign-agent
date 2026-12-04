@@ -16,3 +16,7 @@ wheels/
 # local caches / OS
 .DS_Store
 .pytest_cache/
+
+# web demo sessions and spend ledger
+runs/web/
+.claude/

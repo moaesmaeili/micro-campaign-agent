@@ -40,8 +40,8 @@ wrote an email" is not a result.
 | 1 | Synthetic CRM with hidden patterns + playbook library | ✅ done |
 | 2 | Agent core: goal intake → playbook choice → small cohorts → drafts | ✅ done |
 | 3 | Scoring against hidden patterns + simulated learning loop | ✅ done |
-| 4 | Web demo | next |
-| 5 | Case study + walkthrough video | |
+| 4 | Web demo: recorded session, cohort explorer, live agent with spending limits | ✅ done |
+| 5 | Case study + walkthrough video | next |
 
 ## Quick start
 
@@ -63,6 +63,7 @@ uv run pytest -q                            # tests
 # Needs an Anthropic API key
 export ANTHROPIC_API_KEY=...
 uv run microcohort chat                     # talk to the agent
+uv run microcohort web                      # web demo at http://127.0.0.1:8000
 uv run python scripts/eval_playbook_choice.py   # ~9 agent turns
 uv run python scripts/eval_copy.py          # ~20 Claude calls
 ```
@@ -70,7 +71,42 @@ uv run python scripts/eval_copy.py          # ~20 Claude calls
 The synthetic CRM is already in `data/crm/`. To rebuild it (same output every
 run: fixed seed, "today" = 2026-12-01): `uv run python scripts/generate_crm.py`.
 
-Cost: a full session (goal → 2 playbooks → 3 drafted cohorts) is about 10 Claude calls.
+## Web demo
+
+`uv run microcohort web` starts a small web app with three tabs:
+
+| Tab | What it shows | Uses Claude? |
+|---|---|---|
+| Recorded session | The four-turn example session below, with its drafted emails | No |
+| Explore cohorts | Pick a playbook, move the similarity and cohort-size settings, open any cohort to see who is in it and how their messy job titles were read | No |
+| Talk to the agent | The live agent, streaming its steps, with a cost meter | Yes, on the server's key |
+
+### What a visitor costs
+
+Measured with `scripts/measure_cost.py` (a typical visitor: goal → build cohorts →
+draft 3 emails), at Claude Opus 5.5 list prices. Results in `eval/results/session_cost.json`.
+
+| Turn | Claude calls | Cost |
+|---|---:|---:|
+| 1. Goal → playbook recommendation | 3 | $0.06 |
+| 2. Confirm → build cohorts | 3 | $0.08 |
+| 3. Draft 3 emails | 5 | $0.15 |
+| **Full session** | **11** | **$0.29** |
+
+Most of the cost is output (the agent's reasoning and the emails); the CRM
+data itself never goes to the model, and prompt caching keeps repeated context cheap.
+
+The live tab has spending limits, set by environment variables:
+
+| Limit | Default | Effect |
+|---|---:|---|
+| `DEMO_SESSION_BUDGET_USD` | $1.00 | a visitor's session stops here |
+| `DEMO_MAX_TURNS` | 6 | messages per session |
+| `DEMO_MAX_SESSIONS_PER_IP` | 3 | live sessions per visitor per day |
+| `DEMO_DAILY_BUDGET_USD` | $10 | live chat pauses for everyone until tomorrow; the free tabs keep working |
+
+So one visitor costs about $0.30 for a full session and never more than $1.00,
+and a day never costs more than $10 (about 35 full sessions).
 
 ## How we know the agent is good
 
@@ -256,12 +292,14 @@ src/microcohort/
   learning.py                per-trait angle learner (Thompson sampling)
   agent.py                   the conversational agent and its tools
   cli.py                     `microcohort` command
+  web/                       web demo: FastAPI app + one static page
 scripts/generate_crm.py      builds the synthetic CRM + answer key
 scripts/evaluate.py          scores CRM reading against the answer key
 scripts/simulate_learning.py 12-month learning simulation (+ builds the send history)
 scripts/eval_playbook_choice.py  goal -> playbook eval
 scripts/eval_copy.py         email quality judge with negative controls
 scripts/plot_learning_curve.py   draws docs/learning_curve.png
+scripts/measure_cost.py      tokens and USD of one typical visitor session
 tests/                       offline tests (no API key)
 eval/results/                raw results of every eval
 data/crm/                    what the agent sees (HubSpot-style export)

@@ -134,6 +134,7 @@ class Session:
         self.drafts: dict[str, dict] = {}
         self.claimed: dict[int, str] = {}  # contact id -> playbook that claimed it
         self.messages: list = []
+        self.usage = llm.Usage()
         self.run_dir = RUNS_DIR / f"{datetime.now():%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:4]}"  # created on first save
 
     # ------------------------------------------------------------------ tools
@@ -302,9 +303,11 @@ class Session:
     def send(self, user_text: str) -> None:
         """Run one user turn to completion (the model may call several tools)."""
         self.messages.append({"role": "user", "content": user_text})
+        token = llm.tracker.set(self.usage)
         try:
             self._loop()
         finally:
+            llm.tracker.reset(token)
             self._save_transcript()
 
     def _loop(self) -> None:

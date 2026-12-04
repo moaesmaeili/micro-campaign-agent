@@ -81,6 +81,9 @@ def main() -> None:
     k.add_argument("--min-similarity", type=float, default=0.85)
     k.add_argument("--min-size", type=int, default=5, help="smallest cohort (default 5)")
     k.add_argument("--max-size", type=int, default=10, help="largest cohort (default 10)")
+    w = sub.add_parser("web", help="run the web demo")
+    w.add_argument("--host", default="127.0.0.1")
+    w.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
 
     if args.cmd == "chat":
@@ -94,3 +97,6 @@ def main() -> None:
         from .agent import Session
         result = Session().build_cohorts(args.playbook, args.min_similarity, args.min_size, args.max_size)
         print(json.dumps(result, indent=2, default=str))
+    elif args.cmd == "web":
+        import uvicorn
+        uvicorn.run("microcohort.web.app:app", host=args.host, port=args.port)

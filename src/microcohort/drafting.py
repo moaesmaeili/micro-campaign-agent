@@ -9,6 +9,7 @@ in the fact sheet, and length.
 
 from __future__ import annotations
 
+import contextvars
 import re
 from concurrent.futures import ThreadPoolExecutor
 
@@ -230,4 +231,7 @@ def draft_one(cohort: Cohort, book: Playbook, notes: str = "", crm=None,
 def draft_many(items: list[tuple[Cohort, Playbook]], notes: str = "", crm=None,
                learner: AngleLearner | None = None, workers: int = 4) -> list[dict]:
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        return list(pool.map(lambda cb: draft_one(cb[0], cb[1], notes, crm, learner), items))
+        # Each thread runs in a copy of the caller's context, so usage tracking follows it.
+        futures = [pool.submit(contextvars.copy_context().run, draft_one, c, b, notes, crm, learner)
+                   for c, b in items]
+        return [f.result() for f in futures]
