@@ -24,8 +24,6 @@ similar people must be to share an email (default 85%).
 
 ## Why I built this
 
-*(Draft: Moa to rewrite in their own words.)*
-
 I've spent my career in lifecycle and CRM marketing, building cohorts by hand.
 The best emails I ever sent went to tiny groups of people in exactly the same
 situation. They didn't scale, because every one of them took a person to find
