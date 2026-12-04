@@ -1,0 +1,100 @@
+"""Offline tests for the code half of the agent: data, roles, playbooks,
+cohorts, drafting checks and the learner. The LLM half is covered by the
+eval scripts in scripts/, which need an API key."""
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from microcohort import cohorts, drafting
+from microcohort.learning import AngleLearner
+from microcohort.playbooks import qualify
+
+
+def test_crm_loads(session):
+    assert len(session.crm.accounts) == 2000
+    assert len(session.people) > 7000
+    assert {"arr", "days_to_renewal", "seat_utilization"} <= set(session.crm.accounts.columns)
+
+
+def test_titles_are_classified_from_cache(session):
+    known = session.people["jobtitle"].fillna("").str.len() > 0
+    assert (session.people.loc[known, "role_family"] != "Unknown").mean() > 0.95
+
+
+@pytest.mark.parametrize("pid", ["renewal_at_risk", "expansion_ready", "plan_limit", "onboarding_stall"])
+def test_every_playbook_qualifies_someone(session, pid):
+    accounts, recipients = qualify(pid, session.crm.accounts, session.people)
+    assert len(accounts) > 0 and len(recipients) > 0
+    assert set(recipients["associatedcompanyid"]) <= set(accounts["hs_object_id"])
+
+
+@pytest.mark.parametrize("min_size,max_size", [(5, 10), (3, 6), (8, 25)])
+def test_cohort_size_and_similarity_respect_settings(session, min_size, max_size):
+    book = session.books["renewal_at_risk"]
+    _, rec = qualify(book.id, session.crm.accounts, session.people)
+    built, left = cohorts.build(book.id, rec, book.similarity, 0.85, min_size, max_size)
+    assert built
+    for c in built:
+        assert min_size <= len(c.members) <= max_size
+        assert c.similarity >= 0.85
+    in_cohorts = sum(len(c.members) for c in built)
+    assert in_cohorts + len(left) == len(rec)  # nobody lost, nobody counted twice
+
+
+def test_bad_size_settings_are_rejected(session):
+    book = session.books["renewal_at_risk"]
+    _, rec = qualify(book.id, session.crm.accounts, session.people)
+    with pytest.raises(ValueError):
+        cohorts.build(book.id, rec, book.similarity, 0.85, 10, 5)
+
+
+def test_playbooks_do_not_share_contacts(session):
+    s = session
+    a = s.build_cohorts("renewal_at_risk", 0.85)
+    b = s.build_cohorts("champion_left", 0.85)
+    ids = lambda pid: {i for c in s.cohorts.values() if c.playbook == pid for i in c.members["hs_object_id"]}
+    assert a["cohorts"] and not ids("renewal_at_risk") & ids("champion_left")
+
+
+def _top_cohort(session, pid="expansion_ready"):
+    session.build_cohorts(pid, 0.85)
+    return next(c for c in session.cohorts.values() if c.playbook == pid)
+
+
+def test_check_passes_grounded_copy(session):
+    c = _top_cohort(session)
+    sheet, _ = drafting.fact_sheet(c, session.books[c.playbook], session.crm)
+    draft = {"subject": "Seats at {{company}}", "body": "Hi {{first_name}}, seats in use: {{seats_active}}."}
+    assert drafting.check(draft, sheet, c.members)["passed"]
+
+
+def test_check_flags_invented_numbers_and_unknown_tags(session):
+    c = _top_cohort(session)
+    sheet, _ = drafting.fact_sheet(c, session.books[c.playbook], session.crm)
+    draft = {"subject": "Quick one", "body": "Hi {{nickname}}, teams like yours see 9137% faster reports."}
+    result = drafting.check(draft, sheet, c.members)
+    assert not result["passed"]
+    assert result["unknown_merge_tags"] == ["nickname"]
+    assert "9137" in result["unverified_numbers"]
+
+
+def test_render_fills_merge_tags(session):
+    c = _top_cohort(session)
+    first = c.members.iloc[0]
+    text = drafting.render({"subject": "{{company}}", "body": "Hi {{first_name}}"}, first)
+    assert first["firstname"] in text and "{{" not in text
+
+
+def test_learner_finds_a_planted_preference():
+    rng = np.random.default_rng(0)
+    learner = AngleLearner()
+    roles = np.array(["Finance", "Operations"] * 5)
+    members = pd.DataFrame({"role_family": roles, "seniority": "Manager", "employee_band": "200-499"})
+    for _ in range(300):  # Finance replies 4x more to roi_framing
+        for angle in ("roi_framing", "peer_proof"):
+            p = np.where((roles == "Finance") & (angle == "roi_framing"), 0.12, 0.03)
+            learner.update(members, angle, rng.random(len(members)) < p)
+    assert learner.lift("role_family", "Finance", "roi_framing") > 1.5
+    assert learner.recommend({"role_family": "Finance", "seniority": "Manager", "employee_band": "200-499"},
+                             ["peer_proof", "roi_framing"])[0]["angle"] == "roi_framing"
