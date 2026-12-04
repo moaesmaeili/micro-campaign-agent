@@ -10,15 +10,19 @@ from functools import lru_cache
 
 import anthropic
 
-from .config import BETAS, FALLBACKS, MODEL
+from .config import BETAS, FALLBACKS, HAIKU, MODEL, OPUS
 
 
 class LLMRefusal(RuntimeError):
     pass
 
 
-# Claude Opus 5.5 list prices, USD per million tokens. Thinking is billed as output.
-PRICE_PER_MTOK = {"input": 4.00, "output": 20.00, "cache_read": 0.20, "cache_write": 5.00}
+# List prices, USD per million tokens (5-minute cache writes). Thinking is billed as output.
+# Haiku 5.5 prices are for prompts of 100K tokens or fewer, which covers every call here.
+PRICES = {
+    OPUS: {"input": 4.00, "output": 20.00, "cache_read": 0.20, "cache_write": 5.00},
+    HAIKU: {"input": 0.10, "output": 0.50, "cache_read": 0.01, "cache_write": 0.125},
+}
 
 
 @dataclass
@@ -29,19 +33,23 @@ class Usage:
     output: int = 0
     cache_read: int = 0
     cache_write: int = 0
+    cost: float = 0.0
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False, compare=False)
 
-    def add(self, u) -> None:
+    def add(self, u, model: str) -> None:
+        tokens = {"input": u.input_tokens or 0, "output": u.output_tokens or 0,
+                  "cache_read": getattr(u, "cache_read_input_tokens", 0) or 0,
+                  "cache_write": getattr(u, "cache_creation_input_tokens", 0) or 0}
+        price = PRICES.get(model, PRICES[OPUS])
         with self._lock:
             self.calls += 1
-            self.input += u.input_tokens or 0
-            self.output += u.output_tokens or 0
-            self.cache_read += getattr(u, "cache_read_input_tokens", 0) or 0
-            self.cache_write += getattr(u, "cache_creation_input_tokens", 0) or 0
+            for k, v in tokens.items():
+                setattr(self, k, getattr(self, k) + v)
+            self.cost += sum(tokens[k] * price[k] for k in tokens) / 1e6
 
     @property
     def cost_usd(self) -> float:
-        return sum(getattr(self, k) * v for k, v in PRICE_PER_MTOK.items()) / 1e6
+        return self.cost
 
     def summary(self) -> dict:
         return {"calls": self.calls, "input_tokens": self.input, "output_tokens": self.output,
@@ -57,13 +65,13 @@ def client() -> anthropic.Anthropic:
     return anthropic.Anthropic()
 
 
-def create(**kwargs):
-    """messages.create with the project defaults (model, refusal fallback)."""
-    response = client().beta.messages.create(
-        model=MODEL, betas=BETAS, fallbacks=FALLBACKS, **kwargs
-    )
+def create(model: str | None = None, **kwargs):
+    """messages.create with the project defaults (model, refusal fallback on Opus)."""
+    model = model or MODEL
+    extra = {"betas": BETAS, "fallbacks": FALLBACKS} if model == OPUS else {}
+    response = client().beta.messages.create(model=model, **extra, **kwargs)
     if (usage := tracker.get()) is not None:
-        usage.add(response.usage)
+        usage.add(response.usage, model)
     if response.stop_reason == "refusal":
         details = response.stop_details
         raise LLMRefusal(f"Model declined ({getattr(details, 'category', None)}): "
@@ -72,9 +80,10 @@ def create(**kwargs):
 
 
 def structured(*, system: str, prompt: str, schema: dict, effort: str = "medium",
-               max_tokens: int = 16000) -> dict:
+               max_tokens: int = 16000, model: str | None = None) -> dict:
     """One call that must return JSON matching `schema`."""
     response = create(
+        model=model,
         max_tokens=max_tokens,
         system=system,
         messages=[{"role": "user", "content": prompt}],

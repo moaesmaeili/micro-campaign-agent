@@ -3,83 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Micro-Campaign Agent · demo</title>
+<title>Micro-Campaign Agent</title>
+<meta name="description" content="An AI agent that finds small cohorts of near-identical customers in a CRM and writes one grounded lifecycle email per cohort.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div class="brand">
-      <h1>Micro-Campaign Agent</h1>
-      <p class="tag">Many small campaigns beat a few big ones. An AI agent finds small cohorts of near-identical
-        customers in a CRM and writes one grounded email per cohort.</p>
-      <p class="by">By Moa Esmaeili ·
-        <a href="https://www.linkedin.com/in/moaesmaeili/" target="_blank" rel="noopener">LinkedIn</a> ·
-        <a href="https://github.com/moaesmaeili/micro-campaign-agent" target="_blank" rel="noopener">Code &amp; scorecard on GitHub</a></p>
-    </div>
-    <p class="note">All data is synthetic: "Acme Analytics" and every customer here are made up. Nothing is ever sent.</p>
-    <nav class="tabs" role="tablist">
-      <button role="tab" data-tab="sample" aria-selected="true">Recorded session</button>
-      <button role="tab" data-tab="explore" aria-selected="false">Explore cohorts</button>
-      <button role="tab" data-tab="live" aria-selected="false">Talk to the agent <span class="pill">live</span></button>
-    </nav>
+<canvas id="dots" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="mark" href="/" aria-label="Micro-Campaign Agent home"><span>Mc</span><small>micro-campaign agent</small></a>
+  <nav class="appnav" id="appnav" hidden>
+    <button data-view="chat" class="on">Chat</button>
+    <button data-view="cohorts">Cohorts</button>
+    <button data-view="example">Example</button>
+  </nav>
+  <div class="right">
+    <span class="chip" id="credits" hidden></span>
+    <button class="link" id="signout" hidden>Sign out</button>
+    <a class="link" id="gh" href="https://github.com/moaesmaeili/micro-campaign-agent" target="_blank" rel="noopener">GitHub</a>
   </div>
 </header>
 
-<main class="wrap">
-  <!-- Recorded session -->
-  <section id="tab-sample" class="tab">
-    <p class="lead">A real four-turn conversation with the agent, recorded as it happened. A lifecycle lead
-      asks it to protect upcoming renewals; it picks playbooks, builds cohorts and drafts the emails.</p>
-    <div class="split">
-      <div class="chat" id="sample-chat"><p class="muted">Loading…</p></div>
-      <aside class="drafts" id="sample-drafts"></aside>
-    </div>
-  </section>
+<!-- Landing + sign in -->
+<main id="landing" class="landing" hidden>
+  <p class="label">An AI agent for lifecycle marketing</p>
+  <h1>Many small campaigns<br>beat a few big ones</h1>
+  <p class="sub">It reads a CRM, finds small cohorts of near-identical customers,
+    and writes one grounded email per cohort. A human approves every send.</p>
 
-  <!-- Cohort explorer -->
-  <section id="tab-explore" class="tab" hidden>
-    <p class="lead">The cohort builder is plain code, so you can play with it freely. Pick a playbook and see
-      how cohort size and similarity trade reach for relevance. Anyone who doesn't fit a tight cohort goes
-      to a 1:1 list instead of getting an email that doesn't fit them.</p>
-    <form class="controls" id="explore-form">
-      <label>Playbook <select id="ex-playbook"></select></label>
-      <label>Similarity <output id="ex-sim-out"></output>
-        <input type="range" id="ex-sim" min="0.6" max="1" step="0.05"></label>
-      <label>Smallest cohort <input type="number" id="ex-min" min="2" max="50"></label>
-      <label>Largest cohort <input type="number" id="ex-max" min="2" max="50"></label>
-    </form>
-    <p class="muted" id="ex-why"></p>
-    <div class="stats" id="ex-stats"></div>
-    <div id="ex-cohorts"></div>
-  </section>
+  <form class="signin" id="step-email">
+    <input type="email" id="email" placeholder="you@company.com" autocomplete="email" required aria-label="Email address">
+    <button class="pill" type="submit">→ Get a code</button>
+  </form>
+  <form class="signin" id="step-code" hidden>
+    <input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"
+           placeholder="6-digit code" required aria-label="Sign-in code">
+    <button class="pill" type="submit">→ Sign in</button>
+  </form>
+  <p class="hint" id="signin-msg">5 free credits · synthetic data · nothing is ever sent</p>
 
-  <!-- Live agent -->
-  <section id="tab-live" class="tab" hidden>
-    <p class="lead">Give the agent a business goal. It runs on Claude Opus 5.5 with six tools over the
-      synthetic CRM. Each session is limited to a few messages, and the page shows what it costs.</p>
-    <div class="split">
-      <div>
-        <div class="chat" id="live-chat">
-          <div class="starters" id="starters">
-            <p class="muted">Try one of these, or write your own:</p>
-            <button class="starter">NRR slipped last quarter. Protect the renewals coming up in the next 90 days. CSMs can handle about 15 cohorts this month.</button>
-            <button class="starter">Grow expansion revenue from healthy customers this quarter. Account managers send; capacity is about 10 cohorts.</button>
-            <button class="starter">Marketing needs more G2 reviews and two customer case studies.</button>
-          </div>
-        </div>
-        <form class="composer" id="live-form">
-          <textarea id="live-input" rows="2" maxlength="1500" placeholder="Your goal, or a reply to the agent…"></textarea>
-          <button type="submit" id="live-send">Send</button>
-        </form>
-        <p class="meter" id="live-meter"></p>
-      </div>
-      <aside class="drafts" id="live-drafts">
-        <p class="muted">Drafted emails show up here. Ask the agent to draft once you've agreed on cohorts.</p>
-      </aside>
-    </div>
-  </section>
+  <div class="facts">
+    <div><span class="label">CRM</span><b>2,000</b><span>synthetic accounts, messy on purpose</span></div>
+    <div><span class="label">Playbooks</span><b>9</b><span>renewals, expansion, champions, advocacy…</span></div>
+    <div class="dark"><span class="label">Learning</span><b>55%</b><span>of the possible reply uplift, learned per trait</span></div>
+  </div>
+  <p class="by">By Moa Esmaeili · <a href="https://www.linkedin.com/in/moaesmaeili/" target="_blank" rel="noopener">LinkedIn</a></p>
 </main>
+
+<!-- Chat -->
+<main id="view-chat" class="view chatview" hidden>
+  <div class="empty" id="chat-empty">
+    <h2>What's the business goal?</h2>
+    <p class="sub small">Tell the agent what you want to move. It picks playbooks, builds cohorts and drafts emails.</p>
+  </div>
+  <div class="thread" id="thread"></div>
+  <div class="dock" id="dock">
+    <form class="composer" id="composer">
+      <textarea id="msg" rows="1" maxlength="1500" placeholder="e.g. Protect renewals in the next 90 days"></textarea>
+      <button type="submit" id="send" aria-label="Send">↑</button>
+    </form>
+    <div class="suggest" id="suggest">
+      <button>Protect renewals coming up in the next 90 days. CSMs can handle about 15 cohorts.</button>
+      <button>Grow expansion revenue from healthy customers this quarter.</button>
+      <button>We need more G2 reviews and two customer case studies.</button>
+    </div>
+    <p class="hint center" id="chat-hint">1 credit per message</p>
+  </div>
+</main>
+
+<!-- Cohorts -->
+<main id="view-cohorts" class="view wide" hidden>
+  <p class="label">Cohort explorer · no AI, free to use</p>
+  <h2>Who would get which email</h2>
+  <form class="controls" id="cx-form">
+    <label><span class="label">Playbook</span><select id="cx-playbook"></select></label>
+    <label><span class="label">Similarity <output id="cx-sim-out"></output></span>
+      <input type="range" id="cx-sim" min="0.6" max="1" step="0.05"></label>
+    <label><span class="label">Smallest</span><input type="number" id="cx-min" min="2" max="50"></label>
+    <label><span class="label">Largest</span><input type="number" id="cx-max" min="2" max="50"></label>
+  </form>
+  <p class="sub small" id="cx-about"></p>
+  <div class="stats" id="cx-stats"></div>
+  <div class="grid" id="cx-grid"></div>
+</main>
+
+<!-- Example -->
+<main id="view-example" class="view chatview" hidden>
+  <p class="label center">Recorded session · free</p>
+  <p class="sub small center">A real conversation with the agent: a lifecycle lead asks it to protect upcoming renewals.</p>
+  <div class="thread" id="example"></div>
+</main>
+
 <script src="/static/app.js"></script>
 </body>
 </html>

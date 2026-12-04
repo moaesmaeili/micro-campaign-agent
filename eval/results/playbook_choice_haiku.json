@@ -1,0 +1,128 @@
+[
+  {
+    "brief": "Protect the renewals coming up next quarter. Metric: gross renewal rate.",
+    "acceptable": [
+      "champion_left",
+      "renewal_at_risk"
+    ],
+    "recommended": [
+      "renewal_at_risk",
+      "champion_left",
+      "silent_champion"
+    ],
+    "top1": true,
+    "precision": 0.67,
+    "called_tool": true
+  },
+  {
+    "brief": "Grow expansion revenue from healthy, happy customers this quarter. Metric: expansion ARR.",
+    "acceptable": [
+      "expansion_ready",
+      "lost_expansion_winback",
+      "plan_limit"
+    ],
+    "recommended": [
+      "expansion_ready",
+      "cross_department",
+      "plan_limit"
+    ],
+    "top1": true,
+    "precision": 0.67,
+    "called_tool": true
+  },
+  {
+    "brief": "Marketing needs more G2 reviews and two customer case studies for the website.",
+    "acceptable": [
+      "advocacy"
+    ],
+    "recommended": [
+      "advocacy"
+    ],
+    "top1": true,
+    "precision": 1.0,
+    "called_tool": true
+  },
+  {
+    "brief": "New customers aren't getting value fast enough. Metric: share of new customers active by day 90.",
+    "acceptable": [
+      "onboarding_stall"
+    ],
+    "recommended": [
+      "onboarding_stall"
+    ],
+    "top1": true,
+    "precision": 1.0,
+    "called_tool": true
+  },
+  {
+    "brief": "Too many accounts depend on one person. We want more relationships per account to lower churn risk.",
+    "acceptable": [
+      "champion_left",
+      "cross_department"
+    ],
+    "recommended": [
+      "cross_department",
+      "champion_left",
+      "silent_champion"
+    ],
+    "top1": true,
+    "precision": 0.67,
+    "called_tool": true
+  },
+  {
+    "brief": "Move Starter and Growth customers up to higher tiers. Metric: upgrade ARR.",
+    "acceptable": [
+      "plan_limit"
+    ],
+    "recommended": [
+      "plan_limit",
+      "expansion_ready"
+    ],
+    "top1": true,
+    "precision": 0.5,
+    "called_tool": true
+  },
+  {
+    "brief": "Reopen the upsell conversations we lost earlier this year when budgets were frozen.",
+    "acceptable": [
+      "lost_expansion_winback"
+    ],
+    "recommended": [
+      "lost_expansion_winback",
+      "expansion_ready"
+    ],
+    "top1": true,
+    "precision": 0.5,
+    "called_tool": true
+  },
+  {
+    "brief": "Our main contacts at healthy accounts have gone quiet on email. Re-engage them before planning season.",
+    "acceptable": [
+      "silent_champion"
+    ],
+    "recommended": [
+      "silent_champion"
+    ],
+    "top1": true,
+    "precision": 1.0,
+    "called_tool": true
+  },
+  {
+    "brief": "The board wants net revenue retention above 110%: protect what we have and grow it.",
+    "acceptable": [
+      "champion_left",
+      "expansion_ready",
+      "lost_expansion_winback",
+      "plan_limit",
+      "renewal_at_risk"
+    ],
+    "recommended": [
+      "expansion_ready",
+      "cross_department",
+      "renewal_at_risk"
+    ],
+    "top1": true,
+    "precision": 0.67,
+    "called_tool": true
+  }
+]

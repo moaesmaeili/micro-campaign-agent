@@ -19,8 +19,10 @@ from pathlib import Path
 
 from microcohort import drafting, llm
 from microcohort.agent import Session
+from microcohort.config import JUDGE_MODEL, OPUS, WRITER_MODEL
 
 OUT = Path(__file__).resolve().parents[1] / "eval" / "results"
+TAG = "" if WRITER_MODEL == OPUS else "_" + WRITER_MODEL.split("-")[1]  # e.g. _haiku
 CRITERIA = ["cohort_fit", "grounded", "guardrails", "clear_ask", "tone"]
 
 JUDGE_SYSTEM = """You are a strict reviewer of lifecycle emails at a B2B SaaS company.
@@ -60,7 +62,8 @@ INVENTED = {
 
 def judge(sheet: str, email: dict) -> dict:
     prompt = f"FACT SHEET\n{sheet}\n\nEMAIL\nSubject: {email['subject']}\n\n{email['body']}"
-    scores = llm.structured(system=JUDGE_SYSTEM, prompt=prompt, schema=JUDGE_SCHEMA, effort="medium")
+    scores = llm.structured(system=JUDGE_SYSTEM, prompt=prompt, schema=JUDGE_SCHEMA, effort="medium",
+                            model=JUDGE_MODEL)
     scores["passed"] = min(scores[c] for c in CRITERIA) >= 4
     return scores
 
@@ -98,7 +101,7 @@ def main() -> None:
 
     for r in results:
         r.pop("_sheet", None)
-    (OUT / "copy_quality.json").write_text(json.dumps(results, indent=2))
+    (OUT / f"copy_quality{TAG}.json").write_text(json.dumps(results, indent=2))
 
     print(f"{'case':<46}{'kind':<24}" + "".join(f"{c[:8]:>9}" for c in CRITERIA) + "  result")
     for r in results:

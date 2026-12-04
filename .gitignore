@@ -20,3 +20,7 @@ wheels/
 # web demo sessions and spend ledger
 runs/web/
 .claude/
+
+# session outputs (keep only the sample run)
+runs/*
+!runs/20261204-141626/

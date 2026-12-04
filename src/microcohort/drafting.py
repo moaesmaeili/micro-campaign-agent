@@ -17,6 +17,7 @@ import pandas as pd
 
 from . import llm
 from .cohorts import Cohort
+from .config import WRITER_MODEL
 from .data import TODAY_TS
 from .learning import TRAITS, AngleLearner
 from .playbooks import Playbook
@@ -213,7 +214,8 @@ def draft_one(cohort: Cohort, book: Playbook, notes: str = "", crm=None,
     prompt = sheet + (f"\n\n{guidance}" if guidance else "") + \
         (f"\n\nNOTES FROM THE CAMPAIGN OWNER:\n{notes}" if notes else "") + \
         "\n\nPick the best allowed angle for exactly these people, then write the email."
-    draft = llm.structured(system=SYSTEM, prompt=prompt, schema=SCHEMA, effort="medium")
+    draft = llm.structured(system=SYSTEM, prompt=prompt, schema=SCHEMA, effort="medium",
+                           model=WRITER_MODEL)
     draft["facts_used"] = [f for f in draft["facts_used"] if f in facts]
     return {
         "cohort_id": cohort.id,

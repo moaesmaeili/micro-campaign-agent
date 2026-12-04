@@ -1,29 +1,37 @@
-"""Web demo: a live agent chat behind spending limits, plus free (no-LLM) views.
+"""Web demo: email sign-in, a live agent chat paid by credits, and free (no-LLM) views.
+
+Sign-in: a visitor enters an email, gets a 6-digit code, and confirms it. Each
+email gets DEMO_CREDITS credits; one message to the agent costs one credit.
 
 Free:  /api/overview  /api/cohorts  /api/sample      (pure Python, no API calls)
 Paid:  /api/chat                                     (Claude, on the server's key)
 
-Spending limits (environment variables, defaults in brackets):
-  DEMO_DAILY_BUDGET_USD [10]          stop live chat for everyone once today's spend passes this
-  DEMO_SESSION_BUDGET_USD [1.00]      stop one visitor's session once it passes this
-  DEMO_MAX_TURNS [6]                  messages per visitor session
-  DEMO_MAX_SESSIONS_PER_IP [3]        live sessions per visitor IP per day
+Settings (environment variables, defaults in brackets):
+  DEMO_CREDITS [5]                    messages per email address, for good
+  DEMO_DAILY_BUDGET_USD [10]          live chat pauses for everyone once today's spend passes this
+  RESEND_API_KEY, DEMO_EMAIL_FROM     send codes with Resend; without them the code is
+                                      printed in the server log (local development)
+  DEMO_SECURE_COOKIE [0]              set to 1 when served over HTTPS
 Run: uv run microcohort web
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import queue
+import re
+import secrets
+import sqlite3
 import threading
 import time
-import uuid
+import urllib.request
 from datetime import date
 from pathlib import Path
 
 import pandas as pd
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Cookie, FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from markdown_it import MarkdownIt
@@ -31,99 +39,193 @@ from pydantic import BaseModel, Field
 
 from .. import cohorts as cohort_lib
 from ..agent import Session
-from ..config import COHORT_MAX, COHORT_MIN, DEFAULT_MIN_SIMILARITY, RUNS_DIR
+from ..config import AGENT_MODEL, COHORT_MAX, COHORT_MIN, DEFAULT_MIN_SIMILARITY, RUNS_DIR, WRITER_MODEL
 from ..playbooks import qualify
 
 STATIC = Path(__file__).parent / "static"
 SAMPLE_RUN = RUNS_DIR / "20261204-141626"
 WEB_RUNS = RUNS_DIR / "web"
-SPEND_FILE = WEB_RUNS / "spend.json"
+DB_FILE = WEB_RUNS / "demo.db"
 
+CREDITS = int(os.environ.get("DEMO_CREDITS", 5))
 DAILY_BUDGET = float(os.environ.get("DEMO_DAILY_BUDGET_USD", 10))
-SESSION_BUDGET = float(os.environ.get("DEMO_SESSION_BUDGET_USD", 1.0))
-MAX_TURNS = int(os.environ.get("DEMO_MAX_TURNS", 6))
-MAX_SESSIONS_PER_IP = int(os.environ.get("DEMO_MAX_SESSIONS_PER_IP", 3))
-SESSION_TTL_S = 60 * 60
+SECURE_COOKIE = os.environ.get("DEMO_SECURE_COOKIE", "0") == "1"
+SECRET = os.environ.get("DEMO_SECRET") or secrets.token_hex(16)
+CODE_TTL_S, CODE_ATTEMPTS, CODES_PER_HOUR = 10 * 60, 5, 3
+COOKIE = "mc_session"
+EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$")
 
 md = MarkdownIt("commonmark", {"html": False}).enable("table")  # raw HTML from the model is escaped
 app = FastAPI(title="Micro-Campaign Agent demo", docs_url=None, redoc_url=None,
               telemetry={"tracing": False, "metrics": False, "logs": False})
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
-# One read-only session for the free views (never used for chat or cohort claims).
-_base = Session()
+_base = Session()  # read-only session for the free views (never used for chat)
 
 
-# ------------------------------------------------------------------ spending
+# ------------------------------------------------------------------ storage
 
-class Ledger:
-    """Today's spend and live sessions per IP. Persisted so a restart doesn't reset the cap."""
+class Store:
+    """SQLite: users and their credits, sign-in codes, login sessions, daily spend."""
 
-    def __init__(self):
+    def __init__(self, path: Path):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.db = sqlite3.connect(path, check_same_thread=False)
         self.lock = threading.Lock()
-        data = json.loads(SPEND_FILE.read_text()) if SPEND_FILE.exists() else {}
-        self.day = data.get("day", "")
-        self.spent = data.get("spent_usd", 0.0)
-        self.sessions_by_ip: dict[str, int] = data.get("sessions_by_ip", {})
-        self._roll()
+        self.db.executescript("""
+            CREATE TABLE IF NOT EXISTS users (email TEXT PRIMARY KEY, credits_used INTEGER NOT NULL DEFAULT 0,
+                                              created_at REAL NOT NULL);
+            CREATE TABLE IF NOT EXISTS codes (email TEXT NOT NULL, code_hash TEXT NOT NULL, expires_at REAL NOT NULL,
+                                              attempts INTEGER NOT NULL DEFAULT 0, created_at REAL NOT NULL);
+            CREATE TABLE IF NOT EXISTS logins (token TEXT PRIMARY KEY, email TEXT NOT NULL, created_at REAL NOT NULL);
+            CREATE TABLE IF NOT EXISTS spend (day TEXT PRIMARY KEY, usd REAL NOT NULL);
+        """)
 
-    def _roll(self):
-        today = date.today().isoformat()
-        if self.day != today:
-            self.day, self.spent, self.sessions_by_ip = today, 0.0, {}
-
-    def _save(self):
-        WEB_RUNS.mkdir(parents=True, exist_ok=True)
-        SPEND_FILE.write_text(json.dumps({"day": self.day, "spent_usd": round(self.spent, 4),
-                                          "sessions_by_ip": self.sessions_by_ip}))
-
-    def budget_left(self) -> float:
+    def q(self, sql: str, args=(), one=False):
         with self.lock:
-            self._roll()
-            return DAILY_BUDGET - self.spent
+            cur = self.db.execute(sql, args)
+            self.db.commit()
+            return cur.fetchone() if one else cur.fetchall()
 
-    def open_session(self, ip: str) -> bool:
+    # codes
+    @staticmethod
+    def _hash(email: str, code: str) -> str:
+        return hashlib.sha256(f"{SECRET}:{email}:{code}".encode()).hexdigest()
+
+    def new_code(self, email: str) -> str | None:
+        recent = self.q("SELECT COUNT(*) FROM codes WHERE email=? AND created_at>?", (email, time.time() - 3600), one=True)[0]
+        if recent >= CODES_PER_HOUR:
+            return None
+        code = f"{secrets.randbelow(10**6):06d}"
+        self.q("INSERT INTO codes VALUES (?,?,?,0,?)", (email, self._hash(email, code), time.time() + CODE_TTL_S, time.time()))
+        return code
+
+    def check_code(self, email: str, code: str) -> bool:
+        row = self.q("SELECT rowid, code_hash, expires_at, attempts FROM codes WHERE email=? ORDER BY created_at DESC LIMIT 1",
+                     (email,), one=True)
+        if not row or row[2] < time.time() or row[3] >= CODE_ATTEMPTS:
+            return False
+        self.q("UPDATE codes SET attempts=attempts+1 WHERE rowid=?", (row[0],))
+        if not secrets.compare_digest(row[1], self._hash(email, code)):
+            return False
+        self.q("UPDATE codes SET expires_at=0 WHERE rowid=?", (row[0],))  # one use
+        return True
+
+    # users and logins
+    def login(self, email: str) -> str:
+        self.q("INSERT OR IGNORE INTO users VALUES (?,0,?)", (email, time.time()))
+        token = secrets.token_urlsafe(32)
+        self.q("INSERT INTO logins VALUES (?,?,?)", (token, email, time.time()))
+        return token
+
+    def email_for(self, token: str | None) -> str | None:
+        row = self.q("SELECT email FROM logins WHERE token=?", (token or "",), one=True)
+        return row[0] if row else None
+
+    def logout(self, token: str | None):
+        self.q("DELETE FROM logins WHERE token=?", (token or "",))
+
+    def credits_left(self, email: str) -> int:
+        row = self.q("SELECT credits_used FROM users WHERE email=?", (email,), one=True)
+        return CREDITS - (row[0] if row else 0)
+
+    def use_credit(self, email: str) -> bool:
         with self.lock:
-            self._roll()
-            if self.sessions_by_ip.get(ip, 0) >= MAX_SESSIONS_PER_IP:
-                return False
-            self.sessions_by_ip[ip] = self.sessions_by_ip.get(ip, 0) + 1
-            self._save()
-            return True
+            cur = self.db.execute("UPDATE users SET credits_used=credits_used+1 WHERE email=? AND credits_used<?",
+                                  (email, CREDITS))
+            self.db.commit()
+            return cur.rowcount == 1
+
+    def refund_credit(self, email: str):
+        self.q("UPDATE users SET credits_used=MAX(0, credits_used-1) WHERE email=?", (email,))
+
+    # spend
+    def spent_today(self) -> float:
+        row = self.q("SELECT usd FROM spend WHERE day=?", (date.today().isoformat(),), one=True)
+        return row[0] if row else 0.0
 
     def charge(self, usd: float):
-        with self.lock:
-            self._roll()
-            self.spent += usd
-            self._save()
+        self.q("INSERT INTO spend VALUES (?,?) ON CONFLICT(day) DO UPDATE SET usd=usd+excluded.usd",
+               (date.today().isoformat(), usd))
 
 
-ledger = Ledger()
+store = Store(DB_FILE)
 
 
-class Visitor:
-    def __init__(self):
-        self.session = Session()
-        self.session.run_dir = WEB_RUNS / f"{time.strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:4]}"
-        self.turns = 0
-        self.busy = threading.Lock()
-        self.last_seen = time.time()
+def send_code(email: str, code: str) -> None:
+    key, sender = os.environ.get("RESEND_API_KEY"), os.environ.get("DEMO_EMAIL_FROM")
+    if not (key and sender):
+        print(f"[demo] sign-in code for {email}: {code}  (set RESEND_API_KEY and DEMO_EMAIL_FROM to email it)",
+              flush=True)
+        return
+    body = json.dumps({"from": sender, "to": [email], "subject": f"Your Micro-Campaign Agent code: {code}",
+                       "text": f"Your sign-in code is {code}. It expires in 10 minutes.\n\n"
+                               "If you didn't ask for it, ignore this email."}).encode()
+    req = urllib.request.Request("https://api.resend.com/emails", data=body, method="POST",
+                                 headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+    urllib.request.urlopen(req, timeout=10).read()
 
 
-visitors: dict[str, Visitor] = {}
-visitors_lock = threading.Lock()
+def current_email(token: str | None) -> str:
+    email = store.email_for(token)
+    if not email:
+        raise HTTPException(401, "Please sign in.")
+    return email
 
 
-def _expire():
-    now = time.time()
-    with visitors_lock:
-        for sid in [k for k, v in visitors.items() if now - v.last_seen > SESSION_TTL_S]:
-            visitors.pop(sid, None)
+# ------------------------------------------------------------------ auth API
+
+class StartIn(BaseModel):
+    email: str = Field(max_length=254)
 
 
-def _ip(request: Request) -> str:
-    fwd = request.headers.get("x-forwarded-for")
-    return fwd.split(",")[0].strip() if fwd else (request.client.host if request.client else "unknown")
+class VerifyIn(BaseModel):
+    email: str = Field(max_length=254)
+    code: str = Field(max_length=10)
+
+
+def _norm(email: str) -> str:
+    email = email.strip().lower()
+    if not EMAIL_RE.match(email):
+        raise HTTPException(422, "That doesn't look like an email address.")
+    return email
+
+
+@app.post("/api/auth/start")
+def auth_start(body: StartIn):
+    email = _norm(body.email)
+    code = store.new_code(email)
+    if code is None:
+        raise HTTPException(429, "Too many codes for this email. Try again in an hour.")
+    try:
+        send_code(email, code)
+    except Exception:
+        raise HTTPException(502, "We couldn't send the code. Try again in a minute.")
+    return {"ok": True}
+
+
+@app.post("/api/auth/verify")
+def auth_verify(body: VerifyIn, response: Response):
+    email = _norm(body.email)
+    if not store.check_code(email, body.code.strip()):
+        raise HTTPException(401, "That code is wrong or has expired.")
+    token = store.login(email)
+    response.set_cookie(COOKIE, token, httponly=True, samesite="lax", secure=SECURE_COOKIE, max_age=30 * 86400)
+    return {"email": email, "credits_left": store.credits_left(email)}
+
+
+@app.get("/api/me")
+def me(mc_session: str | None = Cookie(default=None)):
+    email = current_email(mc_session)
+    return {"email": email, "credits_left": store.credits_left(email), "credits_total": CREDITS}
+
+
+@app.post("/api/auth/logout")
+def logout(response: Response, mc_session: str | None = Cookie(default=None)):
+    store.logout(mc_session)
+    chats.pop(mc_session or "", None)
+    response.delete_cookie(COOKIE)
+    return {"ok": True}
 
 
 # ------------------------------------------------------------------ free views
@@ -137,8 +239,8 @@ def index():
 def overview():
     return {"crm": _base.get_crm_overview(), "playbooks": _base.list_playbooks(),
             "defaults": {"min_similarity": DEFAULT_MIN_SIMILARITY, "min_size": COHORT_MIN, "max_size": COHORT_MAX},
-            "limits": {"max_turns": MAX_TURNS, "session_budget_usd": SESSION_BUDGET,
-                       "live_available": ledger.budget_left() > 0}}
+            "credits_total": CREDITS, "models": {"agent": AGENT_MODEL, "writer": WRITER_MODEL},
+            "live_available": store.spent_today() < DAILY_BUDGET}
 
 
 MEMBER_COLS = ["firstname", "lastname", "jobtitle", "company", "role_family", "seniority", "plan_tier",
@@ -157,13 +259,14 @@ def cohorts(playbook: str, min_similarity: float = DEFAULT_MIN_SIMILARITY,
     built, left = cohort_lib.build(playbook, rec, book.similarity, min_similarity, min_size, max_size)
     covered = sum(len(c.members) for c in built)
     out = []
-    for c in built[:40]:
+    for c in built[:60]:
         m = c.members[[col for col in MEMBER_COLS if col in c.members.columns]].copy()
         m = m.astype(object).where(pd.notna(m), "")
         out.append({**c.summary(), "members": m.to_dict(orient="records")})
-    return {"playbook": book.name, "traits": book.similarity, "contacts": len(rec), "cohorts_total": len(built),
-            "in_cohorts": covered, "coverage_pct": round(100 * covered / max(1, len(rec)), 1),
-            "one_to_one": len(left), "cohorts": out}
+    return {"playbook": book.name, "goal": book.goal, "qualifies_when": book.qualify.strip(),
+            "send_as": book.send_as, "angles": book.angles, "traits": book.similarity,
+            "contacts": len(rec), "cohorts_total": len(built), "in_cohorts": covered,
+            "coverage_pct": round(100 * covered / max(1, len(rec)), 1), "one_to_one": len(left), "cohorts": out}
 
 
 def _render_transcript(messages: list[dict]) -> list[dict]:
@@ -182,6 +285,11 @@ def _render_transcript(messages: list[dict]) -> list[dict]:
     return items
 
 
+def _draft_view(d: dict) -> dict:
+    return {k: d.get(k) for k in ("cohort_id", "angle", "angle_rationale", "subject", "body", "checks",
+                                  "preview_first_recipient")} | {"recipients": len(d.get("recipients", []))}
+
+
 @app.get("/api/sample")
 def sample():
     transcript = json.loads((SAMPLE_RUN / "transcript.json").read_text())
@@ -189,17 +297,27 @@ def sample():
     return {"items": _render_transcript(transcript), "drafts": [_draft_view(d) for d in drafts]}
 
 
-def _draft_view(d: dict) -> dict:
-    return {k: d.get(k) for k in ("cohort_id", "angle", "angle_rationale", "subject", "body", "checks",
-                                  "preview_first_recipient", "history_ranking")} | {
-        "recipients": len(d.get("recipients", []))}
-
-
 # ------------------------------------------------------------------ live chat
 
+class Chat:
+    def __init__(self):
+        self.session = Session()
+        self.session.run_dir = WEB_RUNS / "sessions" / f"{time.strftime('%Y%m%d-%H%M%S')}-{secrets.token_hex(2)}"
+        self.busy = threading.Lock()
+
+
+chats: dict[str, Chat] = {}  # login token -> current conversation
+
+
 class ChatIn(BaseModel):
-    session_id: str | None = None
     message: str = Field(min_length=1, max_length=1500)
+
+
+@app.post("/api/chat/new")
+def new_chat(mc_session: str | None = Cookie(default=None)):
+    current_email(mc_session)
+    chats.pop(mc_session, None)
+    return {"ok": True}
 
 
 def _sse(event: dict) -> str:
@@ -207,31 +325,21 @@ def _sse(event: dict) -> str:
 
 
 @app.post("/api/chat")
-def chat(body: ChatIn, request: Request):
-    _expire()
-    if ledger.budget_left() <= 0:
-        raise HTTPException(429, "The live demo has used today's budget. The recorded session and the "
-                                 "cohort explorer still work, and the live chat resets tomorrow.")
-    with visitors_lock:
-        v = visitors.get(body.session_id or "")
-    if v is None:
-        if not ledger.open_session(_ip(request)):
-            raise HTTPException(429, f"You've started {MAX_SESSIONS_PER_IP} live sessions today. "
-                                     "The recorded session and the cohort explorer are still open.")
-        sid, v = uuid.uuid4().hex, Visitor()
-        with visitors_lock:
-            visitors[sid] = v
-    else:
-        sid = body.session_id
-    if v.turns >= MAX_TURNS:
-        raise HTTPException(429, f"This demo session is limited to {MAX_TURNS} messages. Start a new one to keep going.")
-    if v.session.usage.cost_usd >= SESSION_BUDGET:
-        raise HTTPException(429, "This session reached its spending limit. Start a new one to keep going.")
-    if not v.busy.acquire(blocking=False):
+def chat(body: ChatIn, mc_session: str | None = Cookie(default=None)):
+    email = current_email(mc_session)
+    if store.spent_today() >= DAILY_BUDGET:
+        raise HTTPException(429, "The live agent has used today's budget. The example session and the "
+                                 "cohort explorer still work, and the agent is back tomorrow.")
+    c = chats.setdefault(mc_session, Chat())
+    if not c.busy.acquire(blocking=False):
         raise HTTPException(409, "The agent is still answering your last message.")
+    if not store.use_credit(email):
+        c.busy.release()
+        raise HTTPException(402, "You've used all your credits. Thanks for trying the agent. "
+                                 "The example session and the cohort explorer are still open.")
 
     events: queue.Queue = queue.Queue()
-    s = v.session
+    s = c.session
     s.emit = lambda kind, text: events.put(
         {"type": kind, "html": md.render(text)} if kind == "text" else {"type": kind, "text": text})
 
@@ -239,23 +347,22 @@ def chat(body: ChatIn, request: Request):
         before, n_messages = s.usage.cost_usd, len(s.messages)
         try:
             s.send(body.message)
-        except Exception as e:  # report and keep the session usable
-            del s.messages[n_messages:]  # roll back the failed turn so the next one starts clean
-            events.put({"type": "error", "text": f"The agent hit an error: {type(e).__name__}. Try again."})
+        except Exception as e:  # roll back the failed turn and give the credit back
+            del s.messages[n_messages:]
+            store.refund_credit(email)
+            events.put({"type": "error", "text": f"The agent hit an error ({type(e).__name__}). "
+                                                 "Your credit was returned. Try again."})
         finally:
-            ledger.charge(s.usage.cost_usd - before)
-            v.turns += 1
-            v.last_seen = time.time()
-            events.put({"type": "done", "session_id": sid, "turns_left": MAX_TURNS - v.turns,
-                        "turn_cost_usd": round(s.usage.cost_usd - before, 4),
-                        "session_cost_usd": round(s.usage.cost_usd, 4),
+            cost = s.usage.cost_usd - before
+            store.charge(cost)
+            events.put({"type": "done", "credits_left": store.credits_left(email),
+                        "turn_cost_usd": round(cost, 4), "chat_cost_usd": round(s.usage.cost_usd, 4),
                         "drafts": [_draft_view(d) for d in s.drafts.values()]})
-            v.busy.release()
+            c.busy.release()
 
     threading.Thread(target=run, daemon=True).start()
 
     def stream():
-        yield _sse({"type": "session", "session_id": sid})
         while True:
             e = events.get()
             yield _sse(e)

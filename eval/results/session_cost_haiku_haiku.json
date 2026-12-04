@@ -1,0 +1,61 @@
+{
+  "agent_model": "claude-haiku-5-5",
+  "writer_model": "claude-haiku-5-5",
+  "prices_per_mtok": {
+    "claude-opus-5-5": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_read": 0.2,
+      "cache_write": 5.0
+    },
+    "claude-haiku-5-5": {
+      "input": 0.1,
+      "output": 0.5,
+      "cache_read": 0.01,
+      "cache_write": 0.125
+    }
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "user": "NRR slipped last quarter. Protect the renewals coming up in the next 90 days. Metric: gross renewal rate. CSMs can handle about 15 cohorts this month.",
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 1190,
+      "cache_read_tokens": 6721,
+      "cache_write_tokens": 4947,
+      "cost_usd": 0.0013,
+      "seconds": 8
+    },
+    {
+      "turn": 2,
+      "user": "Agreed, go with your recommendation and build the cohorts at your suggested threshold.",
+      "calls": 3,
+      "input_tokens": 8,
+      "output_tokens": 2345,
+      "cache_read_tokens": 18163,
+      "cache_write_tokens": 4373,
+      "cost_usd": 0.0019,
+      "seconds": 13
+    },
+    {
+      "turn": 3,
+      "user": "Draft emails for the top 3 cohorts.",
+      "calls": 5,
+      "input_tokens": 5596,
+      "output_tokens": 6218,
+      "cache_read_tokens": 20611,
+      "cache_write_tokens": 3935,
+      "cost_usd": 0.0044,
+      "seconds": 16
+    }
+  ],
+  "total": {
+    "calls": 11,
+    "input_tokens": 5612,
+    "output_tokens": 9753,
+    "cache_read_tokens": 45495,
+    "cache_write_tokens": 13255,
+    "cost_usd": 0.0075
+  }
+}

@@ -15,7 +15,7 @@ import pandas as pd
 
 from . import cohorts as cohort_lib
 from . import drafting, llm, roles
-from .config import CACHE_DIR, ROOT, COHORT_MAX, COHORT_MIN, DEFAULT_MIN_SIMILARITY, RUNS_DIR, TODAY
+from .config import AGENT_MODEL, CACHE_DIR, ROOT, COHORT_MAX, COHORT_MIN, DEFAULT_MIN_SIMILARITY, RUNS_DIR, TODAY
 from .data import CRM
 from .learning import AngleLearner
 from .playbooks import load_playbooks, qualify
@@ -313,6 +313,7 @@ class Session:
     def _loop(self) -> None:
         while True:
             response = llm.create(
+                model=AGENT_MODEL,
                 max_tokens=16000,
                 system=SYSTEM,
                 tools=TOOLS,

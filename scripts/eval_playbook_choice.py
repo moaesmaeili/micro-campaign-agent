@@ -18,8 +18,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from microcohort.agent import Session
+from microcohort.config import AGENT_MODEL, OPUS
 
 OUT = Path(__file__).resolve().parents[1] / "eval" / "results"
+TAG = "" if AGENT_MODEL == OPUS else "_" + AGENT_MODEL.split("-")[1]  # e.g. _haiku
 SUFFIX = (" Assume CSMs and account managers can send, and capacity is about 15 cohorts this month. "
           "Don't ask me questions: recommend the playbooks now.")
 
@@ -67,7 +69,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(max_workers=3) as pool:
         results = list(pool.map(run_case, CASES))
-    (OUT / "playbook_choice.json").write_text(json.dumps(results, indent=2))
+    (OUT / f"playbook_choice{TAG}.json").write_text(json.dumps(results, indent=2))
 
     ok = [r for r in results if "error" not in r]
     for r in results:

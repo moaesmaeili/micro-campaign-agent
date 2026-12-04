@@ -63,7 +63,7 @@ uv run pytest -q                            # tests
 # Needs an Anthropic API key
 export ANTHROPIC_API_KEY=...
 uv run microcohort chat                     # talk to the agent
-uv run microcohort web                      # web demo at http://127.0.0.1:8000
+uv run microcohort web                      # web demo at http://127.0.0.1:8000 (sign-in codes print in the log)
 uv run python scripts/eval_playbook_choice.py   # ~9 agent turns
 uv run python scripts/eval_copy.py          # ~20 Claude calls
 ```
@@ -73,40 +73,44 @@ run: fixed seed, "today" = 2026-12-01): `uv run python scripts/generate_crm.py`.
 
 ## Web demo
 
-`uv run microcohort web` starts a small web app with three tabs:
+`uv run microcohort web` starts the demo at http://127.0.0.1:8000. Visitors sign in
+with their email and a 6-digit code, then get:
 
-| Tab | What it shows | Uses Claude? |
+| View | What it shows | Uses Claude? |
 |---|---|---|
-| Recorded session | The four-turn example session below, with its drafted emails | No |
-| Explore cohorts | Pick a playbook, move the similarity and cohort-size settings, open any cohort to see who is in it and how their messy job titles were read | No |
-| Talk to the agent | The live agent, streaming its steps, with a cost meter | Yes, on the server's key |
+| Chat | A simple chat with the agent: give it a goal, it picks playbooks, builds cohorts and drafts emails inline | Yes: 1 credit per message, 5 credits per email address |
+| Cohorts | One card per cohort with who's in it and why; move the similarity and size settings | No |
+| Example | The recorded four-turn session below, with its drafted emails | No |
+
+Settings (environment variables): `DEMO_CREDITS` (5), `DEMO_DAILY_BUDGET_USD` (10, live
+chat pauses for everyone after that), `RESEND_API_KEY` + `DEMO_EMAIL_FROM` to email the
+codes through [Resend](https://resend.com) (without them, codes are printed in the server
+log for local use), and `DEMO_SECURE_COOKIE=1` when served over HTTPS.
+
+### Which model does what
+
+Each role can run on a different Claude model. The defaults come from running the same
+evals on both (`eval/results/*_haiku*.json`), with the judge fixed on Opus:
+
+| Role | Opus 5.5 | Haiku 5.5 | Default |
+|---|---|---|---|
+| Agent: choosing playbooks (9 briefs) | 9/9 first choice, 74% precision | **9/9, 74%: same** | **Haiku** |
+| Writer: emails passing the judge | **8/9** | 6/9 (generic copy, a misread fact) | **Opus** |
+| Writer: angle follows send history | 9/9 | 6/9 | Opus |
 
 ### What a visitor costs
 
-Measured with `scripts/measure_cost.py` (a typical visitor: goal → build cohorts →
-draft 3 emails), at Claude Opus 5.5 list prices. Results in `eval/results/session_cost.json`.
+Measured with `scripts/measure_cost.py`: a typical visitor states a goal, builds
+cohorts, and drafts 3 emails. List prices.
 
-| Turn | Claude calls | Cost |
-|---|---:|---:|
-| 1. Goal → playbook recommendation | 3 | $0.06 |
-| 2. Confirm → build cohorts | 3 | $0.08 |
-| 3. Draft 3 emails | 5 | $0.15 |
-| **Full session** | **11** | **$0.29** |
+| Setup | Goal → plan | Build cohorts | Draft 3 emails | Session |
+|---|---:|---:|---:|---:|
+| Everything on Opus | $0.063 | $0.079 | $0.151 | $0.29 |
+| **Haiku agent + Opus writer (default)** | **$0.001** | **$0.002** | **$0.085** | **$0.09** |
+| Everything on Haiku | $0.001 | $0.002 | $0.004 | $0.008 |
 
-Most of the cost is output (the agent's reasoning and the emails); the CRM
-data itself never goes to the model, and prompt caching keeps repeated context cheap.
-
-The live tab has spending limits, set by environment variables:
-
-| Limit | Default | Effect |
-|---|---:|---|
-| `DEMO_SESSION_BUDGET_USD` | $1.00 | a visitor's session stops here |
-| `DEMO_MAX_TURNS` | 6 | messages per session |
-| `DEMO_MAX_SESSIONS_PER_IP` | 3 | live sessions per visitor per day |
-| `DEMO_DAILY_BUDGET_USD` | $10 | live chat pauses for everyone until tomorrow; the free tabs keep working |
-
-So one visitor costs about $0.30 for a full session and never more than $1.00,
-and a day never costs more than $10 (about 35 full sessions).
+With the default, chatting costs a fraction of a cent per message; each drafted email
+costs about $0.03. A visitor's 5 credits typically cost $0.05 to $0.30 in total.
 
 ## How we know the agent is good
 
@@ -138,7 +142,7 @@ We measure how much of it the agent finds, and how much revenue those accounts r
 you: "NRR slipped. Protect upcoming renewals. CSMs can handle ~15 cohorts."
         │
         ▼
- Agent (Claude Opus 5.5, tool use)
+ Agent (Claude Haiku 5.5, tool use; emails written by Claude Opus 5.5)
   1. get_crm_overview     what data do we have, how clean is it
   2. list_playbooks       size every playbook in $ARR
      record_recommendation  recommend 1-3 playbooks for the goal (logged, scored)
@@ -292,7 +296,7 @@ src/microcohort/
   learning.py                per-trait angle learner (Thompson sampling)
   agent.py                   the conversational agent and its tools
   cli.py                     `microcohort` command
-  web/                       web demo: FastAPI app + one static page
+  web/                       web demo: FastAPI app, email sign-in, credits, one static page
 scripts/generate_crm.py      builds the synthetic CRM + answer key
 scripts/evaluate.py          scores CRM reading against the answer key
 scripts/simulate_learning.py 12-month learning simulation (+ builds the send history)
