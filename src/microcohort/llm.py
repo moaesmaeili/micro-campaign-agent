@@ -66,10 +66,12 @@ def client() -> anthropic.Anthropic:
 
 
 def create(model: str | None = None, **kwargs):
-    """messages.create with the project defaults (model, refusal fallback on Opus)."""
+    """One message with the project defaults (model, refusal fallback on Opus). Streamed, so
+    large max_tokens (e.g. three email versions at once) never hit the SDK's long-request limit."""
     model = model or MODEL
     extra = {"betas": BETAS, "fallbacks": FALLBACKS} if model == OPUS else {}
-    response = client().beta.messages.create(model=model, **extra, **kwargs)
+    with client().beta.messages.stream(model=model, **extra, **kwargs) as stream:
+        response = stream.get_final_message()
     if (usage := tracker.get()) is not None:
         usage.add(response.usage, model)
     if response.stop_reason == "refusal":

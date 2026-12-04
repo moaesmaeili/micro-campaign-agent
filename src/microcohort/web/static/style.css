@@ -1,6 +1,6 @@
 :root {
   --bg: #f6f4ef; --paper: #faf9f6; --card: #ebe8e1; --ink: #242220; --text: #585449;
-  --muted: rgba(36, 34, 32, .5); --line: rgba(36, 34, 32, .14); --accent: #2b3bf0; --accent-soft: #e6e8fd;
+  --muted: rgba(36, 34, 32, .5); --line: rgba(36, 34, 32, .14); --accent: #c8432b; --accent-soft: #fbe4dd;
   --ok: #2f6b3a; --warn: #8a5a12; --warn-soft: #f4e9d3;
   --sans: "Inter Tight", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -27,8 +27,9 @@ h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.08; letter-spacing: -0.03
 /* top bar */
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px; }
 .mark { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-.mark span { border: 1.5px solid var(--ink); padding: 1px 5px; font-size: 18px; letter-spacing: -0.04em; line-height: 1.2; }
-.mark small { font-size: 13px; color: var(--text); }
+.mark { gap: 8px; }
+.mark svg { color: var(--accent); }
+.mark span { font-size: 20px; font-weight: 500; letter-spacing: -0.04em; }
 .right { display: flex; align-items: center; gap: 14px; }
 .link { background: none; border: 0; cursor: pointer; font-size: 14px; color: var(--text); text-decoration: none; padding: 0; }
 .link:hover { color: var(--ink); }
@@ -156,3 +157,32 @@ h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.08; letter-spacing: -0.03
 .chatview.fresh .empty { margin-top: 24vh; }
 .msg.agent td { white-space: normal; min-width: 70px; }
 .sub.center { margin-left: auto; margin-right: auto; }
+
+/* Coral */
+h1 em { font-style: normal; color: var(--accent); }
+.pill.small { height: 34px; padding: 0 16px; font-size: 14px; }
+.pill.ghost { background: none; color: var(--ink); border: 1px solid var(--ink); }
+a.pill { display: inline-flex; align-items: center; text-decoration: none; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
+.tabs button { border: 1px solid var(--line); background: none; border-radius: 999px; padding: 4px 12px; font-size: 13.5px; cursor: pointer; color: var(--text); }
+.tabs button:hover { border-color: var(--ink); }
+.tabs button.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.tabs small { font: 10.5px var(--mono); text-transform: uppercase; opacity: .7; margin-left: 4px; }
+.tabs .tick { color: var(--accent); font-weight: 500; }
+.tabs button.on .tick { color: #ffb4a6; }
+.draft .why { font-size: 13.5px; color: var(--muted); margin: 8px 0 0; }
+.draft.chosen { border-color: rgba(200, 67, 43, .45); }
+.label.todo { color: var(--accent); }
+.pick { margin-top: 14px; display: flex; justify-content: flex-end; }
+.export { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; background: var(--paper); border: 1px solid var(--line);
+  border-radius: 14px; padding: 10px 14px; margin-bottom: 10px; font-size: 14px; color: var(--ink); }
+.export a { color: var(--accent); font: 500 13.5px var(--mono); text-decoration: none; }
+.export a:hover { text-decoration: underline; }
+.export .hint { margin: 0; }
+dialog#outro { border: 0; border-radius: 18px; padding: 28px 30px 22px; max-width: 520px; width: calc(100% - 32px);
+  background: var(--paper); color: var(--text); box-shadow: 0 24px 60px rgba(36, 34, 32, .25); }
+dialog#outro::backdrop { background: rgba(36, 34, 32, .35); backdrop-filter: blur(2px); }
+dialog#outro h2 { font-size: 32px; margin: 8px 0 12px; }
+dialog#outro p { margin: 0 0 10px; }
+dialog#outro .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px; }
+dialog#outro .link { font-size: 13px; color: var(--muted); }

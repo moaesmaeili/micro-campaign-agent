@@ -3,18 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Micro-Campaign Agent</title>
-<meta name="description" content="An AI agent that finds small cohorts of near-identical customers in a CRM and writes one grounded lifecycle email per cohort.">
+<title>Coral · Many small things. One big impact.</title>
+<meta name="description" content="Coral is an AI agent that finds many small cohorts of near-identical customers in a CRM and writes one grounded lifecycle email per cohort.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23c8432b'%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3Ccircle cx='5' cy='15' r='3'/%3E%3Ccircle cx='18.5' cy='14.5' r='2.5'/%3E%3Ccircle cx='11' cy='19.5' r='2'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <canvas id="dots" aria-hidden="true"></canvas>
 
 <header class="bar">
-  <a class="mark" href="/" aria-label="Micro-Campaign Agent home"><span>Mc</span><small>micro-campaign agent</small></a>
+  <a class="mark" href="./" aria-label="Coral home">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="7" r="4"/><circle cx="5" cy="15" r="3"/><circle cx="18.5" cy="14.5" r="2.5"/><circle cx="11" cy="19.5" r="2"/></g></svg>
+    <span>Coral</span>
+  </a>
   <nav class="appnav" id="appnav" hidden>
     <button data-view="chat" class="on">Chat</button>
     <button data-view="cohorts">Cohorts</button>
@@ -23,16 +27,16 @@
   <div class="right">
     <span class="chip" id="credits" hidden></span>
     <button class="link" id="signout" hidden>Sign out</button>
-    <a class="link" id="gh" href="https://github.com/moaesmaeili/micro-campaign-agent" target="_blank" rel="noopener">GitHub</a>
+    <a class="link" href="https://github.com/moaesmaeili/micro-campaign-agent" target="_blank" rel="noopener">GitHub</a>
   </div>
 </header>
 
 <!-- Landing + sign in -->
 <main id="landing" class="landing" hidden>
-  <p class="label">An AI agent for lifecycle marketing</p>
-  <h1>Many small campaigns<br>beat a few big ones</h1>
-  <p class="sub">It reads a CRM, finds small cohorts of near-identical customers,
-    and writes one grounded email per cohort. A human approves every send.</p>
+  <p class="label">Coral · an AI agent for lifecycle marketing</p>
+  <h1>Many small things.<br><em>One big impact.</em></h1>
+  <p class="sub">Coral reads a CRM, finds many small cohorts of near-identical customers,
+    and writes one grounded email per cohort. You pick the best version. A human approves every send.</p>
 
   <form class="signin" id="step-email">
     <input type="email" id="email" placeholder="you@company.com" autocomplete="email" required aria-label="Email address">
@@ -44,6 +48,7 @@
     <button class="pill" type="submit">→ Sign in</button>
   </form>
   <p class="hint" id="signin-msg">5 free credits · synthetic data · nothing is ever sent</p>
+  <p class="hint" id="wake" hidden>Waking up the server. On the free plan this takes up to a minute.</p>
 
   <div class="facts">
     <div><span class="label">CRM</span><b>2,000</b><span>synthetic accounts, messy on purpose</span></div>
@@ -57,10 +62,11 @@
 <main id="view-chat" class="view chatview" hidden>
   <div class="empty" id="chat-empty">
     <h2>What's the business goal?</h2>
-    <p class="sub small">Tell the agent what you want to move. It picks playbooks, builds cohorts and drafts emails.</p>
+    <p class="sub small center">Tell Coral what you want to move. It picks playbooks, builds cohorts and drafts three emails per cohort for you to choose from.</p>
   </div>
   <div class="thread" id="thread"></div>
   <div class="dock" id="dock">
+    <div class="export" id="export" hidden></div>
     <form class="composer" id="composer">
       <textarea id="msg" rows="1" maxlength="1500" placeholder="e.g. Protect renewals in the next 90 days"></textarea>
       <button type="submit" id="send" aria-label="Send">↑</button>
@@ -97,6 +103,21 @@
   <div class="thread" id="example"></div>
 </main>
 
-<script src="/static/app.js"></script>
+<!-- Out of credits -->
+<dialog id="outro" aria-labelledby="outro-title">
+  <p class="label">You've used your 5 credits</p>
+  <h2 id="outro-title">Thanks for trying Coral</h2>
+  <p>Coral is a demo, so each visitor gets a few messages on my API key. The whole project is open source:
+    take the code from GitHub and run it with your own key, on your own CRM.</p>
+  <p>If you'd like to talk about lifecycle, growth or AI agents, let's connect on LinkedIn.</p>
+  <div class="actions">
+    <a class="pill" href="https://github.com/moaesmaeili/micro-campaign-agent" target="_blank" rel="noopener">Get it on GitHub</a>
+    <a class="pill ghost" href="https://www.linkedin.com/in/moaesmaeili/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+  </div>
+  <button class="link" id="outro-close">Keep exploring: the cohort explorer and the example stay open</button>
+</dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

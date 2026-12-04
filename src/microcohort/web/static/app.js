@@ -1,15 +1,26 @@
-// Micro-Campaign Agent demo. Model output arrives as HTML rendered server-side with
-// raw HTML disabled; everything else is inserted as escaped text.
+// Coral demo. Model output arrives as HTML rendered server-side with raw HTML
+// disabled; everything else is inserted as escaped text.
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
 const nice = (s) => String(s).replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
-const api = async (url, opts = {}) => {
-  const res = await fetch(url, { credentials: "same-origin", headers: { "Content-Type": "application/json" }, ...opts });
+
+// The API can live on another site (GitHub Pages page + Render server), so sign-in
+// is a bearer token kept in this browser, not a cookie.
+const API = (window.CORAL_API || "").replace(/\/$/, "");
+let token = localStorage.getItem("coral_token");
+const auth = () => (token ? { Authorization: "Bearer " + token } : {});
+const api = async (path, opts = {}) => {
+  const res = await fetch(API + path, { ...opts, headers: { "Content-Type": "application/json", ...auth() } });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw Object.assign(new Error(data.detail || "Something went wrong."), { status: res.status });
   return data;
+};
+// Free hosting sleeps when idle: say so if the first request is slow.
+const waking = (promise) => {
+  const t = setTimeout(() => ($("#wake").hidden = false), 2500);
+  return promise.finally(() => { clearTimeout(t); $("#wake").hidden = true; });
 };
 
 // ------------------------------------------------------------------ dotted background
@@ -18,12 +29,12 @@ const api = async (url, opts = {}) => {
   const draw = () => {
     const dpr = window.devicePixelRatio || 1, w = innerWidth, h = innerHeight;
     c.width = w * dpr; c.height = h * dpr; ctx.scale(dpr, dpr);
-    ctx.fillStyle = "rgba(36,34,32,.55)";
     let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
     const cx = w / 2, cy = h * 0.42, rx = Math.min(w * 0.46, 620), ry = Math.min(h * 0.46, 420);
-    for (let i = 0; i < 2600; i++) {   // a soft ring of dots around the hero
+    for (let i = 0; i < 2600; i++) {   // a soft ring of many small dots, a few of them coral
       const a = rnd() * Math.PI * 2, r = 0.78 + Math.pow(rnd(), 2) * 0.5 * (rnd() < .5 ? -1 : 1);
       const x = cx + Math.cos(a) * rx * r, y = cy + Math.sin(a) * ry * r;
+      ctx.fillStyle = rnd() < .08 ? "#c8432b" : "rgba(36,34,32,.55)";
       ctx.globalAlpha = 0.25 + rnd() * 0.6;
       ctx.fillRect(x, y, rnd() < .85 ? 1.2 : 2, 1.2);
     }
@@ -32,14 +43,17 @@ const api = async (url, opts = {}) => {
 })();
 
 // ------------------------------------------------------------------ auth
-let me = null, overview = null;
-let pendingEmail = "";
+let me = null, overview = null, pendingEmail = "";
+const DEFAULT_HINT = "5 free credits · synthetic data · nothing is ever sent";
+const getOverview = async () => (overview ||= await api("/api/overview"));
 
 async function boot() {
-  overview = await api("/api/overview");
-  try { me = await api("/api/me"); } catch { me = null; }
-  me ? showApp() : showLanding();
+  showLanding();
+  if (!token) return;
+  try { me = await waking(api("/api/me")); showApp(); }
+  catch (err) { if (err.status === 401) forget(); else signinMsg("Can't reach the server right now. Try again in a minute.", true); }
 }
+function forget() { token = null; localStorage.removeItem("coral_token"); }
 
 function showLanding() {
   document.body.classList.remove("in");
@@ -56,12 +70,12 @@ $("#step-email").addEventListener("submit", async (e) => {
   const btn = e.submitter; btn.disabled = true;
   pendingEmail = $("#email").value.trim();
   try {
-    await api("/api/auth/start", { method: "POST", body: JSON.stringify({ email: pendingEmail }) });
+    await waking(api("/api/auth/start", { method: "POST", body: JSON.stringify({ email: pendingEmail }) }));
     $("#step-email").hidden = true; $("#step-code").hidden = false; $("#code").focus();
-    $("#signin-msg").innerHTML = `We sent a code to ${esc(pendingEmail)} · <button class="link" id="change">change email</button>`;
+    $("#signin-msg").innerHTML = `We sent a code to ${esc(pendingEmail)} · check spam too · <button class="link" id="change">change email</button>`;
     $("#signin-msg").classList.remove("error");
-    $("#change").onclick = () => { $("#step-code").hidden = true; $("#step-email").hidden = false; signinMsg("5 free credits · synthetic data · nothing is ever sent"); };
-  } catch (err) { signinMsg(err.message, true); }
+    $("#change").onclick = () => { $("#step-code").hidden = true; $("#step-email").hidden = false; signinMsg(DEFAULT_HINT); };
+  } catch (err) { signinMsg(err.status ? err.message : "Can't reach the server. Try again in a minute.", true); }
   btn.disabled = false;
 });
 
@@ -69,7 +83,8 @@ $("#step-code").addEventListener("submit", async (e) => {
   e.preventDefault();
   const btn = e.submitter; btn.disabled = true;
   try {
-    await api("/api/auth/verify", { method: "POST", body: JSON.stringify({ email: pendingEmail, code: $("#code").value }) });
+    const r = await api("/api/auth/verify", { method: "POST", body: JSON.stringify({ email: pendingEmail, code: $("#code").value }) });
+    token = r.token; localStorage.setItem("coral_token", token);
     me = await api("/api/me");
     showApp();
   } catch (err) { signinMsg(err.message, true); }
@@ -78,7 +93,7 @@ $("#step-code").addEventListener("submit", async (e) => {
 
 $("#signout").addEventListener("click", async () => {
   await api("/api/auth/logout", { method: "POST" }).catch(() => {});
-  location.reload();
+  forget(); location.reload();
 });
 
 // ------------------------------------------------------------------ app shell
@@ -105,34 +120,100 @@ function show(view) {
 }
 document.querySelectorAll(".appnav button").forEach((b) => b.addEventListener("click", () => show(b.dataset.view)));
 
+// ------------------------------------------------------------------ out of credits
+const outro = $("#outro");
+function showOutro() { if (!outro.open) outro.showModal(); }
+$("#outro-close").addEventListener("click", () => outro.close());
+outro.addEventListener("click", (e) => { if (e.target === outro) outro.close(); });  // click outside
+
 // ------------------------------------------------------------------ shared rendering
 const STEPS = {
   get_crm_overview: () => "Reading the CRM overview",
   list_playbooks: () => "Sizing every playbook in ARR",
   record_recommendation: (i) => `Recommending ${(i.playbook_ids || []).map(nice).join(", ")}`,
   build_cohorts: (i) => `Building cohorts for ${nice(i.playbook_id || "")} at ${Math.round((i.min_similarity || 0) * 100)}% similarity`,
-  draft_emails: (i) => `Drafting ${(i.cohort_ids || []).length} email(s)`,
+  draft_emails: (i) => `Drafting emails for ${(i.cohort_ids || []).length} cohort(s)`,
   save_campaign_plan: () => "Saving the campaign plan for review",
 };
 const step = (name, input) => `<p class="step">${esc(STEPS[name] ? STEPS[name](input || {}) : name)}</p>`;
 const tags = (t) => esc(t).replace(/\{\{\s*([a-z_]+)\s*\}\}/g, '<span class="tag">{{$1}}</span>');
 
-function draftCard(d) {
-  const c = d.checks || {};
+// Drafts by scope ("chat" is live and pickable, "example" is read-only), and which version each card shows.
+const drafts = { chat: new Map(), example: new Map() };
+const viewing = new Map();
+
+function draftCard(d, scope) {
+  const key = scope + ":" + d.cohort_id, opts = d.options, many = opts.length > 1;
+  const cur = viewing.get(key) ?? d.chosen ?? 0, o = opts[cur], c = o.checks || {};
   const issues = [...(c.unverified_numbers || []).map((n) => `number ${n} not in data`), ...(c.unknown_merge_tags || []).map((t) => `tag ${t}`)];
-  return `<article class="draft">
-    <div class="top"><span class="label">${esc(d.cohort_id)} · ${d.recipients} people</span><span class="label">${esc(nice(d.angle))}</span></div>
-    <p class="subject">${tags(d.subject)}</p>
-    <p class="body">${tags(d.body)}</p>
+  const state = !many ? "Waiting for approval" : d.chosen == null ? `Pick 1 of ${opts.length}` : `Picked ${"ABC"[d.chosen]}`;
+  const tabs = many ? `<div class="tabs" role="tablist">${opts.map((x, i) =>
+    `<button role="tab" data-tab="${i}" aria-selected="${i === cur}" class="${i === cur ? "on" : ""}">
+       ${"ABC"[i] ?? i + 1} · ${esc(nice(x.angle))}${i === 0 ? ' <small>recommended</small>' : ""}${d.chosen === i ? ' <span class="tick">✓</span>' : ""}
+     </button>`).join("")}</div>` : "";
+  const pick = many && scope === "chat"
+    ? (d.chosen === cur ? `<span class="badge ok">✓ This is the one</span>` : `<button class="pill small" data-choose="${cur}">Use version ${"ABC"[cur]}</button>`)
+    : "";
+  return `<article class="draft${d.chosen != null ? " chosen" : ""}" data-scope="${scope}" data-cohort="${esc(d.cohort_id)}">
+    <div class="top"><span class="label">${esc(d.cohort_id)} · ${d.recipients} people</span><span class="label ${d.chosen == null && many ? "todo" : ""}">${state}</span></div>
+    ${tabs}
+    ${many && o.angle_rationale ? `<p class="why">${esc(o.angle_rationale)}</p>` : ""}
+    <p class="subject">${tags(o.subject)}</p>
+    <p class="body">${tags(o.body)}</p>
     <div class="meta">${c.passed ? `<span class="badge ok">Checks passed</span>` : `<span class="badge warn">Review: ${esc(issues.join(", ") || "length")}</span>`}
-      <span class="badge">${c.word_count} words</span><span class="badge">Waiting for approval</span></div>
-    <details><summary>Preview for the first person</summary><pre>${esc(d.preview_first_recipient)}</pre></details>
+      <span class="badge">${c.word_count} words</span>${many ? "" : `<span class="badge">${esc(nice(o.angle))}</span>`}</div>
+    <details><summary>Preview for the first person</summary><pre>${esc(o.preview_first_recipient)}</pre></details>
+    ${pick ? `<div class="pick">${pick}</div>` : ""}
   </article>`;
+}
+const cardEl = (scope, cid) => [...document.querySelectorAll(`.draft[data-scope="${scope}"]`)].find((el) => el.dataset.cohort === cid);
+function rerender(scope, cid) {
+  const el = cardEl(scope, cid);
+  if (el) el.outerHTML = draftCard(drafts[scope].get(cid), scope);
+}
+
+document.addEventListener("click", async (e) => {
+  const card = e.target.closest(".draft");
+  if (!card) return;
+  const { scope, cohort } = card.dataset;
+  const tab = e.target.closest("[data-tab]"), choose = e.target.closest("[data-choose]");
+  if (tab) { viewing.set(scope + ":" + cohort, +tab.dataset.tab); rerender(scope, cohort); }
+  if (choose) {
+    choose.disabled = true;
+    try {
+      const d = await api("/api/drafts/choose", { method: "POST", body: JSON.stringify({ cohort_id: cohort, option: +choose.dataset.choose }) });
+      drafts.chat.set(cohort, d); exportLinks = null; rerender("chat", cohort); updateExport();
+    } catch (err) { choose.disabled = false; alert(err.message); }
+  }
+});
+
+// ------------------------------------------------------------------ downloads
+let exportLinks = null;
+function updateExport() {
+  const all = [...drafts.chat.values()], picked = all.filter((d) => d.chosen != null).length;
+  const box = $("#export");
+  box.hidden = !all.length;
+  if (!all.length) return;
+  if (exportLinks) {
+    box.innerHTML = `<span>Your files are ready</span>
+      <a href="${esc(API + exportLinks.files.plan)}" download>↓ coral-plan.md</a>
+      <a href="${esc(API + exportLinks.files.recipients)}" download>↓ recipients.csv</a>
+      <span class="hint">links expire in 24 hours</span>`;
+    return;
+  }
+  box.innerHTML = `<span>${picked} of ${all.length} emails picked</span>
+    <button class="pill small" id="get-files" ${picked ? "" : "disabled"}>Get the plan (.md) + recipient list (.csv)</button>
+    ${picked ? "" : '<span class="hint">pick a version on each card first</span>'}`;
+  $("#get-files").onclick = async (e) => {
+    e.target.disabled = true;
+    try { exportLinks = await api("/api/export", { method: "POST" }); }
+    catch (err) { alert(err.message); }
+    updateExport();
+  };
 }
 
 // ------------------------------------------------------------------ chat
 let busy = false;
-const shownDrafts = new Set();
 const thread = $("#thread"), view = $("#view-chat");
 view.classList.add("fresh");
 
@@ -150,18 +231,21 @@ function add(html) {
 
 async function send() {
   const text = msg.value.trim();
-  if (!text || busy || me.credits_left <= 0) return;
+  if (!text || busy) return;
+  if (me.credits_left <= 0) return showOutro();
   busy = true; updateCredits();
   msg.value = ""; msg.style.height = "auto";
   view.classList.remove("fresh"); $("#chat-empty").hidden = true; $("#suggest").hidden = true;
   thread.insertAdjacentHTML("beforeend", `<div class="msg user"><div>${esc(text)}</div></div><p class="working" id="working">Thinking</p>`);
   scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+  let outOfCredits = false;
   try {
-    const res = await fetch("/api/chat", { method: "POST", credentials: "same-origin",
-      headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text }) });
+    const res = await fetch(API + "/api/chat", { method: "POST",
+      headers: { "Content-Type": "application/json", ...auth() }, body: JSON.stringify({ message: text }) });
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
-      if (res.status === 401) return location.reload();
+      if (res.status === 401) { forget(); return location.reload(); }
+      if (res.status === 402) outOfCredits = true;
       add(`<p class="error">${esc(err.detail || "Something went wrong.")}</p>`);
       return;
     }
@@ -174,7 +258,11 @@ async function send() {
       let i;
       while ((i = buf.indexOf("\n\n")) >= 0) {
         const line = buf.slice(0, i); buf = buf.slice(i + 2);
-        if (line.startsWith("data: ")) handle(JSON.parse(line.slice(6)));
+        if (line.startsWith("data: ")) {
+          const ev = JSON.parse(line.slice(6));
+          handle(ev);
+          if (ev.type === "done" && ev.credits_left <= 0) outOfCredits = true;
+        }
       }
     }
   } catch {
@@ -184,6 +272,7 @@ async function send() {
     busy = false;
     me = await api("/api/me").catch(() => me);
     updateCredits();
+    if (outOfCredits) setTimeout(showOutro, 1200);
   }
 }
 
@@ -196,9 +285,17 @@ function handle(ev) {
     add(step(ev.text.slice(0, i), input));
   } else if (ev.type === "error") add(`<p class="error">${esc(ev.text)}</p>`);
   else if (ev.type === "done") {
-    const fresh = ev.drafts.filter((d) => !shownDrafts.has(d.cohort_id + d.subject));
-    fresh.forEach((d) => shownDrafts.add(d.cohort_id + d.subject));
-    if (fresh.length) add(`<div class="drafts">${fresh.map(draftCard).join("")}</div>`);
+    const fresh = [];
+    for (const d of ev.drafts) {
+      const old = drafts.chat.get(d.cohort_id);
+      drafts.chat.set(d.cohort_id, d);
+      if (!old) fresh.push(d);
+      else if (JSON.stringify(old.options) !== JSON.stringify(d.options)) {  // redrafted: show it again, below
+        cardEl("chat", d.cohort_id)?.remove(); viewing.delete("chat:" + d.cohort_id); fresh.push(d);
+      }
+    }
+    if (fresh.length) { exportLinks = null; add(`<div class="drafts">${fresh.map((d) => draftCard(d, "chat")).join("")}</div>`); }
+    updateExport();
   }
 }
 
@@ -214,11 +311,12 @@ const TRAIT = {  // how each shared trait reads on a card
 const traitLine = (k, v) => { const [label, val] = (TRAIT[k] || ((x) => [nice(k), nice(x)]))(v); return `<li><b>${esc(label)}:</b> ${esc(val)}</li>`; };
 
 async function initCohorts() {
-  $("#cx-playbook").innerHTML = overview.playbooks.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
+  const ov = await getOverview();
+  $("#cx-playbook").innerHTML = ov.playbooks.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
   $("#cx-playbook").value = "renewal_at_risk";
-  $("#cx-sim").value = overview.defaults.min_similarity;
-  $("#cx-min").value = overview.defaults.min_size;
-  $("#cx-max").value = overview.defaults.max_size;
+  $("#cx-sim").value = ov.defaults.min_similarity;
+  $("#cx-min").value = ov.defaults.min_size;
+  $("#cx-max").value = ov.defaults.max_size;
   loadCohorts();
 }
 let cxTimer;
@@ -252,11 +350,12 @@ async function loadCohorts() {
 // ------------------------------------------------------------------ example session
 async function loadExample() {
   const data = await api("/api/sample");
+  data.drafts.forEach((d) => drafts.example.set(d.cohort_id, d));
   $("#example").innerHTML = data.items.map((it) =>
     it.type === "user" ? `<div class="msg user"><div>${esc(it.text)}</div></div>`
     : it.type === "tool" ? step(it.name, it.input)
     : `<div class="msg agent">${it.html}</div>`).join("") +
-    `<div class="drafts">${data.drafts.map(draftCard).join("")}</div>`;
+    `<div class="drafts">${data.drafts.map((d) => draftCard(d, "example")).join("")}</div>`;
 }
 
 boot();

@@ -1,0 +1,40 @@
+name: pages
+
+# Publishes the Coral page (static files) to GitHub Pages. The API runs on Render;
+# set the repository variable CORAL_API_URL if its address differs from the default.
+on:
+  push:
+    branches: [main]
+    paths: ["src/microcohort/web/static/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the site and point it at the API
+        env:
+          API: ${{ vars.CORAL_API_URL || 'https://coral-agent.onrender.com' }}
+        run: |
+          mkdir site
+          cp -r src/microcohort/web/static/. site/
+          printf 'window.CORAL_API = "%s";\n' "$API" > site/config.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

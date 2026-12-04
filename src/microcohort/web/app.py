@@ -1,64 +1,80 @@
-"""Web demo: email sign-in, a live agent chat paid by credits, and free (no-LLM) views.
+"""Coral web demo: email sign-in, a live agent paid by credits, and free (no-LLM) views.
 
 Sign-in: a visitor enters an email, gets a 6-digit code, and confirms it. Each
 email gets DEMO_CREDITS credits; one message to the agent costs one credit.
+The page can be served by this app or as static files (GitHub Pages) that call
+this app's API; sign-in uses a bearer token, so both work.
 
 Free:  /api/overview  /api/cohorts  /api/sample      (pure Python, no API calls)
 Paid:  /api/chat                                     (Claude, on the server's key)
 
 Settings (environment variables, defaults in brackets):
-  DEMO_CREDITS [5]                    messages per email address, for good
-  DEMO_DAILY_BUDGET_USD [10]          live chat pauses for everyone once today's spend passes this
-  RESEND_API_KEY, DEMO_EMAIL_FROM     send codes with Resend; without them the code is
-                                      printed in the server log (local development)
-  DEMO_SECURE_COOKIE [0]              set to 1 when served over HTTPS
+  DEMO_CREDITS [5]                messages per email address, for good
+  DEMO_DAILY_BUDGET_USD [10]      live chat pauses for everyone once today's spend passes this
+  DEMO_ALLOWED_ORIGINS            comma-separated sites allowed to call the API (e.g. the Pages site)
+  DEMO_FILE_TTL_HOURS [24]        downloads and session files are deleted after this
+  DEMO_DATA_DIR [runs/web]        where the database, sessions and downloads live
+  Email for sign-in codes, first one configured wins:
+    BREVO_API_KEY + DEMO_EMAIL_FROM          Brevo's HTTPS API (works on hosts that block SMTP)
+    SMTP_USER + SMTP_PASSWORD [+ SMTP_HOST, SMTP_PORT]   e.g. Gmail with an app password
+    neither: the code is printed in the server log (local development)
 Run: uv run microcohort web
 """
 
 from __future__ import annotations
 
+import csv
 import hashlib
+import io
 import json
 import os
 import queue
 import re
 import secrets
+import shutil
+import smtplib
 import sqlite3
 import threading
 import time
 import urllib.request
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
+from email.message import EmailMessage
 from pathlib import Path
 
 import pandas as pd
-from fastapi import Cookie, FastAPI, HTTPException, Request, Response
+from fastapi import FastAPI, Header, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from markdown_it import MarkdownIt
 from pydantic import BaseModel, Field
 
 from .. import cohorts as cohort_lib
+from .. import drafting
 from ..agent import Session
 from ..config import AGENT_MODEL, COHORT_MAX, COHORT_MIN, DEFAULT_MIN_SIMILARITY, RUNS_DIR, WRITER_MODEL
 from ..playbooks import qualify
 
 STATIC = Path(__file__).parent / "static"
 SAMPLE_RUN = RUNS_DIR / "20261204-141626"
-WEB_RUNS = RUNS_DIR / "web"
-DB_FILE = WEB_RUNS / "demo.db"
+DATA = Path(os.environ.get("DEMO_DATA_DIR", RUNS_DIR / "web"))
+EXPORTS = DATA / "exports"
+SESSIONS = DATA / "sessions"
 
 CREDITS = int(os.environ.get("DEMO_CREDITS", 5))
 DAILY_BUDGET = float(os.environ.get("DEMO_DAILY_BUDGET_USD", 10))
-SECURE_COOKIE = os.environ.get("DEMO_SECURE_COOKIE", "0") == "1"
+FILE_TTL_S = float(os.environ.get("DEMO_FILE_TTL_HOURS", 24)) * 3600
 SECRET = os.environ.get("DEMO_SECRET") or secrets.token_hex(16)
-CODE_TTL_S, CODE_ATTEMPTS, CODES_PER_HOUR = 10 * 60, 5, 3
-COOKIE = "mc_session"
+ORIGINS = [o.strip() for o in os.environ.get("DEMO_ALLOWED_ORIGINS", "").split(",") if o.strip()]
+EMAIL_OPTIONS = 3  # versions per cohort for the visitor to pick from
+CODE_TTL_S, CODE_ATTEMPTS, CODES_PER_HOUR, LOGIN_TTL_S = 10 * 60, 5, 3, 30 * 86400
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$")
 
 md = MarkdownIt("commonmark", {"html": False}).enable("table")  # raw HTML from the model is escaped
-app = FastAPI(title="Micro-Campaign Agent demo", docs_url=None, redoc_url=None,
+app = FastAPI(title="Coral demo", docs_url=None, redoc_url=None,
               telemetry={"tracing": False, "metrics": False, "logs": False})
-app.mount("/static", StaticFiles(directory=STATIC), name="static")
+app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["GET", "POST"],
+                   allow_headers=["Authorization", "Content-Type"])
 
 _base = Session()  # read-only session for the free views (never used for chat)
 
@@ -66,7 +82,7 @@ _base = Session()  # read-only session for the free views (never used for chat)
 # ------------------------------------------------------------------ storage
 
 class Store:
-    """SQLite: users and their credits, sign-in codes, login sessions, daily spend."""
+    """SQLite: users and their credits, sign-in codes, logins, daily spend."""
 
     def __init__(self, path: Path):
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -87,7 +103,6 @@ class Store:
             self.db.commit()
             return cur.fetchone() if one else cur.fetchall()
 
-    # codes
     @staticmethod
     def _hash(email: str, code: str) -> str:
         return hashlib.sha256(f"{SECRET}:{email}:{code}".encode()).hexdigest()
@@ -111,7 +126,6 @@ class Store:
         self.q("UPDATE codes SET expires_at=0 WHERE rowid=?", (row[0],))  # one use
         return True
 
-    # users and logins
     def login(self, email: str) -> str:
         self.q("INSERT OR IGNORE INTO users VALUES (?,0,?)", (email, time.time()))
         token = secrets.token_urlsafe(32)
@@ -119,7 +133,7 @@ class Store:
         return token
 
     def email_for(self, token: str | None) -> str | None:
-        row = self.q("SELECT email FROM logins WHERE token=?", (token or "",), one=True)
+        row = self.q("SELECT email FROM logins WHERE token=? AND created_at>?", (token or "", time.time() - LOGIN_TTL_S), one=True)
         return row[0] if row else None
 
     def logout(self, token: str | None):
@@ -139,7 +153,6 @@ class Store:
     def refund_credit(self, email: str):
         self.q("UPDATE users SET credits_used=MAX(0, credits_used-1) WHERE email=?", (email,))
 
-    # spend
     def spent_today(self) -> float:
         row = self.q("SELECT usd FROM spend WHERE day=?", (date.today().isoformat(),), one=True)
         return row[0] if row else 0.0
@@ -148,32 +161,82 @@ class Store:
         self.q("INSERT INTO spend VALUES (?,?) ON CONFLICT(day) DO UPDATE SET usd=usd+excluded.usd",
                (date.today().isoformat(), usd))
 
+    def prune(self):
+        now = time.time()
+        self.q("DELETE FROM codes WHERE expires_at<?", (now - 86400,))
+        self.q("DELETE FROM logins WHERE created_at<?", (now - LOGIN_TTL_S,))
 
-store = Store(DB_FILE)
 
+store = Store(DATA / "demo.db")
+
+
+# ------------------------------------------------------------------ cleanup
+
+def sweep(now: float | None = None) -> int:
+    """Delete downloads and session files older than the TTL. Returns how many folders went."""
+    now = now or time.time()
+    gone = 0
+    for root in (EXPORTS, SESSIONS):
+        if not root.exists():
+            continue
+        for d in root.iterdir():
+            if d.is_dir() and now - d.stat().st_mtime > FILE_TTL_S:
+                shutil.rmtree(d, ignore_errors=True)
+                gone += 1
+    store.prune()
+    return gone
+
+
+def _sweeper():
+    while True:
+        try:
+            sweep()
+        except Exception as e:  # never let cleanup kill the server
+            print(f"[coral] cleanup failed: {e}", flush=True)
+        time.sleep(1800)
+
+
+threading.Thread(target=_sweeper, daemon=True).start()
+
+
+# ------------------------------------------------------------------ email
 
 def send_code(email: str, code: str) -> None:
-    key, sender = os.environ.get("RESEND_API_KEY"), os.environ.get("DEMO_EMAIL_FROM")
-    if not (key and sender):
-        print(f"[demo] sign-in code for {email}: {code}  (set RESEND_API_KEY and DEMO_EMAIL_FROM to email it)",
-              flush=True)
-        return
-    body = json.dumps({"from": sender, "to": [email], "subject": f"Your Micro-Campaign Agent code: {code}",
-                       "text": f"Your sign-in code is {code}. It expires in 10 minutes.\n\n"
-                               "If you didn't ask for it, ignore this email."}).encode()
-    req = urllib.request.Request("https://api.resend.com/emails", data=body, method="POST",
-                                 headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
-    urllib.request.urlopen(req, timeout=10).read()
+    subject = f"Your Coral sign-in code: {code}"
+    text = (f"Your Coral sign-in code is {code}. It expires in 10 minutes.\n\n"
+            "If you didn't ask for it, you can ignore this email.")
+    sender = os.environ.get("DEMO_EMAIL_FROM") or os.environ.get("SMTP_USER", "")
+    if os.environ.get("BREVO_API_KEY") and sender:
+        body = json.dumps({"sender": {"name": "Coral", "email": sender}, "to": [{"email": email}],
+                           "subject": subject, "textContent": text}).encode()
+        req = urllib.request.Request("https://api.brevo.com/v3/smtp/email", data=body, method="POST",
+                                     headers={"api-key": os.environ["BREVO_API_KEY"],
+                                              "Content-Type": "application/json", "Accept": "application/json"})
+        urllib.request.urlopen(req, timeout=15).read()
+    elif os.environ.get("SMTP_USER") and os.environ.get("SMTP_PASSWORD"):
+        msg = EmailMessage()
+        msg["From"], msg["To"], msg["Subject"] = f"Coral <{sender}>", email, subject
+        msg.set_content(text)
+        host, port = os.environ.get("SMTP_HOST", "smtp.gmail.com"), int(os.environ.get("SMTP_PORT", 465))
+        with smtplib.SMTP_SSL(host, port, timeout=15) as smtp:
+            smtp.login(os.environ["SMTP_USER"], os.environ["SMTP_PASSWORD"])
+            smtp.send_message(msg)
+    else:
+        print(f"[coral] sign-in code for {email}: {code}  (no email sender configured)", flush=True)
 
 
-def current_email(token: str | None) -> str:
-    email = store.email_for(token)
+# ------------------------------------------------------------------ auth
+
+def _token(authorization: str | None) -> str | None:
+    return authorization[7:] if authorization and authorization.startswith("Bearer ") else None
+
+
+def current_email(authorization: str | None) -> str:
+    email = store.email_for(_token(authorization))
     if not email:
         raise HTTPException(401, "Please sign in.")
     return email
 
-
-# ------------------------------------------------------------------ auth API
 
 class StartIn(BaseModel):
     email: str = Field(max_length=254)
@@ -199,40 +262,39 @@ def auth_start(body: StartIn):
         raise HTTPException(429, "Too many codes for this email. Try again in an hour.")
     try:
         send_code(email, code)
-    except Exception:
+    except Exception as e:
+        print(f"[coral] sending the code failed: {type(e).__name__}: {e}", flush=True)
         raise HTTPException(502, "We couldn't send the code. Try again in a minute.")
     return {"ok": True}
 
 
 @app.post("/api/auth/verify")
-def auth_verify(body: VerifyIn, response: Response):
+def auth_verify(body: VerifyIn):
     email = _norm(body.email)
     if not store.check_code(email, body.code.strip()):
         raise HTTPException(401, "That code is wrong or has expired.")
-    token = store.login(email)
-    response.set_cookie(COOKIE, token, httponly=True, samesite="lax", secure=SECURE_COOKIE, max_age=30 * 86400)
-    return {"email": email, "credits_left": store.credits_left(email)}
+    return {"token": store.login(email), "email": email, "credits_left": store.credits_left(email)}
 
 
 @app.get("/api/me")
-def me(mc_session: str | None = Cookie(default=None)):
-    email = current_email(mc_session)
+def me(authorization: str | None = Header(default=None)):
+    email = current_email(authorization)
     return {"email": email, "credits_left": store.credits_left(email), "credits_total": CREDITS}
 
 
 @app.post("/api/auth/logout")
-def logout(response: Response, mc_session: str | None = Cookie(default=None)):
-    store.logout(mc_session)
-    chats.pop(mc_session or "", None)
-    response.delete_cookie(COOKIE)
+def logout(authorization: str | None = Header(default=None)):
+    token = _token(authorization)
+    store.logout(token)
+    chats.pop(token or "", None)
     return {"ok": True}
 
 
 # ------------------------------------------------------------------ free views
 
-@app.get("/")
-def index():
-    return FileResponse(STATIC / "index.html")
+@app.get("/api/health")
+def health():
+    return {"ok": True}
 
 
 @app.get("/api/overview")
@@ -285,9 +347,13 @@ def _render_transcript(messages: list[dict]) -> list[dict]:
     return items
 
 
+VIEW_KEYS = ("angle", "angle_rationale", "subject", "body", "checks", "preview_first_recipient")
+
+
 def _draft_view(d: dict) -> dict:
-    return {k: d.get(k) for k in ("cohort_id", "angle", "angle_rationale", "subject", "body", "checks",
-                                  "preview_first_recipient")} | {"recipients": len(d.get("recipients", []))}
+    options = d.get("options") or [{k: d.get(k) for k in VIEW_KEYS}]
+    return {"cohort_id": d["cohort_id"], "recipients": len(d.get("recipients", [])), "chosen": d.get("chosen"),
+            "options": [{k: o.get(k) for k in VIEW_KEYS} for o in options]}
 
 
 @app.get("/api/sample")
@@ -302,7 +368,9 @@ def sample():
 class Chat:
     def __init__(self):
         self.session = Session()
-        self.session.run_dir = WEB_RUNS / "sessions" / f"{time.strftime('%Y%m%d-%H%M%S')}-{secrets.token_hex(2)}"
+        self.session.email_options = EMAIL_OPTIONS
+        self.session.run_dir = SESSIONS / f"{time.strftime('%Y%m%d-%H%M%S')}-{secrets.token_hex(3)}"
+        self.goal = ""
         self.busy = threading.Lock()
 
 
@@ -314,9 +382,9 @@ class ChatIn(BaseModel):
 
 
 @app.post("/api/chat/new")
-def new_chat(mc_session: str | None = Cookie(default=None)):
-    current_email(mc_session)
-    chats.pop(mc_session, None)
+def new_chat(authorization: str | None = Header(default=None)):
+    current_email(authorization)
+    chats.pop(_token(authorization), None)
     return {"ok": True}
 
 
@@ -325,18 +393,18 @@ def _sse(event: dict) -> str:
 
 
 @app.post("/api/chat")
-def chat(body: ChatIn, mc_session: str | None = Cookie(default=None)):
-    email = current_email(mc_session)
+def chat(body: ChatIn, authorization: str | None = Header(default=None)):
+    email = current_email(authorization)
     if store.spent_today() >= DAILY_BUDGET:
         raise HTTPException(429, "The live agent has used today's budget. The example session and the "
                                  "cohort explorer still work, and the agent is back tomorrow.")
-    c = chats.setdefault(mc_session, Chat())
+    c = chats.setdefault(_token(authorization), Chat())
     if not c.busy.acquire(blocking=False):
         raise HTTPException(409, "The agent is still answering your last message.")
     if not store.use_credit(email):
         c.busy.release()
-        raise HTTPException(402, "You've used all your credits. Thanks for trying the agent. "
-                                 "The example session and the cohort explorer are still open.")
+        raise HTTPException(402, "You've used all your credits.")
+    c.goal = c.goal or body.message
 
     events: queue.Queue = queue.Queue()
     s = c.session
@@ -371,3 +439,90 @@ def chat(body: ChatIn, mc_session: str | None = Cookie(default=None)):
 
     return StreamingResponse(stream(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+class ChooseIn(BaseModel):
+    cohort_id: str
+    option: int = Field(ge=0, le=9)
+
+
+@app.post("/api/drafts/choose")
+def choose(body: ChooseIn, authorization: str | None = Header(default=None)):
+    current_email(authorization)
+    c = chats.get(_token(authorization))
+    if not c or body.cohort_id not in c.session.drafts:
+        raise HTTPException(404, "No such draft in this conversation.")
+    d = c.session.drafts[body.cohort_id]
+    if body.option >= len(d.get("options") or []):
+        raise HTTPException(422, "No such version.")
+    return _draft_view(c.session.choose_version(body.cohort_id, body.option))
+
+
+# ------------------------------------------------------------------ downloads
+
+def _plan_md(c: Chat, chosen: list[dict], expires: datetime) -> str:
+    s = c.session
+    lines = ["# Coral campaign plan", "",
+             f"Created {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC · link expires {expires:%Y-%m-%d %H:%M} UTC",
+             "", "All customers here are synthetic. Nothing has been sent.", "",
+             "## Goal", "", c.goal, ""]
+    if s.recommendations:
+        lines += ["## Playbooks", "", ", ".join(s.books[p].name for p in s.recommendations[-1]["playbook_ids"]), ""]
+    lines += ["## Emails", ""]
+    for d in chosen:
+        co = s.cohorts[d["cohort_id"]]
+        traits = ", ".join(f"{k.replace('_', ' ')}: {v}" for k, v in co.shared.items())
+        ck = d["checks"]
+        lines += [f"### {d['cohort_id']}", "",
+                  f"- **People:** {len(co.members)} at {co.members['associatedcompanyid'].nunique()} companies",
+                  f"- **Shared:** {traits}", f"- **Similarity:** {co.similarity:.0%} · **ARR at stake:** ${co.arr:,}",
+                  f"- **Angle:** {d['angle']}",
+                  f"- **Checks:** {'passed' if ck['passed'] else 'needs review'}"
+                  + (f" (numbers not in the data: {', '.join(ck['unverified_numbers'])})" if ck["unverified_numbers"] else ""),
+                  "", f"**Subject:** {d['subject']}", "", "```", d["body"], "```", ""]
+    lines += ["## Files", "", "`recipients.csv` has one row per person with the email already personalized.", ""]
+    return "\n".join(lines)
+
+
+def _recipients_csv(c: Chat, chosen: list[dict]) -> str:
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["cohort_id", "email", "first_name", "last_name", "company", "job_title", "angle", "subject", "body"])
+    for d in chosen:
+        for _, m in c.session.cohorts[d["cohort_id"]].members.iterrows():
+            subject, text = drafting.render_parts(d, m)
+            w.writerow([d["cohort_id"], m["email"], m["firstname"], m["lastname"], m["company"],
+                        m.get("jobtitle", "") if pd.notna(m.get("jobtitle")) else "", d["angle"], subject, text])
+    return buf.getvalue()
+
+
+@app.post("/api/export")
+def export(authorization: str | None = Header(default=None)):
+    current_email(authorization)
+    c = chats.get(_token(authorization))
+    chosen = [d for d in (c.session.drafts.values() if c else []) if d.get("chosen") is not None]
+    if not chosen:
+        raise HTTPException(422, "Pick at least one email first.")
+    export_id = secrets.token_urlsafe(18)
+    folder = EXPORTS / export_id
+    folder.mkdir(parents=True)
+    expires = datetime.now(timezone.utc) + timedelta(seconds=FILE_TTL_S)
+    (folder / "coral-plan.md").write_text(_plan_md(c, chosen, expires))
+    (folder / "recipients.csv").write_text(_recipients_csv(c, chosen))
+    return {"files": {"plan": f"/api/exports/{export_id}/coral-plan.md",
+                      "recipients": f"/api/exports/{export_id}/recipients.csv"},
+            "expires_at": expires.isoformat(timespec="minutes"), "emails": len(chosen)}
+
+
+@app.get("/api/exports/{export_id}/{name}")
+def download(export_id: str, name: str):
+    if not re.fullmatch(r"[A-Za-z0-9_-]{20,40}", export_id) or name not in ("coral-plan.md", "recipients.csv"):
+        raise HTTPException(404)
+    path = EXPORTS / export_id / name
+    if not path.exists() or time.time() - path.stat().st_mtime > FILE_TTL_S:
+        raise HTTPException(410, "This download has expired.")
+    return FileResponse(path, filename=name, media_type="text/markdown" if name.endswith(".md") else "text/csv")
+
+
+# The page itself (also deployable on its own as static files). Mounted last so /api wins.
+app.mount("/", StaticFiles(directory=STATIC, html=True), name="site")

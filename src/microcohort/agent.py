@@ -52,6 +52,9 @@ How to run a session:
    checks. The drafts use 12 months of send history (reply rates by trait and
    angle); say when the history drove the angle choice and when the writer
    overrode it. Nothing is ever sent: drafts wait for human review.
+   If a draft lists other versions, don't paste the emails: the user sees every version
+   as a card and picks the best one there. Say in a line or two what differs between
+   them, and that once they've picked, they can download the plan and recipient list.
 6. When the user is happy, call save_campaign_plan.
 
 Style: concise and concrete. Lead with numbers ($ ARR, people, coverage %).
@@ -135,6 +138,7 @@ class Session:
         self.claimed: dict[int, str] = {}  # contact id -> playbook that claimed it
         self.messages: list = []
         self.usage = llm.Usage()
+        self.email_options = 1  # versions per cohort; the web demo asks for 3 so people can pick
         self.run_dir = RUNS_DIR / f"{datetime.now():%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:4]}"  # created on first save
 
     # ------------------------------------------------------------------ tools
@@ -209,7 +213,8 @@ class Session:
             raise ValueError(f"Unknown cohort ids: {unknown}. Build cohorts first.")
         ids = cohort_ids[:MAX_DRAFTS_PER_CALL]
         items = [(self.cohorts[c], self.books[self.cohorts[c].playbook]) for c in ids]
-        results = drafting.draft_many(items, notes, crm=self.crm, learner=self.learner)
+        results = drafting.draft_many(items, notes, crm=self.crm, learner=self.learner,
+                                       options=self.email_options)
         for d in results:
             self.drafts[d["cohort_id"]] = d
         self._save_drafts()
@@ -217,8 +222,19 @@ class Session:
             "cohort_id": d["cohort_id"], "angle": d["angle"], "why": d["angle_rationale"],
             "subject": d["subject"], "body": d["body"], "checks": d["checks"],
             "history_ranking": d["history_ranking"],
+            **({"other_versions_for_the_user_to_pick_from": [o["angle"] for o in d["options"][1:]]}
+               if d["options"] else {}),
         } for d in results] + ([{"note": f"Only the first {MAX_DRAFTS_PER_CALL} were drafted."}]
                                if len(cohort_ids) > MAX_DRAFTS_PER_CALL else [])
+
+    def choose_version(self, cohort_id: str, index: int) -> dict:
+        """The user picked one of the drafted versions for a cohort."""
+        d = self.drafts[cohort_id]
+        v = d["options"][index]
+        d.update({k: v[k] for k in ("angle", "angle_rationale", "subject", "body", "facts_used",
+                                    "checks", "preview_first_recipient")})
+        d["chosen"], d["status"] = index, "chosen"
+        return d
 
     def record_recommendation(self, playbook_ids: list[str], goal_summary: str) -> dict:
         unknown = [p for p in playbook_ids if p not in self.books]

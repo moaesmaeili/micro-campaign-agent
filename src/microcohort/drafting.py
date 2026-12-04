@@ -77,6 +77,13 @@ SCHEMA = {
     "required": ["angle", "angle_rationale", "subject", "body", "facts_used"],
     "additionalProperties": False,
 }
+# Several versions in one call, so a human can pick the best one.
+OPTIONS_SCHEMA = {
+    "type": "object",
+    "properties": {"options": {"type": "array", "items": SCHEMA}},
+    "required": ["options"],
+    "additionalProperties": False,
+}
 
 
 def _prepare(members: pd.DataFrame) -> pd.DataFrame:
@@ -201,39 +208,62 @@ def check(draft: dict, sheet: str, members: pd.DataFrame) -> dict:
     }
 
 
-def render(draft: dict, member: pd.Series) -> str:
+def render_parts(draft: dict, member: pd.Series) -> tuple[str, str]:
+    """Subject and body with every merge tag filled for one person."""
     row = _prepare(member.to_frame().T).iloc[0]
     fill = lambda m: str(row[MERGE_FIELDS[m.group(1)]]) if m.group(1) in MERGE_FIELDS else m.group(0)
-    return f"Subject: {TAG_RE.sub(fill, draft['subject'])}\n\n{TAG_RE.sub(fill, draft['body'])}"
+    return TAG_RE.sub(fill, draft["subject"]), TAG_RE.sub(fill, draft["body"])
+
+
+def render(draft: dict, member: pd.Series) -> str:
+    subject, body = render_parts(draft, member)
+    return f"Subject: {subject}\n\n{body}"
 
 
 def draft_one(cohort: Cohort, book: Playbook, notes: str = "", crm=None,
-              learner: AngleLearner | None = None) -> dict:
+              learner: AngleLearner | None = None, options: int = 1) -> dict:
+    """One email for the cohort, or `options` versions (best first) for a human to pick from.
+    The top-level fields always hold the recommended (first) version."""
     sheet, facts = fact_sheet(cohort, book, crm)
     guidance, recs = angle_guidance(cohort, book, learner)
     prompt = sheet + (f"\n\n{guidance}" if guidance else "") + \
-        (f"\n\nNOTES FROM THE CAMPAIGN OWNER:\n{notes}" if notes else "") + \
-        "\n\nPick the best allowed angle for exactly these people, then write the email."
-    draft = llm.structured(system=SYSTEM, prompt=prompt, schema=SCHEMA, effort="medium",
-                           model=WRITER_MODEL)
-    draft["facts_used"] = [f for f in draft["facts_used"] if f in facts]
+        (f"\n\nNOTES FROM THE CAMPAIGN OWNER:\n{notes}" if notes else "")
+    if options > 1:
+        prompt += (f"\n\nWrite {options} versions of the email for exactly these people, each with a "
+                   "different allowed angle (if fewer angles are allowed, vary the approach instead). "
+                   "Order them best first: the first one is your recommendation.")
+        out = llm.structured(system=SYSTEM, prompt=prompt, schema=OPTIONS_SCHEMA, effort="medium",
+                             model=WRITER_MODEL, max_tokens=24000)
+        versions = out["options"][:options]
+    else:
+        prompt += "\n\nPick the best allowed angle for exactly these people, then write the email."
+        versions = [llm.structured(system=SYSTEM, prompt=prompt, schema=SCHEMA, effort="medium",
+                                   model=WRITER_MODEL)]
+    first = cohort.members.iloc[0]
+    for v in versions:
+        v["facts_used"] = [f for f in v["facts_used"] if f in facts]
+        v["checks"] = check(v, sheet, cohort.members)
+        v["preview_first_recipient"] = render(v, first)
+    draft = {k: versions[0][k] for k in SCHEMA["required"]}
     return {
         "cohort_id": cohort.id,
         "playbook": book.id,
         **draft,
-        "checks": check(draft, sheet, cohort.members),
+        "options": versions if options > 1 else [],
+        "chosen": None,
+        "checks": versions[0]["checks"],
         "history_ranking": [{"angle": r["angle"], "expected_reply_rate": r["expected_reply_rate"],
                              "drivers": r["drivers"]} for r in recs],
-        "preview_first_recipient": render(draft, cohort.members.iloc[0]),
+        "preview_first_recipient": versions[0]["preview_first_recipient"],
         "recipients": cohort.members["email"].tolist(),
         "status": "pending_review",
     }
 
 
 def draft_many(items: list[tuple[Cohort, Playbook]], notes: str = "", crm=None,
-               learner: AngleLearner | None = None, workers: int = 4) -> list[dict]:
+               learner: AngleLearner | None = None, workers: int = 4, options: int = 1) -> list[dict]:
     with ThreadPoolExecutor(max_workers=workers) as pool:
         # Each thread runs in a copy of the caller's context, so usage tracking follows it.
-        futures = [pool.submit(contextvars.copy_context().run, draft_one, c, b, notes, crm, learner)
+        futures = [pool.submit(contextvars.copy_context().run, draft_one, c, b, notes, crm, learner, options)
                    for c, b in items]
         return [f.result() for f in futures]

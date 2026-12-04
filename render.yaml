@@ -1,0 +1,25 @@
+# Render Blueprint for the Coral API (the page itself is on GitHub Pages).
+# Secrets marked sync: false are typed into Render's dashboard, never committed.
+services:
+  - type: web
+    name: coral-agent
+    runtime: python
+    plan: free
+    buildCommand: pip install uv && uv sync --frozen --no-dev
+    startCommand: uv run --no-dev microcohort web --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: DEMO_EMAIL_FROM          # the sender address you verified in Brevo
+        sync: false
+      - key: DEMO_ALLOWED_ORIGINS
+        value: https://moaesmaeili.github.io
+      - key: DEMO_SECRET
+        generateValue: true
+      - key: DEMO_DAILY_BUDGET_USD
+        value: "5"

@@ -1,6 +1,9 @@
-# Micro-Campaign Agent
+# Coral
 
-**Many small campaigns beat a few big ones.**
+**Many small things. One big impact.**
+
+Try it: **[moaesmaeili.github.io/micro-campaign-agent](https://moaesmaeili.github.io/micro-campaign-agent/)**
+(sign in with your email, 5 free messages).
 
 [![tests](https://github.com/moaesmaeili/micro-campaign-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/moaesmaeili/micro-campaign-agent/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -10,7 +13,7 @@ By **Moa Esmaeili** · [LinkedIn](https://www.linkedin.com/in/moaesmaeili/)
 
 Most lifecycle programs run 10–15 campaigns and journeys. Everyone in a segment of
 2,000 gets the same email, even though they have different problems. This project
-is an AI agent that does the opposite. It reads the CRM, finds **small cohorts of
+is Coral, an AI agent that does the opposite. It reads the CRM, finds **small cohorts of
 customers who are near-identical** on the signals that matter for a business goal,
 and writes one email that is right for each group.
 
@@ -78,14 +81,44 @@ with their email and a 6-digit code, then get:
 
 | View | What it shows | Uses Claude? |
 |---|---|---|
-| Chat | A simple chat with the agent: give it a goal, it picks playbooks, builds cohorts and drafts emails inline | Yes: 1 credit per message, 5 credits per email address |
+| Chat | A simple chat with the agent: give it a goal, it picks playbooks, builds cohorts and writes **three versions of the email per cohort**. You pick the best one on each card, then download the plan (`.md`) and the recipient list with every email filled in per person (`.csv`) | Yes: 1 credit per message, 5 credits per email address |
 | Cohorts | One card per cohort with who's in it and why; move the similarity and size settings | No |
 | Example | The recorded four-turn session below, with its drafted emails | No |
 
-Settings (environment variables): `DEMO_CREDITS` (5), `DEMO_DAILY_BUDGET_USD` (10, live
-chat pauses for everyone after that), `RESEND_API_KEY` + `DEMO_EMAIL_FROM` to email the
-codes through [Resend](https://resend.com) (without them, codes are printed in the server
-log for local use), and `DEMO_SECURE_COOKIE=1` when served over HTTPS.
+When a visitor runs out of credits, a short note says it's a demo, links to this repo and
+to my LinkedIn. Downloads and session files are deleted after 24 hours, and old sign-in
+codes and logins are cleaned up, so nothing piles up on the server.
+
+Settings (environment variables):
+
+| Variable | Default | What it does |
+|---|---|---|
+| `DEMO_CREDITS` | 5 | messages per email address |
+| `DEMO_DAILY_BUDGET_USD` | 10 | live chat pauses for everyone once today's spend passes this |
+| `DEMO_FILE_TTL_HOURS` | 24 | when downloads and session files are deleted |
+| `DEMO_ALLOWED_ORIGINS` | none | sites allowed to call the API, e.g. the GitHub Pages address |
+| `BREVO_API_KEY` + `DEMO_EMAIL_FROM` | | send sign-in codes through Brevo's HTTPS API (free: 300 emails a day) |
+| `SMTP_USER` + `SMTP_PASSWORD` | | or through SMTP, e.g. Gmail with an app password (`SMTP_HOST`, `SMTP_PORT` default to Gmail) |
+
+With no email settings, codes are printed in the server log, which is fine for local use.
+
+### Hosting it yourself
+
+The page is static and the API is one small Python service, so they can live apart:
+
+- **Page: GitHub Pages.** `.github/workflows/pages.yml` publishes `src/microcohort/web/static/`
+  and points it at the API (repository variable `CORAL_API_URL`, default
+  `https://coral-agent.onrender.com`).
+- **API: Render** (free plan) from `render.yaml`. In Render's dashboard, add
+  `ANTHROPIC_API_KEY`, `BREVO_API_KEY` and `DEMO_EMAIL_FROM`. Render's free plan blocks
+  SMTP, which is why the default sender there is Brevo's HTTPS API.
+- Sign-in uses a bearer token kept in the browser, so the page and the API can be on
+  different domains.
+
+Two things to know about the free plan: the service sleeps after 15 idle minutes (the
+first request takes up to a minute, and the page says so), and its disk is wiped on every
+restart, which resets credits. Set a monthly spend limit in the Anthropic Console as the
+hard cap.
 
 ### Which model does what
 
@@ -111,6 +144,8 @@ cohorts, and drafts 3 emails. List prices.
 
 With the default, chatting costs a fraction of a cent per message; each drafted email
 costs about $0.03. A visitor's 5 credits typically cost $0.05 to $0.30 in total.
+The web demo writes three versions per cohort in one call, which costs more per cohort
+than one version (not yet measured; expect roughly two to three times the writer cost).
 
 ## How we know the agent is good
 
@@ -263,7 +298,7 @@ In it, the agent:
   isn't rubber-stamping, but a human-labelled sample would be stronger. With 9
   cases per eval, a single case moves a score by 11 points.
 - **Nothing is sent.** There is no email-service integration. Drafts and
-  recipient lists are files for a human to review and upload.
+  recipient lists are files (`.md` plan, `.csv` list) for a human to review and upload.
 - **One CRM shape.** The loader expects HubSpot-style CSV exports with the
   columns in `data/crm/`. Another CRM needs a small mapping layer in `data.py`.
 
@@ -296,7 +331,7 @@ src/microcohort/
   learning.py                per-trait angle learner (Thompson sampling)
   agent.py                   the conversational agent and its tools
   cli.py                     `microcohort` command
-  web/                       web demo: FastAPI app, email sign-in, credits, one static page
+  web/                       web demo: FastAPI app, email sign-in, credits, downloads, static page
 scripts/generate_crm.py      builds the synthetic CRM + answer key
 scripts/evaluate.py          scores CRM reading against the answer key
 scripts/simulate_learning.py 12-month learning simulation (+ builds the send history)
@@ -305,6 +340,7 @@ scripts/eval_copy.py         email quality judge with negative controls
 scripts/plot_learning_curve.py   draws docs/learning_curve.png
 scripts/measure_cost.py      tokens and USD of one typical visitor session
 tests/                       offline tests (no API key)
+render.yaml                  the API on Render; .github/workflows/pages.yml puts the page on GitHub Pages
 eval/results/                raw results of every eval
 data/crm/                    what the agent sees (HubSpot-style export)
 data/cache/                  cached title classifications + trained send history
