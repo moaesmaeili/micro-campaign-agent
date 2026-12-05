@@ -17,11 +17,30 @@ const api = async (path, opts = {}) => {
   if (!res.ok) throw Object.assign(new Error(data.detail || "Something went wrong."), { status: res.status });
   return data;
 };
-// Free hosting sleeps when idle: say so if the first request is slow.
-const waking = (promise) => {
-  const t = setTimeout(() => ($("#wake").hidden = false), 2500);
-  return promise.finally(() => { clearTimeout(t); $("#wake").hidden = true; });
-};
+// Free hosting sleeps when idle. If a request is slow, show a calm status line with a
+// one-minute countdown, and quietly retry while the server starts.
+const wakeEl = $("#wake");
+const WAIT_S = 60;
+function waking(make, text) {
+  const start = Date.now();
+  let tick;
+  const render = () => {
+    const gone = (Date.now() - start) / 1000, left = Math.max(0, Math.ceil(WAIT_S - gone));
+    wakeEl.innerHTML = `<span class="spin" aria-hidden="true"></span>
+      <span class="wtext">${text}</span>
+      <b class="count">${left ? `0:${String(left).padStart(2, "0")}` : "Almost there…"}</b>
+      <span class="wbar"><i style="width:${Math.min(100, (gone / WAIT_S) * 100)}%"></i></span>`;
+  };
+  const t = setTimeout(() => { wakeEl.hidden = false; render(); tick = setInterval(render, 1000); }, 1500);
+  const attempt = async () => {
+    try { return await make(); }
+    catch (err) {  // no status = the server isn't answering yet; keep trying for a while
+      if (!err.status && Date.now() - start < (WAIT_S + 30) * 1000) { await new Promise((r) => setTimeout(r, 4000)); return attempt(); }
+      throw err;
+    }
+  };
+  return attempt().finally(() => { clearTimeout(t); clearInterval(tick); wakeEl.hidden = true; });
+}
 
 // ------------------------------------------------------------------ dotted background
 (function dots() {
@@ -50,7 +69,7 @@ const getOverview = async () => (overview ||= await api("/api/overview"));
 async function boot() {
   showLanding();
   if (!token) return;
-  try { me = await waking(api("/api/me")); showApp(); }
+  try { me = await waking(() => api("/api/me"), "Connecting to Coral. The server is starting up, so this can take up to a minute."); showApp(); }
   catch (err) { if (err.status === 401) forget(); else signinMsg("Can't reach the server right now. Try again in a minute.", true); }
 }
 function forget() { token = null; localStorage.removeItem("coral_token"); }
@@ -67,16 +86,17 @@ function signinMsg(text, error = false) { $("#signin-msg").textContent = text; $
 
 $("#step-email").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const btn = e.submitter; btn.disabled = true;
+  const btn = e.submitter, label = btn.textContent; btn.disabled = true; btn.textContent = "Sending…";
   pendingEmail = $("#email").value.trim();
   try {
-    await waking(api("/api/auth/start", { method: "POST", body: JSON.stringify({ email: pendingEmail }) }));
+    await waking(() => api("/api/auth/start", { method: "POST", body: JSON.stringify({ email: pendingEmail }) }),
+      "Sending your sign-in code. Our email server is busy right now, so it can take up to a minute.");
     $("#step-email").hidden = true; $("#step-code").hidden = false; $("#code").focus();
     $("#signin-msg").innerHTML = `We sent a code to ${esc(pendingEmail)} · check spam too · <button class="link" id="change">change email</button>`;
     $("#signin-msg").classList.remove("error");
     $("#change").onclick = () => { $("#step-code").hidden = true; $("#step-email").hidden = false; signinMsg(DEFAULT_HINT); };
-  } catch (err) { signinMsg(err.status ? err.message : "Can't reach the server. Try again in a minute.", true); }
-  btn.disabled = false;
+  } catch (err) { signinMsg(err.status ? err.message : "We couldn't reach the email server. Please try again in a moment.", true); }
+  btn.disabled = false; btn.textContent = label;
 });
 
 $("#step-code").addEventListener("submit", async (e) => {
