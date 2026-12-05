@@ -263,7 +263,8 @@ def auth_start(body: StartIn):
     try:
         send_code(email, code)
     except Exception as e:
-        print(f"[coral] sending the code failed: {type(e).__name__}: {e}", flush=True)
+        detail = e.read().decode(errors="replace")[:300] if hasattr(e, "read") else ""  # Brevo explains why
+        print(f"[coral] sending the code failed: {type(e).__name__}: {e} {detail}", flush=True)
         raise HTTPException(502, "We couldn't send the code. Try again in a minute.")
     return {"ok": True}
 
