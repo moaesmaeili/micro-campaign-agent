@@ -351,10 +351,14 @@ def _render_transcript(messages: list[dict]) -> list[dict]:
 VIEW_KEYS = ("angle", "angle_rationale", "subject", "body", "checks", "preview_first_recipient")
 
 
-def _draft_view(d: dict) -> dict:
+def _draft_view(d: dict, cohort=None) -> dict:
     options = d.get("options") or [{k: d.get(k) for k in VIEW_KEYS}]
-    return {"cohort_id": d["cohort_id"], "recipients": len(d.get("recipients", [])), "chosen": d.get("chosen"),
+    view = {"cohort_id": d["cohort_id"], "recipients": len(d.get("recipients", [])), "chosen": d.get("chosen"),
             "options": [{k: o.get(k) for k in VIEW_KEYS} for o in options]}
+    if cohort is not None:  # who the email is for, shown above the choice
+        view.update(companies=int(cohort.members["associatedcompanyid"].nunique()), arr=cohort.arr,
+                    traits={k: str(v) for k, v in cohort.shared.items()})
+    return view
 
 
 @app.get("/api/sample")
@@ -439,6 +443,8 @@ def chat(body: ChatIn, authorization: str | None = Header(default=None)):
     events: queue.Queue = queue.Queue()
     s = c.session
     def emit(kind: str, text: str):
+        if kind == "ask":
+            return events.put({"type": "ask", **json.loads(text)})
         if kind != "text":
             return events.put({"type": kind, "text": text})
         body, items = split_suggestions(text)
@@ -463,7 +469,7 @@ def chat(body: ChatIn, authorization: str | None = Header(default=None)):
             store.charge(cost)
             events.put({"type": "done", "credits_left": store.credits_left(email),
                         "turn_cost_usd": round(cost, 4), "chat_cost_usd": round(s.usage.cost_usd, 4),
-                        "drafts": [_draft_view(d) for d in s.drafts.values()]})
+                        "drafts": [_draft_view(d, s.cohorts.get(d["cohort_id"])) for d in s.drafts.values()]})
             c.busy.release()
 
     threading.Thread(target=run, daemon=True).start()
@@ -493,7 +499,7 @@ def choose(body: ChooseIn, authorization: str | None = Header(default=None)):
     d = c.session.drafts[body.cohort_id]
     if body.option >= len(d.get("options") or []):
         raise HTTPException(422, "No such version.")
-    return _draft_view(c.session.choose_version(body.cohort_id, body.option))
+    return _draft_view(c.session.choose_version(body.cohort_id, body.option), c.session.cohorts.get(body.cohort_id))
 
 
 # ------------------------------------------------------------------ downloads

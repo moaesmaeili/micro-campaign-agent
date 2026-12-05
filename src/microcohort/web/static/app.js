@@ -123,6 +123,7 @@ document.querySelectorAll(".appnav button").forEach((b) => b.addEventListener("c
 
 // ------------------------------------------------------------------ out of credits
 const outro = $("#outro");
+for (const d of document.querySelectorAll("dialog.modal")) d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
 function showOutro() { if (!outro.open) outro.showModal(); }
 $("#outro-close").addEventListener("click", () => outro.close());
 outro.addEventListener("click", (e) => { if (e.target === outro) outro.close(); });  // click outside
@@ -173,45 +174,171 @@ function rerender(scope, cid) {
   if (el) el.outerHTML = draftCard(drafts[scope].get(cid), scope);
 }
 
-document.addEventListener("click", async (e) => {
-  const card = e.target.closest(".draft");
-  if (!card) return;
-  const { scope, cohort } = card.dataset;
-  const tab = e.target.closest("[data-tab]"), choose = e.target.closest("[data-choose]");
-  if (tab) { viewing.set(scope + ":" + cohort, +tab.dataset.tab); rerender(scope, cohort); }
-  if (choose) {
-    choose.disabled = true;
-    try {
-      const d = await api("/api/drafts/choose", { method: "POST", body: JSON.stringify({ cohort_id: cohort, option: +choose.dataset.choose }) });
-      drafts.chat.set(cohort, d); exportLinks = null; rerender("chat", cohort); updateExport();
-    } catch (err) { choose.disabled = false; alert(err.message); }
-  }
+// Example view: switch between versions on a read-only card.
+document.addEventListener("click", (e) => {
+  const tab = e.target.closest(".draft [data-tab]");
+  if (!tab) return;
+  const { scope, cohort } = tab.closest(".draft").dataset;
+  viewing.set(scope + ":" + cohort, +tab.dataset.tab); rerender(scope, cohort);
 });
 
-// ------------------------------------------------------------------ downloads
+// ------------------------------------------------------------------ question cards (Claude-style)
+// Two kinds: the agent's questions (ask_user), and the email picker, one cohort per step.
+const checksBadge = (c) => {
+  const issues = [...(c.unverified_numbers || []).map((n) => `number ${n} not in data`), ...(c.unknown_merge_tags || []).map((t) => `tag ${t}`)];
+  return c.passed ? `<span class="badge ok">Checks passed</span>` : `<span class="badge warn">Review: ${esc(issues.join(", ") || "length")}</span>`;
+};
+const optRow = (i, title, sub, on, recommended, attrs) =>
+  `<button class="opt${on ? " on" : ""}" ${attrs}><span class="num">${i + 1}</span>
+     <span class="otext"><b>${title}</b>${recommended ? "<em>Recommended</em>" : ""}<small>${sub}</small></span></button>`;
+
+let askCount = 0;
+function askCard(q) {
+  return `<section class="qcard ask" tabindex="-1" data-ask="${++askCount}">
+    <div class="qhead"><span class="qchip">Question</span></div>
+    <h3>${esc(q.question)}</h3>
+    <div class="opts">${(q.options || []).map((o, i) => optRow(i, esc(o.label), esc(o.description), false, i === 0, `data-ans="${esc(o.label)}"`)).join("")}</div>
+    <form class="other"><input placeholder="Something else…" maxlength="300" aria-label="Your own answer"><button class="pill small">Send</button></form>
+    <p class="hint">Press 1–${(q.options || []).length} to answer · 1 credit</p>
+  </section>`;
+}
+function answer(card, text, btn) {
+  if (card.classList.contains("answered") || !text.trim() || busy) return;
+  card.classList.add("answered");
+  btn?.classList.add("on");
+  card.querySelectorAll("button, input").forEach((el) => (el.disabled = true));
+  msg.value = text; send();
+}
+
+const pickers = [];  // {id, cids, step, sel}
+function pickerCard(p) {
+  const n = p.cids.length;
+  if (p.step >= n) return pickerDone(p);
+  const cid = p.cids[p.step], d = drafts.chat.get(cid);
+  const sel = p.sel[cid] ?? d.chosen ?? 0, o = d.options[sel], c = o.checks || {};
+  const ctx = [`${d.recipients} people at ${d.companies ?? "?"} companies`, d.arr ? `${money(d.arr)} ARR` : "",
+    ...Object.entries(d.traits || {}).map(([k, v]) => (TRAIT[k] ? TRAIT[k](v)[1] : nice(v)))].filter(Boolean).join(" · ");
+  return `<section class="qcard picker" tabindex="-1" data-picker="${p.id}">
+    <div class="qhead"><span class="qchip">Choose emails</span><span class="label">${p.step + 1} of ${n}</span>
+      <span class="dots">${p.cids.map((_, i) => `<i class="${i < p.step ? "done" : i === p.step ? "cur" : ""}"></i>`).join("")}</span></div>
+    <h3>Which email should <b>${esc(cid)}</b> get?</h3>
+    <p class="ctx">${esc(ctx)}</p>
+    <div class="opts">${d.options.map((x, i) => optRow(i, esc(nice(x.angle)), tags(x.subject), i === sel, i === 0, `data-opt="${i}"`)).join("")}</div>
+    <div class="prev">
+      ${o.angle_rationale ? `<p class="why">${esc(o.angle_rationale)}</p>` : ""}
+      <p class="subject">${tags(o.subject)}</p>
+      <p class="body">${tags(o.body)}</p>
+      <div class="meta">${checksBadge(c)}<span class="badge">${c.word_count} words</span></div>
+      <details><summary>Preview for the first person</summary><pre>${esc(o.preview_first_recipient)}</pre></details>
+    </div>
+    <div class="qactions"><span class="hint">1–${d.options.length} to switch · Enter to choose</span><span class="grow"></span>
+      ${p.step > 0 ? '<button class="link" data-back>Back</button>' : ""}
+      <button class="link" data-skip>Skip</button>
+      <button class="pill small" data-use>Use option ${sel + 1} →</button></div>
+  </section>`;
+}
+function pickerDone(p) {
+  const picked = [...drafts.chat.values()].filter((d) => d.chosen != null).length;
+  const rows = p.cids.map((cid, i) => {
+    const d = drafts.chat.get(cid);
+    return `<li><span>${esc(cid)}</span><b>${d.chosen != null ? `${d.chosen + 1} · ${esc(nice(d.options[d.chosen].angle))}` : "Skipped"}</b>
+      <button class="link" data-goto="${i}">Change</button></li>`;
+  }).join("");
+  const files = exportLinks
+    ? `<a class="pill small" href="${esc(API + exportLinks.files.plan)}" download>↓ coral-plan.md</a>
+       <a class="pill small ghost" href="${esc(API + exportLinks.files.recipients)}" download>↓ recipients.csv</a>
+       <span class="hint">Links expire in 24 hours</span>`
+    : `<button class="pill small" data-export ${picked ? "" : "disabled"}>Download the plan (.md) + recipient list (.csv)</button>
+       <span class="hint">${picked} picked email${picked === 1 ? "" : "s"} in this chat</span>`;
+  return `<section class="qcard picker done" tabindex="-1" data-picker="${p.id}">
+    <div class="qhead"><span class="qchip">Choose emails</span><span class="label">Done</span></div>
+    <h3>${picked ? "Your emails are picked" : "No emails picked"}</h3>
+    <ul class="summary">${rows}</ul>
+    <div class="files">${files}</div>
+    <div class="hsstep"><button class="pill small" data-hubspot ${picked ? "" : "disabled"}>Send to HubSpot →</button>
+      <span class="hint">Last step: hand the campaigns to your email tool</span></div>
+  </section>`;
+}
+const pickerEl = (p) => thread.querySelector(`[data-picker="${p.id}"]`);
+function renderPicker(p, focus = true) {
+  const el = pickerEl(p);
+  if (!el) return;
+  el.outerHTML = pickerCard(p);
+  if (focus) pickerEl(p).focus({ preventScroll: true });
+}
+
 let exportLinks = null;
-function updateExport() {
-  const all = [...drafts.chat.values()], picked = all.filter((d) => d.chosen != null).length;
-  const box = $("#export");
-  box.hidden = !all.length;
-  if (!all.length) return;
-  if (exportLinks) {
-    box.innerHTML = `<span>Your files are ready</span>
-      <a href="${esc(API + exportLinks.files.plan)}" download>↓ coral-plan.md</a>
-      <a href="${esc(API + exportLinks.files.recipients)}" download>↓ recipients.csv</a>
-      <span class="hint">links expire in 24 hours</span>`;
+
+// The last step: a demo HubSpot hand-off. Nothing is sent; the popup says so.
+const hubspot = $("#hubspot");
+function openHubspot() {
+  const picked = [...drafts.chat.values()].filter((d) => d.chosen != null);
+  const people = picked.reduce((n, d) => n + (d.recipients || 0), 0);
+  $("#hs-title").textContent = `Send ${picked.length} campaign${picked.length === 1 ? "" : "s"} to ${people.toLocaleString()} people`;
+  $("#hs-plan").innerHTML = `<div><b>${picked.length}</b><span>campaigns, one per cohort</span></div>
+    <div><b>${people.toLocaleString()}</b><span>people across ${picked.reduce((n, d) => n + (d.companies || 0), 0)} companies</span></div>`;
+  $("#hs-send").hidden = false; $("#hs-send").disabled = false; $("#hs-send").textContent = "Simulate the send";
+  hubspot.querySelector(".hs-done")?.remove();
+  hubspot.showModal();
+}
+$("#hs-send").addEventListener("click", (e) => {
+  e.target.disabled = true; e.target.textContent = "Connecting…";
+  setTimeout(() => {
+    e.target.hidden = true;
+    $("#hs-plan").insertAdjacentHTML("afterend", `<p class="hs-done">✓ Demo only: ${esc($("#hs-title").textContent.replace(/^Send/, "Would send"))}. In real life your team approves and schedules them in HubSpot.</p>`);
+  }, 900);
+});
+$("#hs-close").addEventListener("click", () => hubspot.close());
+$("#thread").addEventListener("click", async (e) => {
+  const ask = e.target.closest(".ask");
+  if (ask) {
+    const b = e.target.closest("[data-ans]");
+    if (b) answer(ask, b.dataset.ans, b);
     return;
   }
-  box.innerHTML = `<span>${picked} of ${all.length} emails picked</span>
-    <button class="pill small" id="get-files" ${picked ? "" : "disabled"}>Get the plan (.md) + recipient list (.csv)</button>
-    ${picked ? "" : '<span class="hint">pick a version on each card first</span>'}`;
-  $("#get-files").onclick = async (e) => {
+  const el = e.target.closest(".picker");
+  if (!el) return;
+  const p = pickers.find((x) => x.id === +el.dataset.picker), cid = p.cids[p.step];
+  const opt = e.target.closest("[data-opt]");
+  if (opt) { p.sel[cid] = +opt.dataset.opt; return renderPicker(p); }
+  if (e.target.closest("[data-skip]")) { p.step++; return renderPicker(p); }
+  if (e.target.closest("[data-back]")) { p.step--; return renderPicker(p); }
+  const go = e.target.closest("[data-goto]");
+  if (go) { p.step = +go.dataset.goto; return renderPicker(p); }
+  if (e.target.closest("[data-use]")) {
+    e.target.disabled = true;
+    try {
+      const d = await api("/api/drafts/choose", { method: "POST",
+        body: JSON.stringify({ cohort_id: cid, option: p.sel[cid] ?? drafts.chat.get(cid).chosen ?? 0 }) });
+      drafts.chat.set(cid, d); exportLinks = null; p.step++;
+      pickers.forEach((x) => x !== p && x.step >= x.cids.length && renderPicker(x, false));  // refresh other summaries
+      renderPicker(p);
+    } catch (err) { e.target.disabled = false; alert(err.message); }
+  }
+  if (e.target.closest("[data-hubspot]")) return openHubspot();
+  if (e.target.closest("[data-export]")) {
     e.target.disabled = true;
     try { exportLinks = await api("/api/export", { method: "POST" }); }
     catch (err) { alert(err.message); }
-    updateExport();
-  };
-}
+    pickers.forEach((x) => x.step >= x.cids.length && renderPicker(x, x === p));
+  }
+});
+$("#thread").addEventListener("submit", (e) => {
+  const ask = e.target.closest(".ask");
+  if (!ask) return;
+  e.preventDefault();
+  answer(ask, ask.querySelector("input").value);
+});
+$("#thread").addEventListener("keydown", (e) => {
+  const card = e.target.closest?.(".qcard");
+  if (!card || e.target.tagName === "INPUT") return;
+  const n = +e.key;
+  if (card.classList.contains("ask") && n >= 1) card.querySelectorAll("[data-ans]")[n - 1]?.click();
+  if (card.classList.contains("picker")) {
+    if (n >= 1) card.querySelectorAll("[data-opt]")[n - 1]?.click();
+    if (e.key === "Enter" && e.target === card) { e.preventDefault(); card.querySelector("[data-use]")?.click(); }
+  }
+});
 
 // ------------------------------------------------------------------ chat
 let busy = false;
@@ -291,6 +418,9 @@ function handle(ev) {
   } else if (ev.type === "suggest") {
     document.querySelectorAll(".next").forEach((n) => n.remove());  // only the latest suggestions stay
     add(`<div class="next">${ev.items.map((t) => `<button data-say="${esc(t)}">${esc(t)}</button>`).join("")}</div>`);
+  } else if (ev.type === "ask") {
+    add(askCard(ev));
+    setTimeout(() => [...thread.querySelectorAll(".ask")].pop()?.focus({ preventScroll: true }), 50);
   } else if (ev.type === "error") add(`<p class="error">${esc(ev.text)}</p>`);
   else if (ev.type === "done") {
     const fresh = [];
@@ -302,13 +432,13 @@ function handle(ev) {
         cardEl("chat", d.cohort_id)?.remove(); viewing.delete("chat:" + d.cohort_id); fresh.push(d);
       }
     }
-    if (fresh.length) {
-      exportLinks = null;
+    if (fresh.length) {  // walk the visitor through the new drafts, one cohort at a time
+      const p = { id: pickers.length + 1, cids: fresh.map((d) => d.cohort_id), step: 0, sel: {} };
+      pickers.push(p);
       const next = [...thread.querySelectorAll(".next")].pop();
-      const html = `<div class="drafts">${fresh.map((d) => draftCard(d, "chat")).join("")}</div>`;
-      next ? next.insertAdjacentHTML("beforebegin", html) : add(html);  // cards above the next-step buttons
+      next ? next.insertAdjacentHTML("beforebegin", pickerCard(p)) : add(pickerCard(p));
+      setTimeout(() => { pickerEl(p)?.scrollIntoView({ behavior: "smooth", block: "start" }); pickerEl(p)?.focus({ preventScroll: true }); }, 100);
     }
-    updateExport();
   }
 }
 

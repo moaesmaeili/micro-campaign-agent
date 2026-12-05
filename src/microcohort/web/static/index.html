@@ -67,7 +67,6 @@
   </div>
   <div class="thread" id="thread"></div>
   <div class="dock" id="dock">
-    <div class="export" id="export" hidden></div>
     <form class="composer" id="composer">
       <textarea id="msg" rows="1" maxlength="1500" placeholder="e.g. Protect renewals in the next 90 days"></textarea>
       <button type="submit" id="send" aria-label="Send">↑</button>
@@ -105,7 +104,7 @@
 </main>
 
 <!-- Out of credits -->
-<dialog id="outro" aria-labelledby="outro-title">
+<dialog id="outro" class="modal" aria-labelledby="outro-title">
   <p class="label">You've used all your credits</p>
   <h2 id="outro-title">Thanks for trying Coral</h2>
   <p>Coral is a demo, so each visitor gets a few messages on my API key. The whole project is open source:
@@ -116,6 +115,22 @@
     <a class="pill ghost" href="https://www.linkedin.com/in/moaesmaeili/" target="_blank" rel="noopener">Connect on LinkedIn</a>
   </div>
   <button class="link" id="outro-close">Keep exploring: the cohort explorer and the example stay open</button>
+</dialog>
+
+<!-- Last step: hand the campaigns to HubSpot (a demo connection) -->
+<dialog id="hubspot" class="modal" aria-labelledby="hs-title">
+  <p class="label">Send to HubSpot · demo connection</p>
+  <h2 id="hs-title">Ready to send</h2>
+  <div class="hs-plan" id="hs-plan"></div>
+  <p class="hs-note"><b>This is a fake connection.</b> Nothing leaves Coral and no one gets an email.
+    With a real HubSpot account, Coral would create one static list and one marketing email per cohort, then hand them to your team to approve and schedule.</p>
+  <p>Every step you just saw can run on your real CRM data. Take the code from GitHub and run it yourself, or let's talk on LinkedIn.</p>
+  <div class="actions">
+    <button class="pill" id="hs-send">Simulate the send</button>
+    <a class="pill ghost" href="https://github.com/moaesmaeili/micro-campaign-agent" target="_blank" rel="noopener">Get it on GitHub</a>
+    <a class="pill ghost" href="https://www.linkedin.com/in/moaesmaeili/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+  </div>
+  <button class="link" id="hs-close">Close</button>
 </dialog>
 
 <script src="config.js"></script>

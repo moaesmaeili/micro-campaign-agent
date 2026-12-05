@@ -76,13 +76,16 @@ How to run this session (results first: the user has only a few messages):
    playbooks, best first), build_cohorts for the best playbook at the default
    threshold, then draft_emails for its top 3 cohorts by ARR. Make sensible
    assumptions and state them in one line.
-   If the message isn't a goal (a greeting, "what can you do?"), answer in 2-3
-   sentences without tools and suggest three goals to try.
+   If the message isn't a goal (a greeting, "what can you do?"), say in one or two
+   sentences what you do, then call ask_user with three goals to pick from.
 2. Follow-up requests (another playbook, a looser threshold, more cohorts, a different
    tone, shorter copy): act on them right away with the tools. Ask only when a request
    could mean two very different things.
-3. Never paste email copy in chat. Every draft has 3 versions shown as cards; the user
-   picks one per cohort, then downloads the plan (.md) and recipient list (.csv).
+   Whenever you need the user to choose, call ask_user (one question, 2-4 options,
+   your recommendation first) instead of asking in plain text, and end your turn.
+3. Never paste email copy in chat. Every draft has 3 versions; after your reply the
+   page walks the user through them one cohort at a time ("Which email should this
+   cohort get?"), then offers the plan (.md) and recipient list (.csv) to download.
 4. Shape of every reply after tools ran (under 170 words, markdown):
    - **Bold one-line headline** with the result in numbers (cohorts, people, coverage,
      ARR at stake, emails drafted).
@@ -166,6 +169,19 @@ TOOLS = [
 ]
 
 
+ASK_USER = _tool(
+    "ask_user",
+    "Ask the user one question with 2-4 clickable options (they can also type their own "
+    "answer). Use it instead of asking in plain text. Put your recommended option first. "
+    "Your turn ends here; the answer arrives as the next user message.",
+    {"question": {"type": "string", "description": "One short question, ending with '?'."},
+     "options": {"type": "array", "items": {
+         "type": "object",
+         "properties": {"label": {"type": "string", "description": "1-6 words; sent as the answer."},
+                        "description": {"type": "string", "description": "One line on what it means."}},
+         "required": ["label", "description"], "additionalProperties": False}}})
+
+
 def _load_crm() -> tuple[CRM, pd.DataFrame]:
     crm = CRM.load()
     mapping = roles.load_map()
@@ -193,6 +209,8 @@ class Session:
                  shared_data: bool = False):
         self.emit = emit or (lambda kind, text: None)
         self.system = system_prompt(results_first)
+        self.tools = TOOLS + ([ASK_USER] if results_first else [])
+        self._pending_results: list[dict] = []  # tool results waiting for the user's answer
         # The web demo shares one read-only copy of the CRM across all visitors' sessions.
         self.crm, self.people = _shared_crm() if shared_data else _load_crm()
         self.books = load_playbooks()
@@ -384,10 +402,18 @@ class Session:
 
     def send(self, user_text: str) -> None:
         """Run one user turn to completion (the model may call several tools)."""
-        self.messages.append({"role": "user", "content": user_text})
+        if self._pending_results:  # the user is answering an ask_user question
+            content = self._pending_results + [{"type": "text", "text": user_text}]
+        else:
+            content = user_text
+        pending, self._pending_results = self._pending_results, []
+        self.messages.append({"role": "user", "content": content})
         token = llm.tracker.set(self.usage)
         try:
             self._loop()
+        except BaseException:
+            self._pending_results = pending  # the caller rolls the turn back; keep the open question
+            raise
         finally:
             llm.tracker.reset(token)
             self._save_transcript()
@@ -398,7 +424,7 @@ class Session:
                 model=AGENT_MODEL,
                 max_tokens=16000,
                 system=self.system,
-                tools=TOOLS,
+                tools=self.tools,
                 messages=self.messages,
                 thinking={"type": "adaptive", "display": "summarized"},
                 output_config={"effort": "medium"},
@@ -421,8 +447,14 @@ class Session:
             if response.stop_reason != "tool_use" or not calls:
                 break
 
-            results = []
+            results, asked = [], False
             for call in calls:
+                if call.name == "ask_user":  # shown as clickable options; the answer is the next message
+                    self.emit("ask", json.dumps(call.input))
+                    results.append({"type": "tool_result", "tool_use_id": call.id,
+                                    "content": "Shown to the user. Their answer is in the next message."})
+                    asked = True
+                    continue
                 self.emit("tool", f"{call.name}({json.dumps(call.input)})")
                 try:
                     out = self._run_tool(call.name, call.input)
@@ -431,4 +463,7 @@ class Session:
                     self.emit("error", f"{call.name} failed: {e}")
                     results.append({"type": "tool_result", "tool_use_id": call.id,
                                     "content": f"Error: {e}", "is_error": True})
+            if asked:  # stop and wait for the user; their answer goes in with these results
+                self._pending_results = results
+                break
             self.messages.append({"role": "user", "content": results})
