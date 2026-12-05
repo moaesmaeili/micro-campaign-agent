@@ -91,8 +91,9 @@ $("#step-code").addEventListener("submit", async (e) => {
   btn.disabled = false;
 });
 
-$("#signout").addEventListener("click", async () => {
-  await api("/api/auth/logout", { method: "POST" }).catch(() => {});
+$("#signout").addEventListener("click", () => {
+  // Sign out here at once; tell the server in the background (it may be asleep on free hosting).
+  fetch(API + "/api/auth/logout", { method: "POST", keepalive: true, headers: auth() }).catch(() => {});
   forget(); location.reload();
 });
 
