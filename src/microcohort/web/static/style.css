@@ -264,3 +264,46 @@ dialog.modal .link { font-size: 13px; color: var(--muted); }
 .spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--accent-soft); border-top-color: var(--accent);
   animation: spin .9s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* how it works: the reef */
+.reef { width: min(1040px, 100%); margin-top: 96px; text-align: left; }
+.reef h2 { margin-top: 10px; }
+.reef h2 em { font-style: normal; color: var(--accent); }
+.reef .sub { margin-left: 0; max-width: 680px; }
+.reef-stage { position: relative; height: 460px; margin-top: 28px; border-radius: 16px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 115%, rgba(200, 67, 43, .08), transparent 60%), var(--paper);
+  border: 1px solid var(--line); }
+.reef-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.reef-hud { position: absolute; top: 14px; left: 16px; right: 16px; display: flex; gap: 22px; pointer-events: none; }
+.reef-hud span { display: grid; gap: 0; }
+.reef-hud i { font-style: normal; font-size: 11px; }
+.reef-hud b { font: 400 22px/1.2 var(--sans); letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.reef-hud .pct { margin-left: auto; text-align: right; }
+.reef-hud .pct b { color: var(--accent); }
+.reef-caption { position: absolute; left: 16px; bottom: 10px; color: var(--ink); opacity: .7; }
+.reef-done { position: absolute; left: 0; right: 0; top: 18%; margin: 0; text-align: center; pointer-events: none;
+  opacity: 0; transform: translateY(6px); transition: opacity .6s, transform .6s; }
+.reef-done.on { opacity: 1; transform: none; }
+.reef-done b { font-weight: 400; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.035em; color: var(--ink);
+  background: rgba(250, 249, 246, .85); padding: 2px 14px; border-radius: 8px; }
+.reef-key { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.reef-key li { background: var(--card); border-radius: 4px; padding: 14px 16px; font-size: 14px; }
+.reef-key b { display: block; font-weight: 500; color: var(--ink); margin: 8px 0 2px; }
+.reef-key i { display: block; height: 14px; }
+.k-agent { background: radial-gradient(circle, var(--accent) 3px, rgba(200, 67, 43, .18) 3.5px, rgba(200, 67, 43, .18) 7px, transparent 7.5px) left center / 14px 14px no-repeat; }
+.k-cohort { background:
+  radial-gradient(circle, var(--accent) 1.6px, transparent 2px) 0 7px / 6px 6px no-repeat,
+  radial-gradient(circle, var(--accent) 1.6px, transparent 2px) 8px 0 / 6px 6px no-repeat,
+  radial-gradient(circle, var(--accent) 1.6px, transparent 2px) 14px 8px / 6px 6px no-repeat,
+  radial-gradient(circle, var(--accent) 1.6px, transparent 2px) 5px 9px / 6px 6px no-repeat; }
+.k-reef { background: linear-gradient(var(--accent), var(--accent)) 6px 4px / 2.5px 10px no-repeat,
+  linear-gradient(60deg, transparent 45%, var(--accent) 45%, var(--accent) 60%, transparent 60%) 0 0 / 8px 8px no-repeat,
+  linear-gradient(-60deg, transparent 45%, var(--accent) 45%, var(--accent) 60%, transparent 60%) 7px 0 / 8px 8px no-repeat; }
+@media (max-width: 680px) {
+  .reef { margin-top: 64px; }
+  .reef-stage { height: 380px; }
+  .reef-hud { gap: 14px; }
+  .reef-hud b { font-size: 18px; }
+  .reef-key { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .reef-done { transition: none; } }
