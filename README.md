@@ -81,7 +81,7 @@ with their email and a 6-digit code, then get:
 
 | View | What it shows | Uses Claude? |
 |---|---|---|
-| Chat | A simple chat with the agent: give it a goal, it picks playbooks, builds cohorts and writes **three versions of the email per cohort**. You pick the best one on each card, then download the plan (`.md`) and the recipient list with every email filled in per person (`.csv`) | Yes: 1 credit per message, 5 credits per email address |
+| Chat | A simple chat with the agent. **Results first:** one message with a goal gets the playbook choice, the cohorts and **three versions of the email for the top 3 cohorts**, each reply ends with three next steps to click. You pick the best version on each card, then download the plan (`.md`) and the recipient list with every email filled in per person (`.csv`) | Yes: 1 credit per message, 15 credits per email address |
 | Cohorts | One card per cohort with who's in it and why; move the similarity and size settings | No |
 | Example | The recorded four-turn session below, with its drafted emails | No |
 
@@ -93,7 +93,7 @@ Settings (environment variables):
 
 | Variable | Default | What it does |
 |---|---|---|
-| `DEMO_CREDITS` | 5 | messages per email address |
+| `DEMO_CREDITS` | 15 | messages per email address |
 | `DEMO_DAILY_BUDGET_USD` | 10 | live chat pauses for everyone once today's spend passes this |
 | `DEMO_FILE_TTL_HOURS` | 24 | when downloads and session files are deleted |
 | `DEMO_ALLOWED_ORIGINS` | none | sites allowed to call the API, e.g. the GitHub Pages address |
@@ -127,47 +127,51 @@ evals on both (`eval/results/*_haiku*.json`), with the judge fixed on Opus:
 
 | Role | Opus 5.5 | Haiku 5.5 | Default |
 |---|---|---|---|
-| Agent: choosing playbooks (9 briefs) | 9/9 first choice, 74% precision | **9/9, 74%: same** | **Haiku** |
+| Agent: choosing playbooks (9 briefs) | 9/9 first choice, 74% precision | **9/9, 74%: same** (80% on the 5,000-company CRM) | **Haiku** |
 | Writer: emails passing the judge | **8/9** | 6/9 (generic copy, a misread fact) | **Opus** |
 | Writer: angle follows send history | 9/9 | 6/9 | Opus |
 
 ### What a visitor costs
 
 Measured with `scripts/measure_cost.py`: a typical visitor states a goal, builds
-cohorts, and drafts 3 emails. List prices.
+cohorts, and drafts 3 emails. List prices. The default row is remeasured on the 5,000-company CRM; the other two rows are from the 2,000-company one.
 
 | Setup | Goal → plan | Build cohorts | Draft 3 emails | Session |
 |---|---:|---:|---:|---:|
 | Everything on Opus | $0.063 | $0.079 | $0.151 | $0.29 |
-| **Haiku agent + Opus writer (default)** | **$0.001** | **$0.002** | **$0.085** | **$0.09** |
+| **Haiku agent + Opus writer (default)** | **$0.001** | **$0.002** | **$0.109** | **$0.11** |
 | Everything on Haiku | $0.001 | $0.002 | $0.004 | $0.008 |
 
 With the default, chatting costs a fraction of a cent per message; each drafted email
-costs about $0.03. A visitor's 5 credits typically cost $0.05 to $0.30 in total.
-The web demo writes three versions per cohort in one call, which costs more per cohort
-than one version (not yet measured; expect roughly two to three times the writer cost).
+costs about $0.03. In the web demo (results first, three versions per cohort), a
+message that builds cohorts and drafts 3 cohorts cost **$0.18** in testing, and so did
+a follow-up that drafted 3 more. So a visitor costs about $0.20 for a first look and at
+most around $2.50 if they use all 15 credits on drafting; the daily budget caps the total.
 
 ## How we know the agent is good
 
 Most AI email demos stop at "look, it wrote an email." This one is scored.
 
-The demo company, **Acme Analytics**, is a fictional B2B SaaS with 2,000 customer
-accounts and about 7,500 contacts. Its CRM is generated with **known patterns hidden
-inside**: 40 accounts whose champion just left, 120 accounts about to outgrow their
-seats, 80 renewals quietly cooling, and so on. The agent never sees the answer key.
+The demo company, **Acme Analytics**, is a fictional B2B SaaS with 5,000 customer
+accounts and about 18,800 contacts, with six months of product usage, support tickets,
+NPS comments and CSM call notes. Its CRM is generated with **known patterns hidden
+inside**: 100 accounts whose champion just left, 300 accounts about to outgrow their
+seats, 200 renewals quietly cooling, and so on. Each pattern also shows up in the
+softer signals, the way it would in a real CRM: a cooling renewal has falling usage,
+tickets about slow reports, and a CSM note about frustration. The agent never sees the answer key.
 We measure how much of it the agent finds, and how much revenue those accounts represent.
 
 | Playbook | Accounts that qualify | Contacts to email | ARR at stake |
 |---|---:|---:|---:|
-| Expansion-ready | 131 | 274 | $3.5M |
-| Cross-department spread | 61 | 61 | $4.0M |
-| Advocacy ask | 101 | 101 | $2.7M |
-| Silent champion | 60 | 60 | $1.5M |
-| Onboarding stall | 70 | 206 | $1.2M |
-| Win back lost expansion | 50 | 99 | $1.2M |
-| Champion left | 40 | 40 | $0.8M |
-| Renewal at risk | 80 | 198 | $0.7M |
-| Plan-tier upgrade | 80 | 184 | $0.7M |
+| Expansion-ready | 319 | 679 | $8.3M |
+| Cross-department spread | 153 | 153 | $9.3M |
+| Advocacy ask | 237 | 237 | $8.2M |
+| Onboarding stall | 175 | 515 | $4.3M |
+| Silent champion | 150 | 150 | $4.2M |
+| Win back lost expansion | 125 | 221 | $3.1M |
+| Champion left | 100 | 100 | $2.9M |
+| Renewal at risk | 201 | 469 | $2.1M |
+| Plan-tier upgrade | 200 | 451 | $1.5M |
 
 ## How the agent works
 
@@ -216,22 +220,22 @@ results are in `eval/results/`.
 
 The thesis of micro-campaigns: **a 10-person campaign is too small to learn from,
 so learn from traits shared across hundreds of campaigns.** Twelve simulated months
-of sends to 148 cohorts (1,034 people). Replies come from a hidden reply model
+of sends to about 420 cohorts (2,758 people). Replies come from a hidden reply model
 that the learners never see. Each result is the average of 30 runs.
 
-![Extra replies versus no learning, by month: learning per trait reaches +34 by month 12, learning per campaign +3, the ceiling +62](docs/learning_curve.png)
+![Extra replies versus no learning, by month: learning per trait reaches +79 by month 12, learning per campaign +19, the ceiling +165](docs/learning_curve.png)
 
 | Strategy | Replies in 12 months | Share of the possible gain |
 |---|---:|---:|
-| Random angle (no learning, how most teams work) | 346 | — |
-| Learn per campaign (each cohort's own history) | 349 | 5% |
-| **Learn per trait across cohorts (this agent)** | **380** | **55%** |
-| Perfect knowledge of the reply model (ceiling) | 408 | 100% |
+| Random angle (no learning, how most teams work) | 1,030 | — |
+| Learn per campaign (each cohort's own history) | 1,050 | 12% |
+| **Learn per trait across cohorts (this agent)** | **1,110** | **48%** |
+| Perfect knowledge of the reply model (ceiling) | 1,196 | 100% |
 
-- **Learning per campaign is no better than random.** Ten people is noise. Learning across traits closes more than half the gap to perfect.
-- **Tight cohorts trade reach for relevance.** At 95% similarity the reply rate is 3.5%, against 3.0% at 75%, but there are 3× fewer total replies. That's why people who don't fit a tight cohort go to a 1:1 list instead of a worse email.
-- **It recovered 4 of the 7 hidden preferences** (e.g. Finance × ROI framing, 1.8× learned vs 2.5× true). Of the 3 it missed, one can't be learned from this data: the only playbook that offers "feedback ask" only emails champions, never individual contributors. The other two were too thin to learn, e.g. IT × capacity warning got 1 reply in 75 sends.
-- The learner's one tuning setting was fixed before the sweep. The sweep confirms it is the best value tested (30 → 17%, 100 → 43%, **200 → 55%**, 400 → 46%).
+- **Learning per campaign barely beats random.** Ten people is noise. Learning across traits closes about half the gap to perfect, four times what per-campaign learning gets.
+- **Tight cohorts trade reach for relevance.** At 95% similarity the reply rate is 3.9%, against 3.3% at 75%, but there are 1.6× fewer total replies. That's why people who don't fit a tight cohort go to a 1:1 list instead of a worse email.
+- **It recovered 4 of the 7 hidden preferences** (e.g. Finance × ROI framing, 1.5× learned vs 2.5× true; IT × capacity warning, 1.6× vs 2.0×). Of the 3 it missed, one can't be learned from this data: the only playbook that offers "feedback ask" only emails champions, never individual contributors. The other two stayed too thin, e.g. Sales × ROI framing got 10 replies in 322 sends.
+- The learner's one tuning setting (200 pseudo-sends) was fixed before the sweep, on the smaller CRM. On this data the sweep is flat (30 → 51%, 100 → 50%, **200 → 48%**, 400 → 47%), so the setting doesn't drive the result.
 
 ### 2. Does it pick the right playbook for a goal? (`eval_playbook_choice.py`)
 
@@ -241,9 +245,9 @@ Nine business briefs ("protect next quarter's renewals", "we need G2 reviews",
 | Check | Result |
 |---|---|
 | First choice is acceptable | **9 / 9** |
-| Share of all recommendations that are acceptable | 74% |
+| Share of all recommendations that are acceptable | 80% (74% on the smaller CRM) |
 
-The 26% are second or third picks outside the strict answer list. Some are
+Run with the default Haiku agent on the 5,000-company CRM. The other 20% are second or third picks outside the strict answer list. Some are
 reasonable (cross-department for an expansion goal), some are weak (see
 *Known issues*). The answer lists were fixed before running.
 
@@ -254,11 +258,11 @@ groundedness, guardrails, clear ask and tone. A draft passes only if every score
 is 4 or higher. To prove the judge catches problems, two deliberately bad emails
 must fail: generic copy with invented stats, and a good email sent to the wrong cohort.
 
-| Check | v1 | v2 |
-|---|---:|---:|
-| Agent drafts passing | 7 / 9 | **8 / 9** |
-| Bad emails caught by the judge | 2 / 2 | 2 / 2 |
-| Angle matches the send history's top pick | 9 / 9 | 9 / 9 |
+| Check | v1 | v2 | v3: richer CRM |
+|---|---:|---:|---:|
+| Agent drafts passing | 7 / 9 | **8 / 9** | **8 / 9** |
+| Bad emails caught by the judge | 2 / 2 | 2 / 2 | 2 / 2 |
+| Angle matches the send history's top pick | 9 / 9 | 9 / 9 | 6 / 9 |
 
 The v1 failures were real: a fact about 10 people presented as an industry
 trend, and an invented claim about buyer behaviour. Two general rules were added
@@ -267,18 +271,25 @@ generic. The cause was the playbook, not the writer: its goal said "referral"
 and it gave no reason why these people were asked. The playbook is now fixed
 (see *Known issues*).
 
+v3 is the 5,000-company CRM with usage trends, ticket text, NPS comments and CSM
+notes in the fact sheet. Advocacy now passes. The one failure is a win-back email the
+judge called mail-merged (it lists seat numbers instead of telling a story). With more
+facts, the writer overrides the send history more often (6 / 9 instead of 9 / 9), and
+says why: e.g. history favours value recap for one renewal cohort, but every account
+in it has open tickets, so it leads with the problem instead.
+
 ### 4. Does it read the CRM correctly? (`evaluate.py`)
 
 | Check | Result |
 |---|---|
 | Department from messy job titles | 100% |
-| Seniority from messy job titles | 93.4% (misses are genuinely ambiguous: Controller, President) |
-| Qualifying accounts found | 98–100% per playbook |
+| Seniority from messy job titles | 93.5% (misses are genuinely ambiguous: Controller, President) |
+| Qualifying accounts found | 100% per playbook |
 | Right people to email at those accounts | 95–100% per playbook |
 
 ## Example session
 
-`runs/20261204-141626/` is a complete four-turn conversation: the goal, the
+`runs/20261204-141626/` (recorded on the earlier 2,000-company CRM, in the guided CLI flow) is a complete four-turn conversation: the goal, the
 plan, the cohorts, three drafted emails and the saved plan.
 In it, the agent:
 - chose Champion left before Renewal at risk, so that newly inherited contacts get the right email;
@@ -356,10 +367,13 @@ records built to look like a pattern without matching it.
 
 | File | Rows | Key fields |
 |---|---:|---|
-| `companies.csv` | 2,000 | industry, employees, plan tier, seats purchased/active, MRR, renewal date, last login, features adopted, usage % of plan limit, health score, NPS, CSM |
-| `contacts.csv` | 7,545 | job title, champion / billing flags, status (active / bounced / left), last email open / click / reply |
-| `deals.csv` | 7,276 | new business, renewals, expansions (won / lost + reason / open) |
-| `tickets.csv` | 1,808 | category, priority, created date, status |
+| `companies.csv` | 5,000 | industry, employees, plan tier, seats purchased/active, MRR, renewal date, last login, features adopted, usage % of plan limit, health score, NPS, CSM |
+| `contacts.csv` | 18,809 | job title, champion / billing flags, status (active / bounced / left), last email open / click / reply |
+| `deals.csv` | 18,251 | new business, renewals, expansions (won / lost + reason / open) |
+| `tickets.csv` | 4,538 | category, priority, subject and description text, created date, status |
+| `usage_monthly.csv` | 115,951 | events and active users per account, feature (dashboards, reports, alerts, data sources, API, sharing) and month, June–November |
+| `nps_responses.csv` | 5,899 | score and free-text comment per contact (3,812 with comments) |
+| `notes.csv` | 4,169 | CSM call and meeting notes per account |
 
 The answer key (`data/ground_truth/`) holds each contact's true role and seniority,
 the accounts and contacts that qualify for each playbook, and a hidden reply model.

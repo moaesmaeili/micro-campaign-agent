@@ -13,6 +13,7 @@ import contextvars
 import re
 from concurrent.futures import ThreadPoolExecutor
 
+import numpy as np
 import pandas as pd
 
 from . import llm
@@ -38,6 +39,12 @@ MERGE_FIELDS = {
     "industry": "industry",
     "csm_owner": "csm_owner",
     "account_manager": "account_manager",
+    # From product usage (last 3 months vs the 3 before)
+    "usage_change": "usage_change",            # e.g. "down 42%", "up 18%", "about the same"
+    "top_feature": "top_feature",
+    "declining_feature": "declining_feature",
+    "declining_feature_drop": "declining_feature_drop",   # e.g. "48%"
+    "growing_feature": "growing_feature",
 }
 TAG_RE = re.compile(r"\{\{\s*([a-z_]+)\s*\}\}")
 NUM_RE = re.compile(r"\d+(?:[.,]\d+)?")
@@ -60,8 +67,15 @@ Rules:
 - Personal details go in merge tags exactly as listed, e.g. {{first_name}}.
   Write around numeric tags so the sentence works for any value, including 1
   ("open tickets: {{open_tickets}}" rather than "your {{open_tickets}} tickets").
+- No numbers that aren't in the fact sheet, including meeting lengths and dates:
+  write "a short call", not "a 20-minute call".
 - Plain text. Under 120 words in the body. One clear ask. No exclamation marks,
   no "I hope this email finds you well", no "just checking in".
+- The best emails point at something real about these customers: a usage change,
+  a ticket topic, feedback they gave, what they told their CSM. Use those facts when
+  they fit the angle. Refer to feedback and call notes in general terms ("a few of
+  you have told us..."), never attribute one person's words to the whole cohort,
+  and never mention internal notes, health scores or NPS scores.
 - Follow every playbook guardrail.
 - Sign off with the sender merge tag given in the fact sheet."""
 
@@ -90,6 +104,17 @@ def _prepare(members: pd.DataFrame) -> pd.DataFrame:
     m = members.copy()
     m["seat_utilization_pct"] = (m["seat_utilization"] * 100).round().astype(int)
     m["usage_pct_of_limit"] = m["usage_pct_of_limit"].round().astype("Int64")
+    if "usage_trend_pct" in m:
+        t = m["usage_trend_pct"]
+        m["usage_change"] = np.select([t.isna(), t <= -5, t >= 5],
+                                      [None, "down " + t.abs().astype("Int64").astype(str) + "%",
+                                       "up " + t.astype("Int64").astype(str) + "%"], "about the same")
+        m["usage_change"] = m["usage_change"].where(t.notna())
+        m["declining_feature_drop"] = (m["declining_feature_pct"].astype("Int64").astype(str) + "%").where(
+            m["declining_feature_pct"].notna())
+    for col in ("top_feature", "declining_feature", "growing_feature", "usage_change", "declining_feature_drop"):
+        if col not in m:
+            m[col] = None
     return m
 
 
@@ -172,6 +197,35 @@ def fact_sheet(cohort: Cohort, book: Playbook, crm=None) -> tuple[str, dict[str,
         add("Their previous main point of contact at the company is no longer reachable.")
     if book.id == "advocacy":
         add("All gave Acme a 9 or 10 in their last NPS response.")
+    if "usage_trend_pct" in m and m["usage_trend_pct"].notna().any():
+        t = m.drop_duplicates("associatedcompanyid")
+        tr = t["usage_trend_pct"].dropna().astype(int)
+        add(f"Product usage (all events, last 3 months vs the 3 before) changed between {tr.min():+d}% and "
+            f"{tr.max():+d}% across these companies; {(t['usage_trend'] == 'declining').sum()} of {len(t)} declining, "
+            f"{(t['usage_trend'] == 'growing').sum()} growing.")
+        add(f"Most used feature: {t['top_feature'].mode().iat[0]} "
+            f"({(t['top_feature'] == t['top_feature'].mode().iat[0]).sum()} of {len(t)} companies).")
+        if t["declining_feature"].notna().any():
+            f = t["declining_feature"].mode().iat[0]
+            d = t.loc[t["declining_feature"] == f, "declining_feature_pct"].astype(int)
+            add(f"Feature that fell the most: {f} at {(t['declining_feature'] == f).sum()} companies "
+                f"(drops of {d.min()}-{d.max()}%).")
+        if t["growing_feature"].notna().any():
+            f = t["growing_feature"].mode().iat[0]
+            add(f"Feature that grew the most: {f} at {(t['growing_feature'] == f).sum()} companies.")
+    if "recent_ticket_subjects" in m and m["recent_ticket_subjects"].notna().any():
+        subjects = m.drop_duplicates("associatedcompanyid")["recent_ticket_subjects"].dropna().str.split("; ").explode()
+        add("Recent support ticket subjects: " + "; ".join(f'"{k}" ({v})' for k, v in subjects.value_counts().head(3).items()) + ".")
+    if "nps_comment" in m and m["nps_comment"].notna().any():
+        c = m["nps_comment"].dropna().value_counts().head(3)
+        add("Feedback people in this cohort gave in surveys (each from one person, paraphrase in general terms): "
+            + " | ".join(f'"{k}"' + (f" ({v} people)" if v > 1 else "") for k, v in c.items()))
+    if "last_csm_note" in m and m["last_csm_note"].notna().any():
+        n = m.drop_duplicates("associatedcompanyid")
+        n = n[n["last_csm_note_days_ago"] <= 120]["last_csm_note"].dropna().value_counts().head(3)
+        if len(n):
+            add("What these customers told their CSM on recent calls (internal notes; reference in general terms, "
+                "never mention notes): " + " | ".join(f'"{k}" ({v} companies)' for k, v in n.items()))
     if crm is not None and (peer := peer_benchmark(cohort, crm)):
         add(peer)
 

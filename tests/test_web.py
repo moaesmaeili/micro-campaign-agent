@@ -146,3 +146,10 @@ def test_brevo_sends_the_code(web, monkeypatch):
     web.real_send_code("lead@example.com", "123456")
     assert sent["url"].endswith("/v3/smtp/email") and sent["key"] == "test-key"
     assert "123456" in sent["body"] and "lead@example.com" in sent["body"]
+
+
+def test_next_steps_become_buttons(web):
+    body, items = web.split_suggestions("**62 cohorts built.**\n\nDetails.\n\n→ Draft the next 3 cohorts\n"
+                                        "→ **Build Expansion ready next**\n-> Make the emails shorter.")
+    assert body == "**62 cohorts built.**\n\nDetails."
+    assert items == ["Draft the next 3 cohorts", "Build Expansion ready next", "Make the emails shorter"]

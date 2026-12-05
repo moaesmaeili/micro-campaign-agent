@@ -12,9 +12,20 @@ from microcohort.playbooks import qualify
 
 
 def test_crm_loads(session):
-    assert len(session.crm.accounts) == 2000
-    assert len(session.people) > 7000
-    assert {"arr", "days_to_renewal", "seat_utilization"} <= set(session.crm.accounts.columns)
+    assert len(session.crm.accounts) == 5000
+    assert len(session.people) > 18000
+    assert {"arr", "days_to_renewal", "seat_utilization", "usage_trend_pct", "top_feature",
+            "last_csm_note", "recent_ticket_subjects"} <= set(session.crm.accounts.columns)
+    assert session.people["nps_comment"].notna().sum() > 3000
+
+
+def test_planted_situations_show_in_usage(session):
+    """Inactive renewals should mostly be declining; expansion-ready accounts mostly growing."""
+    a = session.crm.accounts
+    inactive_renewal = a[(a["renewal_window"] == "60-90d") & (a["days_since_login"] >= 21)]
+    assert (inactive_renewal["usage_trend"] == "declining").mean() > 0.7
+    expansion = a[(a["seat_utilization"] >= 0.9) & (a["health_score"] >= 75)]
+    assert (expansion["usage_trend"] == "growing").mean() > 0.5
 
 
 def test_titles_are_classified_from_cache(session):

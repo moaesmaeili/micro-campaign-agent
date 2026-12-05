@@ -44,7 +44,7 @@ const waking = (promise) => {
 
 // ------------------------------------------------------------------ auth
 let me = null, overview = null, pendingEmail = "";
-const DEFAULT_HINT = "5 free credits · synthetic data · nothing is ever sent";
+const DEFAULT_HINT = "15 free credits · synthetic data · nothing is ever sent";
 const getOverview = async () => (overview ||= await api("/api/overview"));
 
 async function boot() {
@@ -223,6 +223,10 @@ msg.addEventListener("input", () => { msg.style.height = "auto"; msg.style.heigh
 msg.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
 $("#composer").addEventListener("submit", (e) => { e.preventDefault(); send(); });
 document.querySelectorAll("#suggest button").forEach((b) => b.addEventListener("click", () => { msg.value = b.textContent; send(); }));
+thread.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-say]");
+  if (b && !busy) { msg.value = b.dataset.say; send(); }
+});
 
 function add(html) {
   const w = $("#working");
@@ -284,6 +288,9 @@ function handle(ev) {
     const i = ev.text.indexOf("(");
     let input = {}; try { input = JSON.parse(ev.text.slice(i + 1, -1)); } catch {}
     add(step(ev.text.slice(0, i), input));
+  } else if (ev.type === "suggest") {
+    document.querySelectorAll(".next").forEach((n) => n.remove());  // only the latest suggestions stay
+    add(`<div class="next">${ev.items.map((t) => `<button data-say="${esc(t)}">${esc(t)}</button>`).join("")}</div>`);
   } else if (ev.type === "error") add(`<p class="error">${esc(ev.text)}</p>`);
   else if (ev.type === "done") {
     const fresh = [];
@@ -295,7 +302,12 @@ function handle(ev) {
         cardEl("chat", d.cohort_id)?.remove(); viewing.delete("chat:" + d.cohort_id); fresh.push(d);
       }
     }
-    if (fresh.length) { exportLinks = null; add(`<div class="drafts">${fresh.map((d) => draftCard(d, "chat")).join("")}</div>`); }
+    if (fresh.length) {
+      exportLinks = null;
+      const next = [...thread.querySelectorAll(".next")].pop();
+      const html = `<div class="drafts">${fresh.map((d) => draftCard(d, "chat")).join("")}</div>`;
+      next ? next.insertAdjacentHTML("beforebegin", html) : add(html);  // cards above the next-step buttons
+    }
     updateExport();
   }
 }

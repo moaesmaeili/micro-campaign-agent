@@ -186,3 +186,9 @@ dialog#outro h2 { font-size: 32px; margin: 8px 0 12px; }
 dialog#outro p { margin: 0 0 10px; }
 dialog#outro .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px; }
 dialog#outro .link { font-size: 13px; color: var(--muted); }
+.next { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 22px; }
+.next button { border: 1px solid rgba(200, 67, 43, .35); background: var(--paper); color: var(--ink); border-radius: 999px;
+  padding: 7px 14px; font-size: 14px; cursor: pointer; text-align: left; }
+.next button::before { content: "→ "; color: var(--accent); }
+.next button:hover { border-color: var(--accent); }
+.realdata { font: 12px/1.5 var(--mono); color: var(--muted); text-align: center; margin: 10px 0 0; }

@@ -39,6 +39,22 @@
   "role_family": "Finance",
   "seniority": "IC"
  },
+ "Accountant (EMEA)": {
+  "role_family": "Finance",
+  "seniority": "IC"
+ },
+ "Accountant - North America": {
+  "role_family": "Finance",
+  "seniority": "IC"
+ },
+ "Accountant | Remote": {
+  "role_family": "Finance",
+  "seniority": "IC"
+ },
+ "Accountant, APAC": {
+  "role_family": "Finance",
+  "seniority": "IC"
+ },
  "Accounting Manager": {
   "role_family": "Finance",
   "seniority": "Manager"
@@ -67,7 +83,31 @@
   "role_family": "IT",
   "seniority": "IC"
  },
+ "Analytics Engineer - North America": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
+ "Analytics Engineer | Remote": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
+ "Analytics Engineer, APAC": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
  "Associate Product Manager": {
+  "role_family": "Product",
+  "seniority": "IC"
+ },
+ "Associate Product Manager (EMEA)": {
+  "role_family": "Product",
+  "seniority": "IC"
+ },
+ "Associate Product Manager - North America": {
+  "role_family": "Product",
+  "seniority": "IC"
+ },
+ "Associate Product Manager | Remote": {
   "role_family": "Product",
   "seniority": "IC"
  },
@@ -79,11 +119,27 @@
   "role_family": "Operations",
   "seniority": "IC"
  },
+ "Business Operations Analyst (EMEA)": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
  "Business Operations Analyst - North America": {
   "role_family": "Operations",
   "seniority": "IC"
  },
+ "Business Operations Analyst | Remote": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
+ "Business Operations Analyst, APAC": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
  "CEO": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "CEO (EMEA)": {
   "role_family": "Executive",
   "seniority": "C-level"
  },
@@ -103,7 +159,15 @@
   "role_family": "Finance",
   "seniority": "C-level"
  },
+ "CFO (EMEA)": {
+  "role_family": "Finance",
+  "seniority": "C-level"
+ },
  "CFO - North America": {
+  "role_family": "Finance",
+  "seniority": "C-level"
+ },
+ "CFO | Remote": {
   "role_family": "Finance",
   "seniority": "C-level"
  },
@@ -115,7 +179,19 @@
   "role_family": "IT",
   "seniority": "C-level"
  },
+ "CIO, APAC": {
+  "role_family": "IT",
+  "seniority": "C-level"
+ },
  "CMO": {
+  "role_family": "Marketing",
+  "seniority": "C-level"
+ },
+ "CMO - North America": {
+  "role_family": "Marketing",
+  "seniority": "C-level"
+ },
+ "CMO | Remote": {
   "role_family": "Marketing",
   "seniority": "C-level"
  },
@@ -123,7 +199,23 @@
   "role_family": "Operations",
   "seniority": "C-level"
  },
+ "COO, APAC": {
+  "role_family": "Operations",
+  "seniority": "C-level"
+ },
  "CPO": {
+  "role_family": "Product",
+  "seniority": "C-level"
+ },
+ "CPO - North America": {
+  "role_family": "Product",
+  "seniority": "C-level"
+ },
+ "CPO | Remote": {
+  "role_family": "Product",
+  "seniority": "C-level"
+ },
+ "CPO, APAC": {
   "role_family": "Product",
   "seniority": "C-level"
  },
@@ -135,7 +227,31 @@
   "role_family": "Sales",
   "seniority": "C-level"
  },
+ "CRO - North America": {
+  "role_family": "Sales",
+  "seniority": "C-level"
+ },
+ "CRO | Remote": {
+  "role_family": "Sales",
+  "seniority": "C-level"
+ },
+ "CRO, APAC": {
+  "role_family": "Sales",
+  "seniority": "C-level"
+ },
  "CS Team Lead": {
+  "role_family": "Customer Success",
+  "seniority": "Manager"
+ },
+ "CS Team Lead (EMEA)": {
+  "role_family": "Customer Success",
+  "seniority": "Manager"
+ },
+ "CS Team Lead - North America": {
+  "role_family": "Customer Success",
+  "seniority": "Manager"
+ },
+ "CS Team Lead | Remote": {
   "role_family": "Customer Success",
   "seniority": "Manager"
  },
@@ -147,7 +263,23 @@
   "role_family": "IT",
   "seniority": "C-level"
  },
+ "CTO - North America": {
+  "role_family": "IT",
+  "seniority": "C-level"
+ },
+ "CTO | Remote": {
+  "role_family": "IT",
+  "seniority": "C-level"
+ },
+ "CTO, APAC": {
+  "role_family": "IT",
+  "seniority": "C-level"
+ },
  "Chief Customer Officer": {
+  "role_family": "Customer Success",
+  "seniority": "C-level"
+ },
+ "Chief Customer Officer (EMEA)": {
   "role_family": "Customer Success",
   "seniority": "C-level"
  },
@@ -159,7 +291,15 @@
   "role_family": "IT",
   "seniority": "C-level"
  },
+ "Chief Data Officer | Remote": {
+  "role_family": "IT",
+  "seniority": "C-level"
+ },
  "Chief Financial Officer": {
+  "role_family": "Finance",
+  "seniority": "C-level"
+ },
+ "Chief Financial Officer (EMEA)": {
   "role_family": "Finance",
   "seniority": "C-level"
  },
@@ -187,7 +327,15 @@
   "role_family": "Marketing",
   "seniority": "C-level"
  },
+ "Chief Marketing Officer, APAC": {
+  "role_family": "Marketing",
+  "seniority": "C-level"
+ },
  "Chief Operating Officer": {
+  "role_family": "Operations",
+  "seniority": "C-level"
+ },
+ "Chief Operating Officer - North America": {
   "role_family": "Operations",
   "seniority": "C-level"
  },
@@ -196,6 +344,10 @@
   "seniority": "C-level"
  },
  "Chief Product Officer | Remote": {
+  "role_family": "Product",
+  "seniority": "C-level"
+ },
+ "Chief Product Officer, APAC": {
   "role_family": "Product",
   "seniority": "C-level"
  },
@@ -215,6 +367,10 @@
   "role_family": "Executive",
   "seniority": "C-level"
  },
+ "Co-Founder - North America": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
  "Co-Founder | Remote": {
   "role_family": "Executive",
   "seniority": "C-level"
@@ -224,6 +380,18 @@
   "seniority": "C-level"
  },
  "Content Marketing Specialist": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Content Marketing Specialist (EMEA)": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Content Marketing Specialist - North America": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Content Marketing Specialist | Remote": {
   "role_family": "Marketing",
   "seniority": "IC"
  },
@@ -255,11 +423,19 @@
   "role_family": "Customer Success",
   "seniority": "IC"
  },
+ "Customer Success Associate (EMEA)": {
+  "role_family": "Customer Success",
+  "seniority": "IC"
+ },
  "Customer Success Associate - North America": {
   "role_family": "Customer Success",
   "seniority": "IC"
  },
  "Customer Success Associate | Remote": {
+  "role_family": "Customer Success",
+  "seniority": "IC"
+ },
+ "Customer Success Associate, APAC": {
   "role_family": "Customer Success",
   "seniority": "IC"
  },
@@ -283,6 +459,14 @@
   "role_family": "Customer Success",
   "seniority": "Manager"
  },
+ "Customer Success Team Manager (EMEA)": {
+  "role_family": "Customer Success",
+  "seniority": "Manager"
+ },
+ "Customer Success Team Manager - North America": {
+  "role_family": "Customer Success",
+  "seniority": "Manager"
+ },
  "Customer Success Team Manager | Remote": {
   "role_family": "Customer Success",
   "seniority": "Manager"
@@ -292,6 +476,14 @@
   "seniority": "Manager"
  },
  "Data Engineer": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
+ "Data Engineer (EMEA)": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
+ "Data Engineer - North America": {
   "role_family": "IT",
   "seniority": "IC"
  },
@@ -315,6 +507,10 @@
   "role_family": "IT",
   "seniority": "Manager"
  },
+ "Data Team Lead | Remote": {
+  "role_family": "IT",
+  "seniority": "Manager"
+ },
  "Data Team Lead, APAC": {
   "role_family": "IT",
   "seniority": "Manager"
@@ -328,6 +524,10 @@
   "seniority": "Manager"
  },
  "Demand Gen Manager - North America": {
+  "role_family": "Marketing",
+  "seniority": "Manager"
+ },
+ "Demand Gen Manager | Remote": {
   "role_family": "Marketing",
   "seniority": "Manager"
  },
@@ -383,6 +583,10 @@
   "role_family": "IT",
   "seniority": "Director"
  },
+ "Director of IT - North America": {
+  "role_family": "IT",
+  "seniority": "Director"
+ },
  "Director of IT | Remote": {
   "role_family": "IT",
   "seniority": "Director"
@@ -391,7 +595,15 @@
   "role_family": "Marketing",
   "seniority": "Director"
  },
+ "Director of Marketing (EMEA)": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
  "Director of Marketing - North America": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "Director of Marketing, APAC": {
   "role_family": "Marketing",
   "seniority": "Director"
  },
@@ -400,6 +612,14 @@
   "seniority": "Director"
  },
  "Director of Operations (EMEA)": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
+ "Director of Operations - North America": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
+ "Director of Operations | Remote": {
   "role_family": "Operations",
   "seniority": "Director"
  },
@@ -419,6 +639,10 @@
   "role_family": "Product",
   "seniority": "Director"
  },
+ "Director of Product | Remote": {
+  "role_family": "Product",
+  "seniority": "Director"
+ },
  "Director of Product, APAC": {
   "role_family": "Product",
   "seniority": "Director"
@@ -427,7 +651,15 @@
   "role_family": "Sales",
   "seniority": "Director"
  },
+ "Director of Sales (EMEA)": {
+  "role_family": "Sales",
+  "seniority": "Director"
+ },
  "Director of Sales - North America": {
+  "role_family": "Sales",
+  "seniority": "Director"
+ },
+ "Director of Sales | Remote": {
   "role_family": "Sales",
   "seniority": "Director"
  },
@@ -451,6 +683,10 @@
   "role_family": "IT",
   "seniority": "Director"
  },
+ "Director, Data & Analytics, APAC": {
+  "role_family": "IT",
+  "seniority": "Director"
+ },
  "Director, Operations": {
   "role_family": "Operations",
   "seniority": "Director"
@@ -459,7 +695,15 @@
   "role_family": "Operations",
   "seniority": "Director"
  },
+ "Director, Operations - North America": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
  "Director, Operations | Remote": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
+ "Director, Operations, APAC": {
   "role_family": "Operations",
   "seniority": "Director"
  },
@@ -479,11 +723,35 @@
   "role_family": "IT",
   "seniority": "Manager"
  },
+ "Engineering Manager, APAC": {
+  "role_family": "IT",
+  "seniority": "Manager"
+ },
  "FP&A Analyst": {
   "role_family": "Finance",
   "seniority": "IC"
  },
+ "FP&A Analyst (EMEA)": {
+  "role_family": "Finance",
+  "seniority": "IC"
+ },
+ "FP&A Analyst - North America": {
+  "role_family": "Finance",
+  "seniority": "IC"
+ },
+ "FP&A Analyst | Remote": {
+  "role_family": "Finance",
+  "seniority": "IC"
+ },
+ "FP&A Analyst, APAC": {
+  "role_family": "Finance",
+  "seniority": "IC"
+ },
  "Finance Director": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "Finance Director (EMEA)": {
   "role_family": "Finance",
   "seniority": "Director"
  },
@@ -511,6 +779,10 @@
   "role_family": "Finance",
   "seniority": "Manager"
  },
+ "Finance Manager | Remote": {
+  "role_family": "Finance",
+  "seniority": "Manager"
+ },
  "Finance Manager, APAC": {
   "role_family": "Finance",
   "seniority": "Manager"
@@ -519,11 +791,35 @@
   "role_family": "Finance",
   "seniority": "IC"
  },
+ "Financial Analyst (EMEA)": {
+  "role_family": "Finance",
+  "seniority": "IC"
+ },
+ "Financial Analyst - North America": {
+  "role_family": "Finance",
+  "seniority": "IC"
+ },
+ "Financial Analyst | Remote": {
+  "role_family": "Finance",
+  "seniority": "IC"
+ },
  "Founder & CEO": {
   "role_family": "Executive",
   "seniority": "C-level"
  },
+ "Founder & CEO (EMEA)": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "Founder & CEO - North America": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
  "Founder & CEO | Remote": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "Founder & CEO, APAC": {
   "role_family": "Executive",
   "seniority": "C-level"
  },
@@ -532,6 +828,10 @@
   "seniority": "VP"
  },
  "General Manager (EMEA)": {
+  "role_family": "Executive",
+  "seniority": "VP"
+ },
+ "General Manager - North America": {
   "role_family": "Executive",
   "seniority": "VP"
  },
@@ -551,11 +851,35 @@
   "role_family": "Product",
   "seniority": "Manager"
  },
+ "Group Product Manager - North America": {
+  "role_family": "Product",
+  "seniority": "Manager"
+ },
+ "Group Product Manager | Remote": {
+  "role_family": "Product",
+  "seniority": "Manager"
+ },
  "Group Product Manager, APAC": {
   "role_family": "Product",
   "seniority": "Manager"
  },
  "Growth Marketer": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Growth Marketer (EMEA)": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Growth Marketer - North America": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Growth Marketer | Remote": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
+ "Growth Marketer, APAC": {
   "role_family": "Marketing",
   "seniority": "IC"
  },
@@ -587,11 +911,27 @@
   "role_family": "IT",
   "seniority": "Director"
  },
+ "Head of Data - North America": {
+  "role_family": "IT",
+  "seniority": "Director"
+ },
  "Head of Data | Remote": {
   "role_family": "IT",
   "seniority": "Director"
  },
+ "Head of Data, APAC": {
+  "role_family": "IT",
+  "seniority": "Director"
+ },
  "Head of Finance": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "Head of Finance (EMEA)": {
+  "role_family": "Finance",
+  "seniority": "Director"
+ },
+ "Head of Finance - North America": {
   "role_family": "Finance",
   "seniority": "Director"
  },
@@ -608,6 +948,18 @@
   "seniority": "Director"
  },
  "Head of Growth (EMEA)": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "Head of Growth - North America": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "Head of Growth | Remote": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "Head of Growth, APAC": {
   "role_family": "Marketing",
   "seniority": "Director"
  },
@@ -635,7 +987,19 @@
   "role_family": "Operations",
   "seniority": "Director"
  },
+ "Head of Operations (EMEA)": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
+ "Head of Operations - North America": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
  "Head of Operations | Remote": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
+ "Head of Operations, APAC": {
   "role_family": "Operations",
   "seniority": "Director"
  },
@@ -660,6 +1024,14 @@
   "seniority": "Director"
  },
  "Head of Sales": {
+  "role_family": "Sales",
+  "seniority": "Director"
+ },
+ "Head of Sales (EMEA)": {
+  "role_family": "Sales",
+  "seniority": "Director"
+ },
+ "Head of Sales - North America": {
   "role_family": "Sales",
   "seniority": "Director"
  },
@@ -719,6 +1091,10 @@
   "role_family": "IT",
   "seniority": "IC"
  },
+ "IT Specialist - North America": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
  "IT Specialist | Remote": {
   "role_family": "IT",
   "seniority": "IC"
@@ -751,6 +1127,10 @@
   "role_family": "Operations",
   "seniority": "Manager"
  },
+ "Manager, Business Operations (EMEA)": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
  "Manager, Business Operations - North America": {
   "role_family": "Operations",
   "seniority": "Manager"
@@ -759,7 +1139,15 @@
   "role_family": "Operations",
   "seniority": "Manager"
  },
+ "Manager, Business Operations, APAC": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
  "Managing Director": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
+ "Managing Director (EMEA)": {
   "role_family": "Executive",
   "seniority": "C-level"
  },
@@ -791,6 +1179,10 @@
   "role_family": "Marketing",
   "seniority": "IC"
  },
+ "Marketing Coordinator, APAC": {
+  "role_family": "Marketing",
+  "seniority": "IC"
+ },
  "Marketing Director": {
   "role_family": "Marketing",
   "seniority": "Director"
@@ -800,6 +1192,10 @@
   "seniority": "Director"
  },
  "Marketing Director - North America": {
+  "role_family": "Marketing",
+  "seniority": "Director"
+ },
+ "Marketing Director | Remote": {
   "role_family": "Marketing",
   "seniority": "Director"
  },
@@ -820,6 +1216,10 @@
   "seniority": "Manager"
  },
  "Marketing Manager | Remote": {
+  "role_family": "Marketing",
+  "seniority": "Manager"
+ },
+ "Marketing Manager, APAC": {
   "role_family": "Marketing",
   "seniority": "Manager"
  },
@@ -891,6 +1291,10 @@
   "role_family": "Operations",
   "seniority": "IC"
  },
+ "Operations Specialist - North America": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
  "Operations Specialist | Remote": {
   "role_family": "Operations",
   "seniority": "IC"
@@ -900,6 +1304,14 @@
   "seniority": "IC"
  },
  "Ops Associate (EMEA)": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
+ "Ops Associate - North America": {
+  "role_family": "Operations",
+  "seniority": "IC"
+ },
+ "Ops Associate | Remote": {
   "role_family": "Operations",
   "seniority": "IC"
  },
@@ -915,11 +1327,23 @@
   "role_family": "Operations",
   "seniority": "Director"
  },
+ "Ops Director | Remote": {
+  "role_family": "Operations",
+  "seniority": "Director"
+ },
  "Ops Manager": {
   "role_family": "Operations",
   "seniority": "Manager"
  },
  "Ops Manager (EMEA)": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
+ "Ops Manager - North America": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
+ "Ops Manager | Remote": {
   "role_family": "Operations",
   "seniority": "Manager"
  },
@@ -955,6 +1379,10 @@
   "role_family": "Executive",
   "seniority": "VP"
  },
+ "President - North America": {
+  "role_family": "Executive",
+  "seniority": "C-level"
+ },
  "President | Remote": {
   "role_family": "Executive",
   "seniority": "C-level"
@@ -971,6 +1399,10 @@
   "role_family": "Product",
   "seniority": "IC"
  },
+ "Product Analyst | Remote": {
+  "role_family": "Product",
+  "seniority": "IC"
+ },
  "Product Lead": {
   "role_family": "Product",
   "seniority": "Manager"
@@ -979,7 +1411,15 @@
   "role_family": "Product",
   "seniority": "Manager"
  },
+ "Product Lead - North America": {
+  "role_family": "Product",
+  "seniority": "Manager"
+ },
  "Product Lead | Remote": {
+  "role_family": "Product",
+  "seniority": "Manager"
+ },
+ "Product Lead, APAC": {
   "role_family": "Product",
   "seniority": "Manager"
  },
@@ -987,7 +1427,27 @@
   "role_family": "Product",
   "seniority": "IC"
  },
+ "Product Manager (EMEA)": {
+  "role_family": "Product",
+  "seniority": "IC"
+ },
+ "Product Manager - North America": {
+  "role_family": "Product",
+  "seniority": "IC"
+ },
+ "Product Manager | Remote": {
+  "role_family": "Product",
+  "seniority": "IC"
+ },
  "Regional Sales Manager": {
+  "role_family": "Sales",
+  "seniority": "Manager"
+ },
+ "Regional Sales Manager (EMEA)": {
+  "role_family": "Sales",
+  "seniority": "Manager"
+ },
+ "Regional Sales Manager - North America": {
   "role_family": "Sales",
   "seniority": "Manager"
  },
@@ -1003,7 +1463,15 @@
   "role_family": "Sales",
   "seniority": "IC"
  },
+ "SDR (EMEA)": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
  "SDR - North America": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
+ "SDR, APAC": {
   "role_family": "Sales",
   "seniority": "IC"
  },
@@ -1039,11 +1507,23 @@
   "role_family": "Sales",
   "seniority": "Director"
  },
+ "Sales Director | Remote": {
+  "role_family": "Sales",
+  "seniority": "Director"
+ },
+ "Sales Director, APAC": {
+  "role_family": "Sales",
+  "seniority": "Director"
+ },
  "Sales Manager": {
   "role_family": "Sales",
   "seniority": "Manager"
  },
  "Sales Manager (EMEA)": {
+  "role_family": "Sales",
+  "seniority": "Manager"
+ },
+ "Sales Manager - North America": {
   "role_family": "Sales",
   "seniority": "Manager"
  },
@@ -1059,11 +1539,27 @@
   "role_family": "Sales",
   "seniority": "IC"
  },
+ "Sales Representative (EMEA)": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
+ "Sales Representative - North America": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
+ "Sales Representative | Remote": {
+  "role_family": "Sales",
+  "seniority": "IC"
+ },
  "Sales Representative, APAC": {
   "role_family": "Sales",
   "seniority": "IC"
  },
  "Senior Operations Manager": {
+  "role_family": "Operations",
+  "seniority": "Manager"
+ },
+ "Senior Operations Manager - North America": {
   "role_family": "Operations",
   "seniority": "Manager"
  },
@@ -1119,6 +1615,14 @@
   "role_family": "Customer Success",
   "seniority": "IC"
  },
+ "Support Specialist (EMEA)": {
+  "role_family": "Customer Success",
+  "seniority": "IC"
+ },
+ "Support Specialist | Remote": {
+  "role_family": "Customer Success",
+  "seniority": "IC"
+ },
  "Support Specialist, APAC": {
   "role_family": "Customer Success",
   "seniority": "IC"
@@ -1127,7 +1631,19 @@
   "role_family": "IT",
   "seniority": "IC"
  },
+ "Systems Administrator (EMEA)": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
+ "Systems Administrator - North America": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
  "Systems Administrator | Remote": {
+  "role_family": "IT",
+  "seniority": "IC"
+ },
+ "Systems Administrator, APAC": {
   "role_family": "IT",
   "seniority": "IC"
  },
@@ -1136,6 +1652,14 @@
   "seniority": "VP"
  },
  "VP Customer Success (EMEA)": {
+  "role_family": "Customer Success",
+  "seniority": "VP"
+ },
+ "VP Customer Success - North America": {
+  "role_family": "Customer Success",
+  "seniority": "VP"
+ },
+ "VP Customer Success | Remote": {
   "role_family": "Customer Success",
   "seniority": "VP"
  },
@@ -1151,6 +1675,10 @@
   "role_family": "IT",
   "seniority": "VP"
  },
+ "VP Data | Remote": {
+  "role_family": "IT",
+  "seniority": "VP"
+ },
  "VP Data, APAC": {
   "role_family": "IT",
   "seniority": "VP"
@@ -1159,11 +1687,31 @@
   "role_family": "IT",
   "seniority": "VP"
  },
+ "VP Engineering (EMEA)": {
+  "role_family": "IT",
+  "seniority": "VP"
+ },
+ "VP Engineering - North America": {
+  "role_family": "IT",
+  "seniority": "VP"
+ },
+ "VP Engineering | Remote": {
+  "role_family": "IT",
+  "seniority": "VP"
+ },
  "VP Engineering, APAC": {
   "role_family": "IT",
   "seniority": "VP"
  },
  "VP Finance": {
+  "role_family": "Finance",
+  "seniority": "VP"
+ },
+ "VP Finance (EMEA)": {
+  "role_family": "Finance",
+  "seniority": "VP"
+ },
+ "VP Finance - North America": {
   "role_family": "Finance",
   "seniority": "VP"
  },
@@ -1195,6 +1743,10 @@
   "role_family": "Marketing",
   "seniority": "VP"
  },
+ "VP Marketing | Remote": {
+  "role_family": "Marketing",
+  "seniority": "VP"
+ },
  "VP Marketing, APAC": {
   "role_family": "Marketing",
   "seniority": "VP"
@@ -1203,7 +1755,15 @@
   "role_family": "Operations",
   "seniority": "VP"
  },
+ "VP Operations - North America": {
+  "role_family": "Operations",
+  "seniority": "VP"
+ },
  "VP Ops": {
+  "role_family": "Operations",
+  "seniority": "VP"
+ },
+ "VP Ops, APAC": {
   "role_family": "Operations",
   "seniority": "VP"
  },
@@ -1215,7 +1775,15 @@
   "role_family": "Product",
   "seniority": "VP"
  },
+ "VP Product - North America": {
+  "role_family": "Product",
+  "seniority": "VP"
+ },
  "VP Product | Remote": {
+  "role_family": "Product",
+  "seniority": "VP"
+ },
+ "VP Product, APAC": {
   "role_family": "Product",
   "seniority": "VP"
  },
@@ -1227,6 +1795,10 @@
   "role_family": "Sales",
   "seniority": "VP"
  },
+ "VP Sales - North America": {
+  "role_family": "Sales",
+  "seniority": "VP"
+ },
  "VP Sales | Remote": {
   "role_family": "Sales",
   "seniority": "VP"
@@ -1235,7 +1807,27 @@
   "role_family": "IT",
   "seniority": "VP"
  },
+ "VP of IT (EMEA)": {
+  "role_family": "IT",
+  "seniority": "VP"
+ },
+ "VP of IT - North America": {
+  "role_family": "IT",
+  "seniority": "VP"
+ },
+ "VP of IT, APAC": {
+  "role_family": "IT",
+  "seniority": "VP"
+ },
  "VP of Marketing": {
+  "role_family": "Marketing",
+  "seniority": "VP"
+ },
+ "VP of Marketing - North America": {
+  "role_family": "Marketing",
+  "seniority": "VP"
+ },
+ "VP of Marketing | Remote": {
   "role_family": "Marketing",
   "seniority": "VP"
  },
@@ -1244,6 +1836,14 @@
   "seniority": "VP"
  },
  "VP of Product - North America": {
+  "role_family": "Product",
+  "seniority": "VP"
+ },
+ "VP of Product | Remote": {
+  "role_family": "Product",
+  "seniority": "VP"
+ },
+ "VP of Product, APAC": {
   "role_family": "Product",
   "seniority": "VP"
  },
@@ -1259,11 +1859,27 @@
   "role_family": "Sales",
   "seniority": "VP"
  },
+ "VP of Sales, APAC": {
+  "role_family": "Sales",
+  "seniority": "VP"
+ },
  "VP, Customer Experience": {
   "role_family": "Customer Success",
   "seniority": "VP"
  },
  "VP, Customer Experience (EMEA)": {
+  "role_family": "Customer Success",
+  "seniority": "VP"
+ },
+ "VP, Customer Experience - North America": {
+  "role_family": "Customer Success",
+  "seniority": "VP"
+ },
+ "VP, Customer Experience | Remote": {
+  "role_family": "Customer Success",
+  "seniority": "VP"
+ },
+ "VP, Customer Experience, APAC": {
   "role_family": "Customer Success",
   "seniority": "VP"
  },
@@ -1295,7 +1911,15 @@
   "role_family": "Operations",
   "seniority": "VP"
  },
+ "VP, Operations | Remote": {
+  "role_family": "Operations",
+  "seniority": "VP"
+ },
  "Vice President Sales": {
+  "role_family": "Sales",
+  "seniority": "VP"
+ },
+ "Vice President Sales - North America": {
   "role_family": "Sales",
   "seniority": "VP"
  },
@@ -1307,7 +1931,27 @@
   "role_family": "Operations",
   "seniority": "VP"
  },
+ "Vice President of Operations (EMEA)": {
+  "role_family": "Operations",
+  "seniority": "VP"
+ },
+ "Vice President of Operations - North America": {
+  "role_family": "Operations",
+  "seniority": "VP"
+ },
+ "Vice President of Operations, APAC": {
+  "role_family": "Operations",
+  "seniority": "VP"
+ },
  "Vice President, Marketing": {
+  "role_family": "Marketing",
+  "seniority": "VP"
+ },
+ "Vice President, Marketing (EMEA)": {
+  "role_family": "Marketing",
+  "seniority": "VP"
+ },
+ "Vice President, Marketing | Remote": {
   "role_family": "Marketing",
   "seniority": "VP"
  },
@@ -1363,12 +2007,24 @@
   "role_family": "Marketing",
   "seniority": "C-level"
  },
+ "chief operating officer": {
+  "role_family": "Operations",
+  "seniority": "C-level"
+ },
+ "chief product officer": {
+  "role_family": "Product",
+  "seniority": "C-level"
+ },
  "chief revenue officer": {
   "role_family": "Sales",
   "seniority": "C-level"
  },
  "cio": {
   "role_family": "IT",
+  "seniority": "C-level"
+ },
+ "cmo": {
+  "role_family": "Marketing",
   "seniority": "C-level"
  },
  "co-founder": {
@@ -1673,6 +2329,10 @@
  },
  "vp customer success": {
   "role_family": "Customer Success",
+  "seniority": "VP"
+ },
+ "vp data": {
+  "role_family": "IT",
   "seniority": "VP"
  },
  "vp engineering": {

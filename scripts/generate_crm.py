@@ -6,7 +6,9 @@ data/ground_truth/, which the agent is never allowed to read. Later we score the
 agent on how many of the planted cohorts it finds on its own.
 
 Usage:  uv run python scripts/generate_crm.py
-Output: data/crm/*.csv            what the agent sees
+Output: data/crm/*.csv            what the agent sees: companies, contacts, deals,
+                                  tickets (with text), monthly product usage per
+                                  feature, NPS responses with comments, CSM notes
         data/ground_truth/*       the answer key (hidden from the agent)
 """
 
@@ -21,25 +23,26 @@ import pandas as pd
 
 SEED = 42
 TODAY = date(2026, 12, 1)  # fixed "today" so every run produces the same data
-N_COMPANIES = 2000
+N_COMPANIES = 5000
 
 ROOT = Path(__file__).resolve().parents[1]
 CRM_DIR = ROOT / "data" / "crm"
 TRUTH_DIR = ROOT / "data" / "ground_truth"
 
 rng = np.random.default_rng(SEED)
+rng2 = np.random.default_rng(SEED + 1)  # for the richer signals, so they never shift the core tables
 
 # How many accounts get each planted pattern (account sets are disjoint).
 PLANTS = {
-    "plan_limit": 80,
-    "cross_department": 60,
-    "renewal_at_risk": 80,
-    "expansion_ready": 120,
-    "champion_left": 40,
-    "silent_champion": 60,
-    "onboarding_stall": 70,
-    "advocacy": 90,
-    "lost_expansion_winback": 50,
+    "plan_limit": 200,
+    "cross_department": 150,
+    "renewal_at_risk": 200,
+    "expansion_ready": 300,
+    "champion_left": 100,
+    "silent_champion": 150,
+    "onboarding_stall": 175,
+    "advocacy": 225,
+    "lost_expansion_winback": 125,
 }
 
 # --------------------------------------------------------------------------- vocab
@@ -161,6 +164,61 @@ TICKET_SUBJECTS = {
     "integration": ["Salesforce sync stopped", "API rate limit errors"],
     "performance": ["Reports are slow", "Queries timing out"],
 }
+
+# Richer signals: what a CSM would actually see in the product and in conversations.
+FEATURES = ["dashboards", "reports", "alerts", "data sources", "API", "sharing"]
+FEATURE_WEIGHT = {"dashboards": 1.0, "reports": 0.7, "alerts": 0.35, "data sources": 0.15, "API": 0.5, "sharing": 0.3}
+LIMIT_TO_FEATURE = {"api_calls": "API", "dashboards": "dashboards", "data_sources": "data sources"}
+MONTHS = [f"2026-{m:02d}" for m in range(6, 12)]  # six complete months before TODAY
+
+TICKET_BODIES = {
+    "Dashboard not loading": ["The main KPI dashboard spins forever since this morning.",
+                              "Our exec dashboard shows a blank page for half the team."],
+    "Export fails for large reports": ["CSV export times out for anything over 50k rows.",
+                                       "Monthly board report export fails every time."],
+    "Sync error with data source": ["Our Postgres source stopped syncing two days ago.",
+                                    "Sync shows 'credentials expired' but nothing changed on our side."],
+    "How do I set up alerts?": ["We want an alert when weekly signups drop. Where do we start?",
+                                "Can alerts go to a Slack channel instead of email?"],
+    "Question about user permissions": ["How do we give finance view-only access to one dashboard?",
+                                        "Can we limit who edits shared dashboards?"],
+    "Help connecting our warehouse": ["Trying to connect Snowflake, which role does Acme need?",
+                                      "BigQuery connection fails with a permissions error."],
+    "Invoice question": ["The last invoice shows more seats than we have.", "Can we get invoices in EUR?"],
+    "Update billing contact": ["Please send invoices to our new finance lead.", "Billing contact has changed."],
+    "Salesforce sync stopped": ["Opportunity data hasn't updated since Monday.",
+                                "Salesforce sync errors on custom fields."],
+    "API rate limit errors": ["Getting 429s from the API during our nightly job.",
+                              "Our integration hits rate limits at month-end."],
+    "Reports are slow": ["Reports take over a minute to load for the whole team.",
+                         "The weekly report got much slower this month."],
+    "Queries timing out": ["Queries over 90 days of data time out.", "Ad-hoc queries fail with a timeout error."],
+}
+
+NPS_PRAISE = ["The {f} save my team hours every week.", "We run our weekly business review straight from Acme.",
+              "Onboarding was smooth and our CSM is quick to help.", "Easy for non-analysts to find answers.",
+              "Replaced a pile of spreadsheets for us."]
+NPS_PASSIVE = ["Good product, but exports are slow for big reports.", "Solid, though we'd like more alert options.",
+               "Works well. Pricing gets steep as we add seats.", "Useful, but the learning curve for new hires is real.",
+               "Fine for dashboards, less so for ad-hoc questions."]
+NPS_DETRACT = {
+    "support_heavy": ["Too many sync issues lately and support takes days to respond.",
+                      "Reports keep breaking and we spend more time on tickets than insights."],
+    "inactive": ["Hard to get the wider team to use it.", "We don't really know who owns it internally anymore."],
+    "plan_limit": ["We keep hitting the {limit} limit at the worst moments."],
+    "onboarding_stall": ["Setup was harder than expected and we're not live yet."],
+    "default": ["Setup was harder than expected.", "Not sure we're getting the value we pay for."],
+}
+
+GENERIC_NOTES = [
+    "Quarterly check-in. Team happy with dashboards, asked for training for new hires.",
+    "Asked whether SSO is on the roadmap for next year.",
+    "Walked through alert setup with their ops lead.",
+    "They're consolidating BI tools next year; Acme is one of two left.",
+    "Shared tips on scheduling reports to Slack. Positive call.",
+    "New VP joined on their side; intro meeting requested.",
+    "Discussed connecting their warehouse; IT owns the next step.",
+]
 
 # --------------------------------------------------------------------------- helpers
 
@@ -527,7 +585,8 @@ def make_tickets(co: pd.DataFrame, plants: dict[str, list[int]], subtype: dict[i
         rows.append({
             "hs_object_id": 200_000 + len(rows),
             "associatedcompanyid": c["hs_object_id"],
-            "subject": pick(TICKET_SUBJECTS[category]),
+            "subject": (subject := pick(TICKET_SUBJECTS[category])),
+            "content": TICKET_BODIES[subject][int(rng2.integers(0, len(TICKET_BODIES[subject])))],
             "category": category,
             "hs_ticket_priority": priority,
             "createdate": days_ago(d),
@@ -545,6 +604,135 @@ def make_tickets(co: pd.DataFrame, plants: dict[str, list[int]], subtype: dict[i
                 add(c, pick(["bug", "performance", "integration"]), int(rng.integers(0, 90)),
                     pick(["MEDIUM", "HIGH"], [0.5, 0.5]))
     return pd.DataFrame(rows)
+
+
+# --------------------------------------------------------------------------- richer signals
+
+
+def make_usage(co: pd.DataFrame, plants: dict[str, list[int]], subtype: dict[int, str]) -> pd.DataFrame:
+    """Monthly events and active users per feature. Planted accounts get the trend their
+    situation implies: inactive renewals fall off, expansion-ready accounts grow, etc."""
+    role = {i: key for key, rows in plants.items() for i in rows}
+    rows = []
+    for i, c in co.iterrows():
+        k = int(c["key_features_adopted"])
+        order = ["dashboards"] + list(rng2.permutation([f for f in FEATURES if f != "dashboards"]))
+        used = order[:max(k, 1)]  # an account with 0 features adopted still opens a dashboard now and then
+        start_month = c["contract_start_date"].strftime("%Y-%m")
+        plant, sub_ = role.get(i), subtype.get(i)
+        drift = rng2.normal(0, 0.03)
+        # Which feature moves, and how: (feature, total change over the last 3 months)
+        focus, change = None, 0.0
+        if plant == "renewal_at_risk":
+            if sub_ in ("inactive", "both"):
+                focus, change = "all", -rng2.uniform(0.4, 0.75)
+            else:
+                focus, change = pick_feature(used, ["reports", "data sources", "dashboards"]), -rng2.uniform(0.25, 0.5)
+        elif plant == "expansion_ready":
+            focus, change = "all", rng2.uniform(0.15, 0.45)
+        elif plant == "plan_limit":
+            f = LIMIT_TO_FEATURE.get(c["limit_feature"], "dashboards")
+            if f not in used:
+                used = used + [f]
+            focus, change = f, rng2.uniform(0.3, 0.8)
+        elif plant == "champion_left":
+            focus, change = "all", -rng2.uniform(0.1, 0.35)
+        elif plant == "advocacy":
+            focus, change = "all", rng2.uniform(0.0, 0.2)
+        for f in used:
+            base = c["seats_active"] * rng2.uniform(2, 12) * FEATURE_WEIGHT[f] * (0.15 if k == 0 else 1)
+            share = rng2.uniform(0.3, 0.9) * (0.2 if k == 0 else 1)
+            for m, month in enumerate(MONTHS):
+                if month < start_month:
+                    continue
+                factor = (1 + drift) ** m * rng2.uniform(0.92, 1.08)
+                if focus in ("all", f) and m >= 3:
+                    factor *= 1 + change * (m - 2) / 3
+                rows.append({
+                    "associatedcompanyid": c["hs_object_id"], "month": month, "feature": f,
+                    "active_users": int(max(0, min(c["seats_active"], round(c["seats_active"] * share * min(factor, 1.3))))),
+                    "events": int(max(0, round(base * factor))),
+                })
+    return pd.DataFrame(rows)
+
+
+def pick_feature(used: list[str], prefer: list[str]) -> str:
+    return next((f for f in prefer if f in used), used[0])
+
+
+def make_nps(co: pd.DataFrame, ct: pd.DataFrame, plants: dict[str, list[int]], subtype: dict[int, str]) -> pd.DataFrame:
+    """NPS responses with comments. The champion's answer is the account's score."""
+    role = {i: key for key, rows in plants.items() for i in rows}
+    rows = []
+    for _, p in ct[ct["contact_status"] == "active"].iterrows():
+        i = p["_row"]
+        c = co.loc[i]
+        if pd.isna(c["nps_score"]):
+            continue
+        if p["_k"] == 0:
+            score = int(c["nps_score"])
+        elif rng2.random() < 0.3:
+            score = int(np.clip(c["nps_score"] + rng2.integers(-2, 2), 0, 10))
+        else:
+            continue
+        comment = ""
+        if rng2.random() < 0.65:
+            if score >= 9:
+                comment = NPS_PRAISE[int(rng2.integers(0, len(NPS_PRAISE)))].format(f="dashboards")
+            elif score >= 7:
+                comment = NPS_PASSIVE[int(rng2.integers(0, len(NPS_PASSIVE)))]
+            else:
+                key = subtype.get(i) if role.get(i) == "renewal_at_risk" else role.get(i)
+                key = "support_heavy" if key == "both" else key
+                pool = NPS_DETRACT.get(key or "default", NPS_DETRACT["default"])
+                limit = str(c["limit_feature"]).replace("_", " ") or "usage"
+                comment = pool[int(rng2.integers(0, len(pool)))].format(limit=limit)
+        rows.append({
+            "hs_object_id": 300_000 + len(rows), "contact_id": p["hs_object_id"],
+            "associatedcompanyid": c["hs_object_id"], "score": score, "comment": comment,
+            "submitted_date": days_ago(int(rng2.integers(5, 150))),
+        })
+    return pd.DataFrame(rows)
+
+
+def make_notes(co: pd.DataFrame, ct: pd.DataFrame, plants: dict[str, list[int]], subtype: dict[int, str]) -> pd.DataFrame:
+    """CSM notes: what customers said on calls. Planted accounts get notes that fit their situation."""
+    role = {i: key for key, rows in plants.items() for i in rows}
+    champs = ct[ct["_k"] == 0].set_index("_row")
+    rows = []
+
+    def add(c, d, kind, body):
+        rows.append({"hs_object_id": 400_000 + len(rows), "associatedcompanyid": c["hs_object_id"],
+                     "created_date": days_ago(d), "author": c["csm_owner"], "note_type": kind, "body": body})
+
+    for i, c in co.iterrows():
+        for _ in range(int(rng2.integers(0, 3)) if rng2.random() < 0.55 else 0):
+            add(c, int(rng2.integers(15, 200)), pick_list(["call", "meeting", "email"]),
+                GENERIC_NOTES[int(rng2.integers(0, len(GENERIC_NOTES)))])
+        plant, sub_, champ = role.get(i), subtype.get(i), champs.loc[i]
+        limit = str(c["limit_feature"]).replace("_", " ")
+        planted = {
+            "renewal_at_risk": {
+                "inactive": "Usage dropped after their analytics lead went on leave. Nobody clearly owns the dashboards now.",
+                "support_heavy": "Frustrated about repeated sync and report issues. Escalated to engineering; they want a fix before renewal.",
+                "both": "Low usage and several open issues. Finance asked for a usage summary before the budget review.",
+            }.get(sub_, ""),
+            "expansion_ready": "A new team is joining in Q1. Asked how adding seats works mid-contract.",
+            "champion_left": f"{champ['firstname']} mentioned they're moving on soon. No successor named yet.",
+            "plan_limit": f"Mentioned they keep bumping into the {limit} limit around month-end reporting.",
+            "onboarding_stall": "Kickoff done, but connecting their data source is still pending on their side.",
+            "advocacy": "Said Acme replaced most of their reporting spreadsheets. Open to talking to peers.",
+            "lost_expansion_winback": "Expansion paused. Asked us to revisit after their new budget is set.",
+            "silent_champion": "Main contact hasn't replied in a while, but other users are active.",
+        }.get(plant, "")
+        if planted:
+            d = int(rng2.integers(100, 140)) if plant == "champion_left" else int(rng2.integers(7, 75))
+            add(c, d, "call", planted)
+    return pd.DataFrame(rows)
+
+
+def pick_list(options: list[str]) -> str:
+    return options[int(rng2.integers(0, len(options)))]
 
 
 # --------------------------------------------------------------------------- ground truth
@@ -658,6 +846,9 @@ def main() -> None:
     deals = make_deals(co, plants)
     tickets = make_tickets(co, plants, subtype)
     truth = compute_truth(co, ct, deals, tickets)
+    usage = make_usage(co, plants, subtype)
+    nps = make_nps(co, ct, plants, subtype)
+    notes = make_notes(co, ct, plants, subtype)
 
     CRM_DIR.mkdir(parents=True, exist_ok=True)
     TRUTH_DIR.mkdir(parents=True, exist_ok=True)
@@ -676,6 +867,9 @@ def main() -> None:
     ct[contact_cols].to_csv(CRM_DIR / "contacts.csv", index=False)
     deals.to_csv(CRM_DIR / "deals.csv", index=False)
     tickets.to_csv(CRM_DIR / "tickets.csv", index=False)
+    usage.to_csv(CRM_DIR / "usage_monthly.csv", index=False)
+    nps.to_csv(CRM_DIR / "nps_responses.csv", index=False)
+    notes.to_csv(CRM_DIR / "notes.csv", index=False)
 
     # ---- answer key (never shown to the agent)
     ct[["hs_object_id", "jobtitle", "role_family", "seniority"]].to_csv(
@@ -690,6 +884,8 @@ def main() -> None:
 
     # ---- summary
     print(f"companies {len(co):,}  contacts {len(ct):,}  deals {len(deals):,}  tickets {len(tickets):,}")
+    print(f"usage rows {len(usage):,}  NPS responses {len(nps):,} ({(nps['comment'] != '').sum():,} with comments)"
+          f"  CSM notes {len(notes):,}")
     print(f"total ARR ${co['mrr'].sum() * 12:,.0f}\n")
     print(f"{'playbook':<24}{'planted':>8}{'qualify':>9}{'contacts':>10}{'ARR at stake':>16}")
     for key in PLANTS:

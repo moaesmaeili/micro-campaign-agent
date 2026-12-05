@@ -9,7 +9,7 @@ Free:  /api/overview  /api/cohorts  /api/sample      (pure Python, no API calls)
 Paid:  /api/chat                                     (Claude, on the server's key)
 
 Settings (environment variables, defaults in brackets):
-  DEMO_CREDITS [5]                messages per email address, for good
+  DEMO_CREDITS [15]               messages per email address, for good
   DEMO_DAILY_BUDGET_USD [10]      live chat pauses for everyone once today's spend passes this
   DEMO_ALLOWED_ORIGINS            comma-separated sites allowed to call the API (e.g. the Pages site)
   DEMO_FILE_TTL_HOURS [24]        downloads and session files are deleted after this
@@ -61,7 +61,7 @@ DATA = Path(os.environ.get("DEMO_DATA_DIR", RUNS_DIR / "web"))
 EXPORTS = DATA / "exports"
 SESSIONS = DATA / "sessions"
 
-CREDITS = int(os.environ.get("DEMO_CREDITS", 5))
+CREDITS = int(os.environ.get("DEMO_CREDITS", 15))
 DAILY_BUDGET = float(os.environ.get("DEMO_DAILY_BUDGET_USD", 10))
 FILE_TTL_S = float(os.environ.get("DEMO_FILE_TTL_HOURS", 24)) * 3600
 SECRET = os.environ.get("DEMO_SECRET") or secrets.token_hex(16)
@@ -368,14 +368,26 @@ def sample():
 
 class Chat:
     def __init__(self):
-        self.session = Session()
+        self.session = Session(results_first=True, shared_data=True)
         self.session.email_options = EMAIL_OPTIONS
         self.session.run_dir = SESSIONS / f"{time.strftime('%Y%m%d-%H%M%S')}-{secrets.token_hex(3)}"
         self.goal = ""
         self.busy = threading.Lock()
+        self.last_used = time.time()
 
 
 chats: dict[str, Chat] = {}  # login token -> current conversation
+CHAT_IDLE_S, MAX_CHATS = 2 * 3600, 40
+
+
+def prune_chats(now: float | None = None):
+    """Forget idle conversations so memory stays flat on a small server."""
+    now = now or time.time()
+    for token, c in list(chats.items()):
+        if now - c.last_used > CHAT_IDLE_S and not c.busy.locked():
+            chats.pop(token, None)
+    for token, _ in sorted(chats.items(), key=lambda kv: kv[1].last_used)[:max(0, len(chats) - MAX_CHATS)]:
+        chats.pop(token, None)
 
 
 class ChatIn(BaseModel):
@@ -389,6 +401,21 @@ def new_chat(authorization: str | None = Header(default=None)):
     return {"ok": True}
 
 
+SUGGESTION = re.compile(r"^\s*(?:→|->)\s*(.+?)\s*$")
+
+
+def split_suggestions(text: str) -> tuple[str, list[str]]:
+    """Lines starting with an arrow are next steps the visitor can click."""
+    keep, items = [], []
+    for line in text.splitlines():
+        m = SUGGESTION.match(line)
+        if m:
+            items.append(m.group(1).strip("*_ ").rstrip("."))
+        else:
+            keep.append(line)
+    return "\n".join(keep).rstrip(), items[:3]
+
+
 def _sse(event: dict) -> str:
     return f"data: {json.dumps(event, default=str)}\n\n"
 
@@ -399,7 +426,9 @@ def chat(body: ChatIn, authorization: str | None = Header(default=None)):
     if store.spent_today() >= DAILY_BUDGET:
         raise HTTPException(429, "The live agent has used today's budget. The example session and the "
                                  "cohort explorer still work, and the agent is back tomorrow.")
-    c = chats.setdefault(_token(authorization), Chat())
+    prune_chats()
+    c = chats.get(_token(authorization)) or chats.setdefault(_token(authorization), Chat())
+    c.last_used = time.time()
     if not c.busy.acquire(blocking=False):
         raise HTTPException(409, "The agent is still answering your last message.")
     if not store.use_credit(email):
@@ -409,8 +438,16 @@ def chat(body: ChatIn, authorization: str | None = Header(default=None)):
 
     events: queue.Queue = queue.Queue()
     s = c.session
-    s.emit = lambda kind, text: events.put(
-        {"type": kind, "html": md.render(text)} if kind == "text" else {"type": kind, "text": text})
+    def emit(kind: str, text: str):
+        if kind != "text":
+            return events.put({"type": kind, "text": text})
+        body, items = split_suggestions(text)
+        if body.strip():
+            events.put({"type": "text", "html": md.render(body)})
+        if items:
+            events.put({"type": "suggest", "items": items})
+
+    s.emit = emit
 
     def run():
         before, n_messages = s.usage.cost_usd, len(s.messages)

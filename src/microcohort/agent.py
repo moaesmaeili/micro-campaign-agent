@@ -7,6 +7,7 @@ what to say). Code does the computing (who qualifies, cohort maths, checks).
 from __future__ import annotations
 
 import json
+import threading
 import uuid
 from datetime import datetime
 from typing import Callable
@@ -31,7 +32,16 @@ Your method: instead of a few big campaigns, find many small cohorts (default
 customers who are near-identical on the signals that matter for a goal, and write
 one email that is right for each group. Playbooks (written by the team's lifecycle
 lead) define who qualifies and which traits must match inside a cohort.
+The CRM holds companies, contacts, deals, support tickets (with text), six months of
+product usage per feature, NPS responses with comments, and CSM call notes. The writer
+grounds each email in these: usage changes, ticket topics, feedback, what customers said.
+{{flow}}
+Style: concise and concrete. Lead with numbers ($ ARR, people, coverage %).
+Use only numbers that tools returned. Never invent customer data. Use short
+tables when comparing options. Write like a sharp lifecycle lead talking to a
+colleague, not like a consultant."""
 
+GUIDED_FLOW = f"""
 How to run a session:
 1. Understand the goal. If the user hasn't said, ask in ONE short message for the
    business goal (e.g. protect renewals, grow expansion revenue, activation),
@@ -56,11 +66,46 @@ How to run a session:
    as a card and picks the best one there. Say in a line or two what differs between
    them, and that once they've picked, they can download the plan and recipient list.
 6. When the user is happy, call save_campaign_plan.
+"""
 
-Style: concise and concrete. Lead with numbers ($ ARR, people, coverage %).
-Use only numbers that tools returned. Never invent customer data. Use short
-tables when comparing options. Write like a sharp lifecycle lead talking to a
-colleague, not like a consultant."""
+# The web demo: visitors have a few messages, so every reply should deliver a result.
+RESULTS_FIRST_FLOW = """
+How to run this session (results first: the user has only a few messages):
+1. When a message states a goal, even loosely, don't ask questions. In the same turn:
+   get_crm_overview (first turn only), list_playbooks, record_recommendation (1-3
+   playbooks, best first), build_cohorts for the best playbook at the default
+   threshold, then draft_emails for its top 3 cohorts by ARR. Make sensible
+   assumptions and state them in one line.
+   If the message isn't a goal (a greeting, "what can you do?"), answer in 2-3
+   sentences without tools and suggest three goals to try.
+2. Follow-up requests (another playbook, a looser threshold, more cohorts, a different
+   tone, shorter copy): act on them right away with the tools. Ask only when a request
+   could mean two very different things.
+3. Never paste email copy in chat. Every draft has 3 versions shown as cards; the user
+   picks one per cohort, then downloads the plan (.md) and recipient list (.csv).
+4. Shape of every reply after tools ran (under 170 words, markdown):
+   - **Bold one-line headline** with the result in numbers (cohorts, people, coverage,
+     ARR at stake, emails drafted).
+   - Why this playbook, in one or two sentences. On the first result, a short table
+     of the runner-up playbooks (playbook, people, ARR).
+   - What the emails are built on: name the real signals behind them for these
+     cohorts (e.g. dashboards usage down, tickets about slow reports, feedback about
+     sync issues), and the angles the versions take.
+   - After the FIRST full result only, one sentence that this runs on a synthetic CRM
+     and that on the user's own CRM (usage, tickets, NPS, call notes) the cohorts and
+     emails get sharper, because every fact comes from their real customers.
+   - End with exactly three suggested next steps, each on its own line starting with
+     "→ " and written as an instruction the user could send, e.g.
+     "→ Draft emails for the next 3 cohorts" or "→ Build Expansion ready next".
+     Each must be work you can do with your tools (build, rebuild at another
+     threshold, draft more, redraft with a different tone). Never suggest things the
+     user does on the page, like picking versions or downloading.
+     No other lines may start with "→".
+"""
+
+
+def system_prompt(results_first: bool = False) -> str:
+    return SYSTEM.replace("{flow}", RESULTS_FIRST_FLOW if results_first else GUIDED_FLOW)
 
 
 def _tool(name: str, description: str, properties: dict) -> dict:
@@ -121,14 +166,35 @@ TOOLS = [
 ]
 
 
+def _load_crm() -> tuple[CRM, pd.DataFrame]:
+    crm = CRM.load()
+    mapping = roles.load_map()
+    if not mapping:
+        mapping = roles.build_map(crm.people["jobtitle"].unique().tolist())
+    return crm, roles.apply(crm.people, mapping)
+
+
+_SHARED: tuple[CRM, pd.DataFrame] | None = None
+_SHARED_LOCK = threading.Lock()
+
+
+def _shared_crm() -> tuple[CRM, pd.DataFrame]:
+    global _SHARED
+    with _SHARED_LOCK:
+        if _SHARED is None:
+            crm, people = _load_crm()
+            crm.accounts  # build the derived signals once, before sessions read them in parallel
+            _SHARED = (crm, people)
+        return _SHARED
+
+
 class Session:
-    def __init__(self, emit: Callable[[str, str], None] | None = None):
+    def __init__(self, emit: Callable[[str, str], None] | None = None, results_first: bool = False,
+                 shared_data: bool = False):
         self.emit = emit or (lambda kind, text: None)
-        self.crm = CRM.load()
-        mapping = roles.load_map()
-        if not mapping:
-            mapping = roles.build_map(self.crm.people["jobtitle"].unique().tolist())
-        self.people = roles.apply(self.crm.people, mapping)
+        self.system = system_prompt(results_first)
+        # The web demo shares one read-only copy of the CRM across all visitors' sessions.
+        self.crm, self.people = _shared_crm() if shared_data else _load_crm()
         self.books = load_playbooks()
         self.learner = AngleLearner.load(CACHE_DIR / "angle_insights.json")
         self.recommendations: list[dict] = []
@@ -331,7 +397,7 @@ class Session:
             response = llm.create(
                 model=AGENT_MODEL,
                 max_tokens=16000,
-                system=SYSTEM,
+                system=self.system,
                 tools=TOOLS,
                 messages=self.messages,
                 thinking={"type": "adaptive", "display": "summarized"},

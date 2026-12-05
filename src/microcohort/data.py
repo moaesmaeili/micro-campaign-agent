@@ -30,11 +30,16 @@ class CRM:
     contacts: pd.DataFrame
     deals: pd.DataFrame
     tickets: pd.DataFrame
+    usage: pd.DataFrame | None = None   # monthly events and active users per product feature
+    nps: pd.DataFrame | None = None     # NPS responses with comments, per contact
+    notes: pd.DataFrame | None = None   # CSM notes: what customers said on calls
 
     @classmethod
     def load(cls) -> "CRM":
-        read = lambda name: pd.read_csv(CRM_DIR / f"{name}.csv")
-        return cls(read("companies"), read("contacts"), read("deals"), read("tickets"))
+        read = lambda name: pd.read_csv(CRM_DIR / f"{name}.csv", keep_default_na=name not in ("nps_responses", "notes"))
+        optional = lambda name: read(name) if (CRM_DIR / f"{name}.csv").exists() else None
+        return cls(read("companies"), read("contacts"), read("deals"), read("tickets"),
+                   optional("usage_monthly"), optional("nps_responses"), optional("notes"))
 
     @cached_property
     def accounts(self) -> pd.DataFrame:
@@ -62,6 +67,16 @@ class CRM:
         co["lost_expansion_days_ago"] = co["hs_object_id"].map(last_lost["age"])
         co["lost_expansion_reason"] = co["hs_object_id"].map(last_lost["closed_lost_reason"])
 
+        if "content" in t.columns:  # the two most common recent ticket subjects
+            co["recent_ticket_subjects"] = co["hs_object_id"].map(
+                recent.groupby("associatedcompanyid")["subject"].agg(lambda s: "; ".join(s.value_counts().index[:2])))
+        if self.usage is not None:
+            co = co.merge(usage_signals(self.usage), left_on="hs_object_id", right_index=True, how="left")
+        if self.notes is not None:
+            last = self.notes.sort_values("created_date").groupby("associatedcompanyid").last()
+            co["last_csm_note"] = co["hs_object_id"].map(last["body"])
+            co["last_csm_note_days_ago"] = co["hs_object_id"].map(_days_since(last["created_date"]))
+
         champ = self.contacts[self.contacts["is_champion"]].set_index("associatedcompanyid")
         co["champion_status"] = co["hs_object_id"].map(champ["contact_status"])
         co["champion_status_days"] = co["hs_object_id"].map(_days_since(champ["status_changed_date"]))
@@ -78,6 +93,9 @@ class CRM:
         low_adopt = co["key_features_adopted"] < 2
         low_seats = co["seat_utilization"] < 0.4
         co["stall_type"] = np.select([low_adopt & low_seats, low_adopt, low_seats], ["both", "low_adoption", "low_seats"], "none")
+        if "usage_trend_pct" in co.columns:
+            co["usage_trend"] = np.select([co["usage_trend_pct"].isna(), co["usage_trend_pct"] <= -15,
+                                           co["usage_trend_pct"] >= 15], ["new", "declining", "growing"], "flat")
         return co
 
     @cached_property
@@ -86,6 +104,10 @@ class CRM:
         ct = self.contacts.copy()
         ct["days_since_open"] = _days_since(ct["hs_email_last_open_date"])
         ct["jobtitle"] = ct["jobtitle"].fillna("")
+        if self.nps is not None:  # each person's own latest NPS answer
+            last = self.nps.sort_values("submitted_date").groupby("contact_id").last()
+            ct["nps_given"] = ct["hs_object_id"].map(last["score"])
+            ct["nps_comment"] = ct["hs_object_id"].map(last["comment"]).replace("", np.nan)
         acc = self.accounts.rename(columns={"hs_object_id": "associatedcompanyid", "name": "company"})
         return ct.merge(acc.drop(columns=["domain"]), on="associatedcompanyid", how="left")
 
@@ -103,6 +125,40 @@ class CRM:
                 "contacts_never_opened_pct": round(p["hs_email_last_open_date"].isna().mean() * 100, 1),
                 "accounts_with_nps_pct": round(a["nps_score"].notna().mean() * 100, 1),
                 "usage_fields_available": ["seats_active", "last_login_date", "key_features_adopted",
-                                           "usage_pct_of_limit", "health_score"],
+                                           "usage_pct_of_limit", "health_score"]
+                + (["monthly events and active users per feature (6 months)"] if self.usage is not None else []),
             },
+            "other_sources": {k: v for k, v in {
+                "nps_responses": None if self.nps is None else int(len(self.nps)),
+                "nps_comments": None if self.nps is None else int((self.nps["comment"].fillna("") != "").sum()),
+                "csm_notes": None if self.notes is None else int(len(self.notes)),
+                "support_tickets_with_text": int(len(self.tickets)),
+            }.items() if v is not None},
+            "usage_trend_mix": a["usage_trend"].value_counts().to_dict() if "usage_trend" in a else None,
         }
+
+
+def usage_signals(usage: pd.DataFrame) -> pd.DataFrame:
+    """Per account: usage change (last 3 months vs the 3 before), top feature, and the
+    feature that fell or grew the most."""
+    months = sorted(usage["month"].unique())
+    last3, prev3 = months[-3:], months[-6:-3]
+    by = usage.pivot_table(index=["associatedcompanyid", "feature"], columns="month", values="events",
+                           aggfunc="sum", fill_value=0)
+    now, before = by[last3].sum(axis=1), by[prev3].sum(axis=1)
+    feat = pd.DataFrame({"now": now, "before": before})
+    feat["change"] = np.where(feat["before"] >= 30, (feat["now"] - feat["before"]) / feat["before"].clip(lower=1) * 100, np.nan)
+    feat = feat.reset_index()
+    tot = feat.groupby("associatedcompanyid")[["now", "before"]].sum()
+    out = pd.DataFrame(index=tot.index)
+    out["usage_trend_pct"] = np.where(tot["before"] >= 30, ((tot["now"] - tot["before"]) / tot["before"].clip(lower=1) * 100).round(), np.nan)
+    out["top_feature"] = feat.loc[feat.groupby("associatedcompanyid")["now"].idxmax()].set_index("associatedcompanyid")["feature"]
+    valid = feat.dropna(subset=["change"])
+    low = valid.loc[valid.groupby("associatedcompanyid")["change"].idxmin()].set_index("associatedcompanyid")
+    high = valid.loc[valid.groupby("associatedcompanyid")["change"].idxmax()].set_index("associatedcompanyid")
+    low, high = low[low["change"] <= -15], high[high["change"] >= 15]
+    out["declining_feature"], out["declining_feature_pct"] = low["feature"], low["change"].round().abs()
+    out["growing_feature"], out["growing_feature_pct"] = high["feature"], high["change"].round()
+    last = usage[usage["month"] == months[-1]].groupby("associatedcompanyid")["active_users"].max()
+    out["active_users_last_month"] = last
+    return out

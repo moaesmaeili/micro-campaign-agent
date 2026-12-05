@@ -47,13 +47,13 @@
            placeholder="6-digit code" required aria-label="Sign-in code">
     <button class="pill" type="submit">→ Sign in</button>
   </form>
-  <p class="hint" id="signin-msg">5 free credits · synthetic data · nothing is ever sent</p>
+  <p class="hint" id="signin-msg">15 free credits · synthetic data · nothing is ever sent</p>
   <p class="hint" id="wake" hidden>Waking up the server. On the free plan this takes up to a minute.</p>
 
   <div class="facts">
-    <div><span class="label">CRM</span><b>2,000</b><span>synthetic accounts, messy on purpose</span></div>
+    <div><span class="label">CRM</span><b>5,000</b><span>synthetic companies, 18,800 contacts, usage, tickets, NPS and call notes</span></div>
     <div><span class="label">Playbooks</span><b>9</b><span>renewals, expansion, champions, advocacy…</span></div>
-    <div class="dark"><span class="label">Learning</span><b>55%</b><span>of the possible reply uplift, learned per trait</span></div>
+    <div class="dark"><span class="label">Learning</span><b>48%</b><span>of the possible reply uplift, learned per trait</span></div>
   </div>
   <p class="by">By Moa Esmaeili · <a href="https://www.linkedin.com/in/moaesmaeili/" target="_blank" rel="noopener">LinkedIn</a></p>
 </main>
@@ -62,7 +62,8 @@
 <main id="view-chat" class="view chatview" hidden>
   <div class="empty" id="chat-empty">
     <h2>What's the business goal?</h2>
-    <p class="sub small center">Tell Coral what you want to move. It picks playbooks, builds cohorts and drafts three emails per cohort for you to choose from.</p>
+    <p class="sub small center">Tell Coral what you want to move. In one message it picks the playbook, builds the cohorts and drafts three emails per cohort for you to choose from.</p>
+    <p class="realdata">Runs on a synthetic CRM of 5,000 companies. On your own CRM data it gets sharper.</p>
   </div>
   <div class="thread" id="thread"></div>
   <div class="dock" id="dock">
@@ -105,7 +106,7 @@
 
 <!-- Out of credits -->
 <dialog id="outro" aria-labelledby="outro-title">
-  <p class="label">You've used your 5 credits</p>
+  <p class="label">You've used all your credits</p>
   <h2 id="outro-title">Thanks for trying Coral</h2>
   <p>Coral is a demo, so each visitor gets a few messages on my API key. The whole project is open source:
     take the code from GitHub and run it with your own key, on your own CRM.</p>

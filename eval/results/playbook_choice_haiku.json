@@ -63,7 +63,7 @@
     "recommended": [
       "cross_department",
       "champion_left",
-      "silent_champion"
+      "renewal_at_risk"
     ],
     "top1": true,
     "precision": 0.67,
@@ -88,11 +88,10 @@
       "lost_expansion_winback"
     ],
     "recommended": [
-      "lost_expansion_winback",
-      "expansion_ready"
+      "lost_expansion_winback"
     ],
     "top1": true,
-    "precision": 0.5,
+    "precision": 1.0,
     "called_tool": true
   },
   {
