@@ -195,6 +195,10 @@ def fact_sheet(cohort: Cohort, book: Playbook, crm=None) -> tuple[str, dict[str,
             f"days ago and paused for {cohort.shared.get('lost_expansion_reason', 'budget/timing')} reasons.")
     if book.id == "champion_left":
         add("Their previous main point of contact at the company is no longer reachable.")
+    if book.id == "webinar_invite":
+        topic = cohort.shared.get("webinar_topic", "getting started")
+        add(f"Webinar topic for this cohort: {topic}. It is the product feature their companies use least, "
+            "so the session should show what it does for people in their role. Date and link are not set yet.")
     if book.id == "advocacy":
         add("All gave Acme a 9 or 10 in their last NPS response.")
     if "usage_trend_pct" in m and m["usage_trend_pct"].notna().any():

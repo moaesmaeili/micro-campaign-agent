@@ -42,6 +42,8 @@ CASES = [
      {"lost_expansion_winback"}),
     ("Our main contacts at healthy accounts have gone quiet on email. Re-engage them before planning season.",
      {"silent_champion"}),
+    ("Increase the number of customers registering for our product webinars.",
+     {"webinar_invite"}),
     ("The board wants net revenue retention above 110%: protect what we have and grow it.",
      {"renewal_at_risk", "champion_left", "expansion_ready", "plan_limit", "lost_expansion_winback"}),
 ]

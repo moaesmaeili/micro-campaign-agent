@@ -3,7 +3,7 @@
 **Many small things. One big impact.**
 
 Try it: **[moaesmaeili.github.io/micro-campaign-agent](https://moaesmaeili.github.io/micro-campaign-agent/)**
-(sign in with your email, 5 free messages).
+(sign in with your email, 15 free credits).
 
 [![tests](https://github.com/moaesmaeili/micro-campaign-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/moaesmaeili/micro-campaign-agent/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -172,6 +172,9 @@ We measure how much of it the agent finds, and how much revenue those accounts r
 | Champion left | 100 | 100 | $2.9M |
 | Renewal at risk | 201 | 469 | $2.1M |
 | Plan-tier upgrade | 200 | 451 | $1.5M |
+| Webinar invite* | 1,908 | 3,688 | $48.9M |
+
+\* Webinar invite was added after the CRM was generated, so it has no hidden pattern or answer key and isn't scored on CRM reading. Its ARR is the accounts invited, not revenue at risk.
 
 ## How the agent works
 
@@ -201,6 +204,8 @@ you: "NRR slipped. Protect upcoming renewals. CSMs can handle ~15 cohorts."
 | Choosing the angle and writing copy | Claude | Sees only a fact sheet (including a real peer benchmark) and the send history; personal details are merge tags filled per person |
 | Checking the copy | Code | Flags numbers not in the fact sheet, merge tags that would be empty, and length |
 | Sending | Nobody | Drafts wait for human review |
+
+**Goals Coral doesn't cover.** Playbooks are for existing customers: retention, expansion, activation, engagement, advocacy and event registration. For anything else (new leads, ads, pricing), the agent says so, names the closest playbook and why it only partly fits, and asks the user to choose instead of forcing a weak match.
 
 **Contact lock:** once a playbook claims a contact, later playbooks in the session skip them, so nobody gets two campaigns at once. The agent picks the build order and explains why.
 
@@ -239,15 +244,15 @@ that the learners never see. Each result is the average of 30 runs.
 
 ### 2. Does it pick the right playbook for a goal? (`eval_playbook_choice.py`)
 
-Nine business briefs ("protect next quarter's renewals", "we need G2 reviews",
+Ten business briefs ("protect next quarter's renewals", "we need G2 reviews",
 "NRR above 110%"...), each with the playbooks a lifecycle lead would accept.
 
 | Check | Result |
 |---|---|
-| First choice is acceptable | **9 / 9** |
-| Share of all recommendations that are acceptable | 80% (74% on the smaller CRM) |
+| First choice is acceptable | **10 / 10** |
+| Share of all recommendations that are acceptable | 73% (80% before the webinar playbook; 74% on the smaller CRM) |
 
-Run with the default Haiku agent on the 5,000-company CRM. The other 20% are second or third picks outside the strict answer list. Some are
+Run with the default Haiku agent on the 5,000-company CRM. The other 27% are second or third picks outside the strict answer list (for example, webinars as a second pick for slow onboarding). Some are
 reasonable (cross-department for an expansion goal), some are weak (see
 *Known issues*). The answer lists were fixed before running.
 

@@ -54,6 +54,7 @@ ACCOUNT_RULES = {
     "advocacy": lambda a: (a["tenure_days"] >= 730) & (a["health_score"] >= 85) & (a["nps_score"] >= 9),
     "lost_expansion_winback": lambda a: a["lost_expansion_days_ago"].between(90, 180)
         & a["lost_expansion_reason"].isin(["budget", "timing"]),
+    "webinar_invite": lambda a: (a["key_features_adopted"] <= 3) & (a["health_score"] >= 50),
     # cross_department depends on contact departments, handled in qualify().
 }
 
@@ -73,6 +74,8 @@ def _recipients(pid: str, p: pd.DataFrame) -> pd.DataFrame:
         return p[champ | senior]
     if pid == "onboarding_stall":
         return p[champ | manager_up]
+    if pid == "webinar_invite":  # people who still read Acme's email
+        return p[p["emails_opened_90d"] >= 1]
     if pid == "lost_expansion_winback":
         return p[senior]
     if pid == "champion_left":

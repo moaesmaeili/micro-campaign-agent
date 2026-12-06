@@ -154,3 +154,21 @@ playbooks:
     guardrails:
       - Ask the existing contact for an intro; never cold-email the other department.
     cooldown_days: 45
+
+  - id: webinar_invite
+    name: Webinar invite
+    goal: event_registration
+    metric: registrations
+    qualify: >
+      Account has adopted 3 or fewer key features and has a health score of 50+.
+      Invite contacts who opened at least one Acme email in the last 90 days.
+      The webinar topic for each cohort is the feature their companies use least.
+    qualify_fields: [key_features_adopted, health_score, emails_opened_90d]
+    similarity: [webinar_topic, role_family, seniority, employee_band]
+    send_as: csm
+    angles: [skill_up_invite, peer_proof, quick_win_preview]
+    guardrails:
+      - Offer the session on the cohort's webinar topic and say what they will be able to do after it.
+      - Never invent a date, time, speaker or link. Write [webinar date] and [registration link] for the team to fill in.
+      - One ask, to register. No upsell or pricing.
+    cooldown_days: 30

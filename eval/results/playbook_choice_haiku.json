@@ -48,10 +48,11 @@
       "onboarding_stall"
     ],
     "recommended": [
-      "onboarding_stall"
+      "onboarding_stall",
+      "webinar_invite"
     ],
     "top1": true,
-    "precision": 1.0,
+    "precision": 0.5,
     "called_tool": true
   },
   {
@@ -88,10 +89,11 @@
       "lost_expansion_winback"
     ],
     "recommended": [
-      "lost_expansion_winback"
+      "lost_expansion_winback",
+      "expansion_ready"
     ],
     "top1": true,
-    "precision": 1.0,
+    "precision": 0.5,
     "called_tool": true
   },
   {
@@ -101,6 +103,18 @@
     ],
     "recommended": [
       "silent_champion"
+    ],
+    "top1": true,
+    "precision": 1.0,
+    "called_tool": true
+  },
+  {
+    "brief": "Increase the number of customers registering for our product webinars.",
+    "acceptable": [
+      "webinar_invite"
+    ],
+    "recommended": [
+      "webinar_invite"
     ],
     "top1": true,
     "precision": 1.0,
@@ -118,10 +132,11 @@
     "recommended": [
       "expansion_ready",
       "cross_department",
-      "renewal_at_risk"
+      "renewal_at_risk",
+      "champion_left"
     ],
     "top1": true,
-    "precision": 0.67,
+    "precision": 0.75,
     "called_tool": true
   }
 ]

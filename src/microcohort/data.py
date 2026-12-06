@@ -93,6 +93,7 @@ class CRM:
         low_adopt = co["key_features_adopted"] < 2
         low_seats = co["seat_utilization"] < 0.4
         co["stall_type"] = np.select([low_adopt & low_seats, low_adopt, low_seats], ["both", "low_adoption", "low_seats"], "none")
+        co["webinar_topic"] = co["least_used_feature"].fillna("getting started") if "least_used_feature" in co else "getting started"
         if "usage_trend_pct" in co.columns:
             co["usage_trend"] = np.select([co["usage_trend_pct"].isna(), co["usage_trend_pct"] <= -15,
                                            co["usage_trend_pct"] >= 15], ["new", "declining", "growing"], "flat")
@@ -152,6 +153,8 @@ def usage_signals(usage: pd.DataFrame) -> pd.DataFrame:
     tot = feat.groupby("associatedcompanyid")[["now", "before"]].sum()
     out = pd.DataFrame(index=tot.index)
     out["usage_trend_pct"] = np.where(tot["before"] >= 30, ((tot["now"] - tot["before"]) / tot["before"].clip(lower=1) * 100).round(), np.nan)
+    # The feature an account uses least: the natural topic for a training webinar.
+    out["least_used_feature"] = feat.loc[feat.groupby("associatedcompanyid")["now"].idxmin()].set_index("associatedcompanyid")["feature"]
     out["top_feature"] = feat.loc[feat.groupby("associatedcompanyid")["now"].idxmax()].set_index("associatedcompanyid")["feature"]
     valid = feat.dropna(subset=["change"])
     low = valid.loc[valid.groupby("associatedcompanyid")["change"].idxmin()].set_index("associatedcompanyid")

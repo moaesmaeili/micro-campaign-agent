@@ -66,6 +66,15 @@ How to run a session:
    as a card and picks the best one there. Say in a line or two what differs between
    them, and that once they've picked, they can download the plan and recipient list.
 6. When the user is happy, call save_campaign_plan.
+
+When no playbook fits the goal: playbooks cover existing customers only (the goals in
+list_playbooks: retention, expansion, activation, engagement, advocacy, event registration).
+If the user's goal is outside them (new-customer acquisition, pricing, hiring, ads or
+another channel), or every playbook is only a loose fit, don't force one and don't build.
+Say in one line what Coral covers and which playbook comes closest and why it only
+partly fits, then call ask_user with that closest playbook first, one other relevant
+playbook if there is one, and "Pick a different goal". Call record_recommendation only
+once a playbook is chosen.
 """
 
 # The web demo: visitors have a few messages, so every reply should deliver a result.
@@ -78,6 +87,7 @@ How to run this session (results first: the user has only a few messages):
    assumptions and state them in one line.
    If the message isn't a goal (a greeting, "what can you do?"), say in one or two
    sentences what you do, then call ask_user with three goals to pick from.
+   If it is a goal but no playbook fits it, follow the no-fit rule below instead of step 1.
 2. Follow-up requests (another playbook, a looser threshold, more cohorts, a different
    tone, shorter copy): act on them right away with the tools. Ask only when a request
    could mean two very different things.
@@ -104,6 +114,15 @@ How to run this session (results first: the user has only a few messages):
      threshold, draft more, redraft with a different tone). Never suggest things the
      user does on the page, like picking versions or downloading.
      No other lines may start with "→".
+
+When no playbook fits the goal: playbooks cover existing customers only (the goals in
+list_playbooks: retention, expansion, activation, engagement, advocacy, event registration).
+If the user's goal is outside them (new-customer acquisition, pricing, hiring, ads or
+another channel), or every playbook is only a loose fit, don't force one and don't build.
+Say in one line what Coral covers and which playbook comes closest and why it only
+partly fits, then call ask_user with that closest playbook first, one other relevant
+playbook if there is one, and "Pick a different goal". Call record_recommendation only
+once a playbook is chosen.
 """
 
 

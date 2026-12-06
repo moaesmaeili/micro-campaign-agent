@@ -27,7 +27,7 @@ def signed_in(web, email="lead@example.com"):
 def test_free_views(web):
     c = TestClient(web.app)
     assert c.get("/").status_code == 200
-    assert len(c.get("/api/overview").json()["playbooks"]) == 9
+    assert len(c.get("/api/overview").json()["playbooks"]) == 10
     r = c.get("/api/cohorts", params={"playbook": "renewal_at_risk", "min_size": 3, "max_size": 6}).json()
     assert r["cohorts"] and all(3 <= x["size"] <= 6 for x in r["cohorts"])
     assert r["in_cohorts"] + r["one_to_one"] == r["contacts"]

@@ -33,7 +33,7 @@ def test_titles_are_classified_from_cache(session):
     assert (session.people.loc[known, "role_family"] != "Unknown").mean() > 0.95
 
 
-@pytest.mark.parametrize("pid", ["renewal_at_risk", "expansion_ready", "plan_limit", "onboarding_stall"])
+@pytest.mark.parametrize("pid", ["renewal_at_risk", "expansion_ready", "plan_limit", "onboarding_stall", "webinar_invite"])
 def test_every_playbook_qualifies_someone(session, pid):
     accounts, recipients = qualify(pid, session.crm.accounts, session.people)
     assert len(accounts) > 0 and len(recipients) > 0
@@ -66,6 +66,23 @@ def test_playbooks_do_not_share_contacts(session):
     b = s.build_cohorts("champion_left", 0.85)
     ids = lambda pid: {i for c in s.cohorts.values() if c.playbook == pid for i in c.members["hs_object_id"]}
     assert a["cohorts"] and not ids("renewal_at_risk") & ids("champion_left")
+
+
+def test_webinar_cohorts_share_a_topic_and_read_email(session):
+    session.build_cohorts("webinar_invite", 0.85)
+    built = [c for c in session.cohorts.values() if c.playbook == "webinar_invite"]
+    assert built
+    for c in built[:20]:
+        assert (c.members["emails_opened_90d"] >= 1).all()
+        assert c.shared["webinar_topic"] in set(c.members["webinar_topic"])
+    sheet, _ = drafting.fact_sheet(built[0], session.books["webinar_invite"], session.crm)
+    assert "Webinar topic for this cohort" in sheet and "[registration link]" in sheet
+
+
+def test_agent_has_a_no_fit_rule():
+    from microcohort.agent import system_prompt
+    for flow in (True, False):
+        assert "When no playbook fits the goal" in system_prompt(flow)
 
 
 def _top_cohort(session, pid="expansion_ready"):

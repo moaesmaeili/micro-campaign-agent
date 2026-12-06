@@ -54,6 +54,9 @@ def main() -> None:
     print("-" * len(head))
     for pid, book in load_playbooks().items():
         acc, rec = qualify(pid, crm.accounts, people)
+        if pid not in truth:  # added after the CRM was generated: no hidden answer key
+            print(f"{pid:<24}{'(no answer key)':>42}")
+            continue
         t = truth[pid]
         a_rec, a_prec = prf(set(acc["hs_object_id"]), set(t["account_ids"]))
         c_rec, c_prec = prf(set(rec["hs_object_id"]), set(t["contact_ids"]))
