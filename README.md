@@ -9,7 +9,7 @@ Try it: **[moaesmaeili.github.io/micro-campaign-agent](https://moaesmaeili.githu
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)
 
-By **Moa Esmaeili** · [LinkedIn](https://www.linkedin.com/in/moaesmaeili/)
+By **Moa Esmaeili** · [LinkedIn](https://www.linkedin.com/in/moaesmaeili/) · **[Read the case study](docs/case-study.md)**
 
 Most lifecycle programs run 10–15 campaigns and journeys. Everyone in a segment of
 2,000 gets the same email, even though they have different problems. This project
@@ -44,7 +44,7 @@ wrote an email" is not a result.
 | 2 | Agent core: goal intake → playbook choice → small cohorts → drafts | ✅ done |
 | 3 | Scoring against hidden patterns + simulated learning loop | ✅ done |
 | 4 | Web demo: recorded session, cohort explorer, live agent with spending limits | ✅ done |
-| 5 | Case study + walkthrough video | next |
+| 5 | [Case study](docs/case-study.md) + [walkthrough video script](docs/video-script.md) | ✅ case study · video: script ready, recording next |
 
 ## Quick start
 
