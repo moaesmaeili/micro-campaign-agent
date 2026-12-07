@@ -19,6 +19,7 @@ from . import drafting, llm, roles
 from .config import AGENT_MODEL, CACHE_DIR, ROOT, COHORT_MAX, COHORT_MIN, DEFAULT_MIN_SIMILARITY, RUNS_DIR, TODAY
 from .data import CRM
 from .learning import AngleLearner
+from .measurement import DEFAULT_HOLDOUT_PCT, holdout_mask, holdout_plan, plan_markdown
 from .playbooks import load_playbooks, qualify
 
 MAX_DRAFTS_PER_CALL = 8
@@ -57,6 +58,9 @@ How to run a session:
    CSM. Recommend a threshold and let the user decide.
    Building a playbook claims its contacts, so later playbooks in this session
    skip them (one active campaign per person). Build in priority order.
+   Every build holds back 10% of accounts as a holdout (no email). Report the outcome
+   it measures and the smallest effect it can detect; if that effect is large relative
+   to the base rate, suggest a bigger holdout or measuring several playbooks together.
 4. Before drafting, confirm which cohorts to draft (default: the top few by ARR).
 5. Draft with draft_emails. Report the angle chosen per cohort and any failed
    checks. The drafts use 12 months of send history (reply rates by trait and
@@ -101,6 +105,8 @@ How to run this session (results first: the user has only a few messages):
      ARR at stake, emails drafted).
    - Why this playbook, in one or two sentences. On the first result, a short table
      of the runner-up playbooks (playbook, people, ARR).
+   - How it will be measured, in one line: the holdout (people and accounts that get no
+     email), the outcome compared after the window, and the smallest effect it can detect.
    - What the emails are built on: name the real signals behind them for these
      cohorts (e.g. dashboards usage down, tickets about slow reports, feedback about
      sync issues), and the angles the versions take.
@@ -163,7 +169,11 @@ TOOLS = [
                                              f"Default {DEFAULT_MIN_SIMILARITY}."},
            "min_size": {"type": "integer", "description": f"Smallest cohort. Default {COHORT_MIN}."},
            "max_size": {"type": "integer", "description": f"Largest cohort. Default {COHORT_MAX}. "
-                                                          "Change only if the user asks."}}),
+                                                          "Change only if the user asks."},
+           "holdout_pct": {"type": "number",
+                           "description": f"0-50. Share of qualifying accounts held back with no email, to "
+                                          f"measure the playbook's outcome against. Default {DEFAULT_HOLDOUT_PCT}; "
+                                          "0 only if the user says they don't want to measure."}}),
     _tool("draft_emails",
           f"Write one grounded email per cohort (max {MAX_DRAFTS_PER_CALL} per call). Each draft "
           "picks an allowed angle, uses merge tags for personal details, and is checked in "
@@ -241,6 +251,9 @@ class Session:
         self.claimed: dict[int, str] = {}  # contact id -> playbook that claimed it
         self.messages: list = []
         self.usage = llm.Usage()
+        self.holdouts: dict[str, pd.DataFrame] = {}     # playbook -> people held back (no email)
+        self.measurement: dict[str, dict] = {}         # playbook -> holdout plan
+        self.picks = None  # PickStats: versions people chose for earlier cohorts (the web demo fills it)
         self.email_options = 1  # versions per cohort; the web demo asks for 3 so people can pick
         self.run_dir = RUNS_DIR / f"{datetime.now():%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:4]}"  # created on first save
 
@@ -267,7 +280,8 @@ class Session:
         return sorted(out, key=lambda r: -r["arr_at_stake"])
 
     def build_cohorts(self, playbook_id: str, min_similarity: float,
-                      min_size: int = COHORT_MIN, max_size: int = COHORT_MAX) -> dict:
+                      min_size: int = COHORT_MIN, max_size: int = COHORT_MAX,
+                      holdout_pct: float = DEFAULT_HOLDOUT_PCT) -> dict:
         if playbook_id not in self.books:
             raise ValueError(f"Unknown playbook '{playbook_id}'. Use an id from list_playbooks.")
         book = self.books[playbook_id]
@@ -275,7 +289,15 @@ class Session:
         self.cohorts = {k: c for k, c in self.cohorts.items() if c.playbook != playbook_id}
         self.claimed = {c: p for c, p in self.claimed.items() if p != playbook_id}
 
-        _, rec = self._available(playbook_id)
+        if not 0 <= holdout_pct <= 50:
+            raise ValueError("holdout_pct must be between 0 and 50.")
+        _, everyone = self._available(playbook_id)
+        held = holdout_mask(everyone["associatedcompanyid"], playbook_id, holdout_pct)
+        rec, holdout = everyone[~held], everyone[held]
+        self.holdouts[playbook_id] = holdout
+        self.measurement[playbook_id] = holdout_plan(book, rec, holdout, holdout_pct)
+        for cid in holdout["hs_object_id"]:  # held back: no other playbook emails them either
+            self.claimed[int(cid)] = playbook_id
         built, left = cohort_lib.build(playbook_id, rec, book.similarity, min_similarity, min_size, max_size)
         for c in built:
             self.cohorts[c.id] = c
@@ -306,6 +328,7 @@ class Session:
             "avg_similarity_pct": round(100 * sum(c.similarity for c in built) / max(1, len(built)), 1),
             "one_to_one_list": len(left),
             "coverage_at_other_thresholds": what_if,
+            "measurement": self.measurement[playbook_id],
             "top_cohorts": [c.summary() for c in built[:12]],
             "more_cohorts_not_shown": max(0, len(built) - 12),
         }
@@ -317,7 +340,7 @@ class Session:
         ids = cohort_ids[:MAX_DRAFTS_PER_CALL]
         items = [(self.cohorts[c], self.books[self.cohorts[c].playbook]) for c in ids]
         results = drafting.draft_many(items, notes, crm=self.crm, learner=self.learner,
-                                       options=self.email_options)
+                                       options=self.email_options, picks=self.picks)
         for d in results:
             self.drafts[d["cohort_id"]] = d
         self._save_drafts()
@@ -325,6 +348,7 @@ class Session:
             "cohort_id": d["cohort_id"], "angle": d["angle"], "why": d["angle_rationale"],
             "subject": d["subject"], "body": d["body"], "checks": d["checks"],
             "history_ranking": d["history_ranking"],
+            **({"people_picks": d["people_picks"]} if d.get("people_picks") else {}),
             **({"other_versions_for_the_user_to_pick_from": [o["angle"] for o in d["options"][1:]]}
                if d["options"] else {}),
         } for d in results] + ([{"note": f"Only the first {MAX_DRAFTS_PER_CALL} were drafted."}]
@@ -364,6 +388,11 @@ class Session:
                 left[["hs_object_id", "firstname", "lastname", "email", "jobtitle", "company", "arr",
                       "csm_owner"]].to_csv(self.run_dir / f"one_to_one_{pid}.csv", index=False)
 
+        for pid, held in self.holdouts.items():
+            if len(held):
+                held[["hs_object_id", "firstname", "lastname", "email", "jobtitle", "company", "arr"]].to_csv(
+                    self.run_dir / f"holdout_{pid}.csv", index=False)
+
         lines = [f"# Campaign plan ({datetime.now():%Y-%m-%d %H:%M})", "",
                  f"**Business goal:** {business_goal}  ", f"**Success metric:** {success_metric}", "",
                  summary, ""]
@@ -374,6 +403,12 @@ class Session:
             lines += [f"## {title} ({len(group)} cohorts, {sum(len(c.members) for c in group)} people)", "",
                       "| Cohort | People | Similarity | ARR | Shared traits | Draft |", "|---|---:|---:|---:|---|---|"]
             lines += self._plan_rows(group) + [""]
+        if self.measurement:
+            lines += ["## How we'll know it worked", "",
+                      "Each playbook holds back a random share of accounts that get no email. After the window, "
+                      "compare the outcome between the two groups: the difference is what the campaign caused.", ""]
+            for pid, plan in self.measurement.items():
+                lines += plan_markdown(self.books[pid], plan)
         (self.run_dir / "plan.md").write_text("\n".join(lines) + "\n")
         self._save_transcript()
         return {"saved_to": str(self.run_dir.relative_to(ROOT)), "files": sorted(p.name for p in self.run_dir.iterdir())}

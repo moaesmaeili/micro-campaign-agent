@@ -203,6 +203,7 @@ you: "NRR slipped. Protect upcoming renewals. CSMs can handle ~15 cohorts."
 | Which angle tends to work | Code | Learned per trait from send history (`learning.py`) |
 | Choosing the angle and writing copy | Claude | Sees only a fact sheet (including a real peer benchmark) and the send history; personal details are merge tags filled per person |
 | Checking the copy | Code | Flags numbers not in the fact sheet, merge tags that would be empty, and length |
+| Holdout | Code | 10% of each playbook's accounts get no email, so the outcome can be compared (`measurement.py`) |
 | Sending | Nobody | Drafts wait for human review |
 
 **Goals Coral doesn't cover.** Playbooks are for existing customers: retention, expansion, activation, engagement, advocacy and event registration. For anything else (new leads, ads, pricing), the agent says so, names the closest playbook and why it only partly fits, and asks the user to choose instead of forcing a weak match.
@@ -215,6 +216,25 @@ with one person per account (silent champion, advocacy) only reach 6–10%, beca
 60–100 people spread across 4 traits rarely make groups of 5. The agent shows
 coverage at 75% / 85% / 95% and lets the lifecycle owner choose. Smaller minimum
 sizes raise coverage too.
+
+**Holdout groups: how we'll know it worked.** Every playbook build keeps back a random 10%
+of its qualifying accounts (whole accounts, so colleagues are never split; repeatable, by a
+hash of playbook and account). They get no email from this playbook or any later one in the
+session. The plan says what to compare after the window: the playbook's business outcome
+(renews on time, opens an expansion deal, registers for the webinar), not replies, because
+people who got no email can't reply to it. It also gives the smallest effect the test can
+detect. That number is the honest part: at 10%, most B2B playbooks here are too small to read
+in one send (Expansion-ready detects 15.7 points from a 10% base; Webinar invite detects
+2.8 points), so the plan says to keep the same holdout across several sends. The base rates
+in `playbooks.yaml` are planning assumptions to replace with your own history.
+
+**Learning from the versions people pick.** In the web demo every cohort gets three versions
+and the visitor picks one. Each pick is saved with the cohort's traits (role, seniority,
+company size), and the counts are learned per trait, like the send history: a pick for
+Finance Directors also informs the next Finance cohort. Once a trait has been shown at least
+3 times, the writer sees which angles people chose next to the reply history ("picks say what
+a lifecycle person would send; replies say what customers answer"), and the picker shows
+"Earlier picks for people like these". One pick per visitor per cohort counts.
 
 ## Scorecard
 
@@ -307,6 +327,8 @@ In it, the agent:
 - **Synthetic data.** The CRM and the reply model are generated, so the scores
   show the method works when the patterns exist. They don't say how often those
   patterns exist in a real CRM.
+- **Picks reset with the demo server.** Picks live in the demo's SQLite file, which Render's
+  free plan wipes on restart. Measured outcomes for the holdouts need a real send and a real CRM.
 - **Simulated learning.** The learning results come from a simulated year of
   sends, not real replies. The learner is simple on purpose (per-trait Beta
   estimates with Thompson sampling) and can't see interactions between traits.

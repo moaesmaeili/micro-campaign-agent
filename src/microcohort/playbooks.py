@@ -29,6 +29,10 @@ class Playbook:
     angles: list[str]
     guardrails: list[str]
     cooldown_days: int
+    outcome: str = "Replies"
+    outcome_unit: str = "person"
+    outcome_base_rate: float = 0.03
+    outcome_window_days: int = 30
     extra: dict = field(default_factory=dict)
 
 

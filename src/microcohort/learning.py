@@ -111,3 +111,47 @@ class AngleLearner:
         for t, v, a, n, r in raw["trait"]:
             learner.trait[(t, v, a)] = [n, r]
         return learner
+
+
+class PickStats:
+    """What people chose when shown several versions of an email for one cohort.
+
+    A different signal from the send history: replies say what customers answer, picks say
+    what a lifecycle person would send to people like these. Counted per trait, like the
+    learner above, so a pick for "Finance Directors" also informs the next Finance cohort.
+    Each pick counts the chosen angle once and every angle shown once.
+    """
+
+    MIN_SHOWN = 3  # below this, a trait's picks are too few to mention
+
+    def __init__(self, rows: list[tuple[dict, str, list[str]]] = ()):
+        self.shown = defaultdict(int)   # (trait, value, angle) -> times shown
+        self.picked = defaultdict(int)  # (trait, value, angle) -> times picked
+        self.total = 0
+        for traits, chosen, shown in rows:
+            self.add(traits, chosen, shown)
+
+    def add(self, traits: dict, chosen: str, shown: list[str]) -> None:
+        self.total += 1
+        for t in TRAITS:
+            v = str(traits.get(t))
+            for a in set(shown):
+                self.shown[(t, v, a)] += 1
+            self.picked[(t, v, chosen)] += 1
+
+    def for_cohort(self, traits: dict, angles: list[str]) -> list[dict]:
+        """Per angle: how often people picked it for people sharing these traits."""
+        out = []
+        for a in angles:
+            evidence = []
+            for t in TRAITS:
+                v = str(traits.get(t))
+                n, k = self.shown[(t, v, a)], self.picked[(t, v, a)]
+                if n >= self.MIN_SHOWN:
+                    evidence.append({"trait": t, "value": v, "picked": k, "shown": n})
+            picked, shown = sum(e["picked"] for e in evidence), sum(e["shown"] for e in evidence)
+            out.append({"angle": a, "picked": picked, "shown": shown,
+                        "pick_share": round(picked / shown, 2) if shown else None,
+                        "drivers": [f"{e['trait']}={e['value']}: picked {e['picked']} of {e['shown']} times shown"
+                                    for e in evidence]})
+        return sorted(out, key=lambda r: -(r["pick_share"] or 0))

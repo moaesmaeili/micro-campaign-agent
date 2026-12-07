@@ -74,7 +74,7 @@ def main() -> None:
     picks = []
     for pid in s.books:  # top cohort per playbook; loosen only if 0.85 yields none
         for thr in (0.85, 0.75, 0.65):
-            r = s.build_cohorts(pid, thr)
+            r = s.build_cohorts(pid, thr, holdout_pct=0)  # copy quality only: keep the cohorts comparable
             if r["cohorts"]:
                 picks.append(s.cohorts[r["top_cohorts"][0]["cohort_id"]])
                 break

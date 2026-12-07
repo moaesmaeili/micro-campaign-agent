@@ -85,6 +85,30 @@ def test_agent_has_a_no_fit_rule():
         assert "When no playbook fits the goal" in system_prompt(flow)
 
 
+def test_holdout_is_whole_accounts_and_gets_no_email(session):
+    from microcohort.measurement import holdout_mask
+    r = session.build_cohorts("expansion_ready", 0.85, holdout_pct=20)
+    held = session.holdouts["expansion_ready"]
+    mine = [c for c in session.cohorts.values() if c.playbook == "expansion_ready"]
+    emailed = {i for c in session.cohorts.values() for i in c.members["hs_object_id"]}
+    assert len(held) and not set(held["hs_object_id"]) & emailed  # no playbook emails a held-back person
+    assert not set(held["associatedcompanyid"]) & {a for c in mine for a in c.members["associatedcompanyid"]}
+    m = r["measurement"]
+    assert m["holdout"]["people"] == len(held) and m["min_detectable_lift_pts"] > 0
+    # Repeatable: the same accounts land in the holdout every time.
+    ids = pd.Series([101, 202, 303, 404])
+    assert holdout_mask(ids, "x", 50).tolist() == holdout_mask(ids, "x", 50).tolist()
+    assert not holdout_mask(ids, "x", 0).any()
+
+
+def test_pick_stats_learn_per_trait():
+    from microcohort.learning import PickStats
+    traits = {"role_family": "Finance", "seniority": "VP", "employee_band": "200-499"}
+    stats = PickStats([(traits, "roi_framing", ["roi_framing", "peer_proof", "value_recap"])] * 4)
+    top = stats.for_cohort({**traits, "seniority": "IC"}, ["peer_proof", "roi_framing"])[0]
+    assert top["angle"] == "roi_framing" and top["picked"] == 8 and top["shown"] == 8  # Finance + band, not IC
+
+
 def _top_cohort(session, pid="expansion_ready"):
     session.build_cohorts(pid, 0.85)
     return next(c for c in session.cohorts.values() if c.playbook == pid)

@@ -114,6 +114,19 @@ def test_pick_a_version_then_download(web, tmp_path, monkeypatch):
     assert rows[0]["email"] == member["email"] and rows[0]["subject"] == f"c: {member['company']}"
     assert rows[0]["body"].startswith(f"Hi {member['firstname']},") and "{{" not in rows[0]["body"]
     assert TestClient(web.app).get("/api/exports/../demo.db").status_code == 404
+    assert "How we'll know it worked" in plan.text
+    held = list(csv.DictReader(io.StringIO(TestClient(web.app).get(files["holdout"]).text)))
+    assert held and not {h["email"] for h in held} & {r["email"] for r in rows}  # held back = not emailed
+
+    # The pick is remembered and shown on the next cohort like this one.
+    stats = web.store.pick_stats()
+    assert stats.total == 1
+    c.post("/api/drafts/choose", json={"cohort_id": cid, "option": 1})  # changing your mind replaces it
+    stats = web.store.pick_stats()
+    assert stats.total == 1
+    traits = __import__("microcohort.drafting", fromlist=["x"]).cohort_traits(s.cohorts[cid])
+    prefs = {p["angle"]: p for p in stats.for_cohort(traits, ["a", "b", "c"])}
+    assert prefs["b"]["picked"] == 0 and prefs["b"]["shown"] == 0  # one pick is below the evidence bar
 
 
 def test_old_files_are_swept(web, tmp_path, monkeypatch):

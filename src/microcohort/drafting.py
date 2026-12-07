@@ -155,12 +155,31 @@ def peer_benchmark(cohort: Cohort, crm) -> str | None:
             f"adopted is {int(peers['key_features_adopted'].median())}.")
 
 
+def cohort_traits(cohort: Cohort) -> dict:
+    return {t: cohort.members[t].astype(str).mode().iat[0] for t in TRAITS}
+
+
+def pick_guidance(cohort: Cohort, book: Playbook, picks) -> tuple[str, list[dict]]:
+    """Which versions people chose for similar cohorts. Internal only, like the send history."""
+    if picks is None or not picks.total:
+        return "", []
+    prefs = [p for p in picks.for_cohort(cohort_traits(cohort), book.angles) if p["shown"]]
+    if not prefs:
+        return "", []
+    lines = ["PEOPLE'S PICKS (internal, never mention it in the email): when lifecycle people chose between "
+             "versions for similar cohorts, they picked"]
+    lines += [f"  {p['angle']}: {p['picked']} of {p['shown']} times shown; " + "; ".join(p["drivers"]) for p in prefs]
+    lines.append("  Picks say what a lifecycle person would send; the send history says what customers answer. "
+                 "Weigh both, and say in the rationale when the picks changed your order.")
+    return "\n".join(lines), prefs
+
+
 def angle_guidance(cohort: Cohort, book: Playbook, learner: AngleLearner | None) -> tuple[str, list[dict]]:
     """What past sends say about each angle for people like these. Internal only:
     kept out of the fact sheet so its numbers can never be quoted to customers."""
     if learner is None:
         return "", []
-    traits = {t: cohort.members[t].astype(str).mode().iat[0] for t in TRAITS}
+    traits = cohort_traits(cohort)
     recs = learner.recommend(traits, book.angles)
     lines = ["SEND HISTORY (internal, never mention it in the email): replies from past sends to similar people"]
     for r in recs:
@@ -279,12 +298,13 @@ def render(draft: dict, member: pd.Series) -> str:
 
 
 def draft_one(cohort: Cohort, book: Playbook, notes: str = "", crm=None,
-              learner: AngleLearner | None = None, options: int = 1) -> dict:
+              learner: AngleLearner | None = None, options: int = 1, picks=None) -> dict:
     """One email for the cohort, or `options` versions (best first) for a human to pick from.
     The top-level fields always hold the recommended (first) version."""
     sheet, facts = fact_sheet(cohort, book, crm)
     guidance, recs = angle_guidance(cohort, book, learner)
-    prompt = sheet + (f"\n\n{guidance}" if guidance else "") + \
+    pick_text, prefs = pick_guidance(cohort, book, picks)
+    prompt = sheet + (f"\n\n{guidance}" if guidance else "") + (f"\n\n{pick_text}" if pick_text else "") + \
         (f"\n\nNOTES FROM THE CAMPAIGN OWNER:\n{notes}" if notes else "")
     if options > 1:
         prompt += (f"\n\nWrite {options} versions of the email for exactly these people, each with a "
@@ -312,6 +332,7 @@ def draft_one(cohort: Cohort, book: Playbook, notes: str = "", crm=None,
         "checks": versions[0]["checks"],
         "history_ranking": [{"angle": r["angle"], "expected_reply_rate": r["expected_reply_rate"],
                              "drivers": r["drivers"]} for r in recs],
+        "people_picks": prefs,
         "preview_first_recipient": versions[0]["preview_first_recipient"],
         "recipients": cohort.members["email"].tolist(),
         "status": "pending_review",
@@ -319,9 +340,9 @@ def draft_one(cohort: Cohort, book: Playbook, notes: str = "", crm=None,
 
 
 def draft_many(items: list[tuple[Cohort, Playbook]], notes: str = "", crm=None,
-               learner: AngleLearner | None = None, workers: int = 4, options: int = 1) -> list[dict]:
+               learner: AngleLearner | None = None, workers: int = 4, options: int = 1, picks=None) -> list[dict]:
     with ThreadPoolExecutor(max_workers=workers) as pool:
         # Each thread runs in a copy of the caller's context, so usage tracking follows it.
-        futures = [pool.submit(contextvars.copy_context().run, draft_one, c, b, notes, crm, learner, options)
+        futures = [pool.submit(contextvars.copy_context().run, draft_one, c, b, notes, crm, learner, options, picks)
                    for c, b in items]
         return [f.result() for f in futures]

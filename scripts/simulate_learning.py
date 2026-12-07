@@ -66,7 +66,7 @@ class World:
 def build_cohorts(min_similarity: float):
     s = Session()
     for pid in BUILD_ORDER:
-        s.build_cohorts(pid, min_similarity)
+        s.build_cohorts(pid, min_similarity, holdout_pct=0)  # the simulation emails everyone
     cohorts = list(s.cohorts.values())
     for c in cohorts:  # traits the learner can see (agent-inferred, not true)
         c.traits = {t: c.members[t].astype(str).mode().iat[0] for t in TRAITS}

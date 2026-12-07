@@ -243,6 +243,8 @@ function pickerCard(p) {
       <span class="dots">${p.cids.map((_, i) => `<i class="${i < p.step ? "done" : i === p.step ? "cur" : ""}"></i>`).join("")}</span></div>
     <h3>Which email should <b>${esc(cid)}</b> get?</h3>
     <p class="ctx">${esc(ctx)}</p>
+    ${d.picks && Object.keys(d.picks).length ? `<p class="ctx prefs">Earlier picks for people like these: ${Object.entries(d.picks)
+      .map(([ang, [k, n]]) => `${esc(nice(ang))} ${k} of ${n}`).join(" · ")}</p>` : ""}
     <div class="opts">${d.options.map((x, i) => optRow(i, esc(nice(x.angle)), tags(x.subject), i === sel, i === 0, `data-opt="${i}"`)).join("")}</div>
     <div class="prev">
       ${o.angle_rationale ? `<p class="why">${esc(o.angle_rationale)}</p>` : ""}
@@ -267,8 +269,9 @@ function pickerDone(p) {
   const files = exportLinks
     ? `<a class="pill small" href="${esc(API + exportLinks.files.plan)}" download>↓ coral-plan.md</a>
        <a class="pill small ghost" href="${esc(API + exportLinks.files.recipients)}" download>↓ recipients.csv</a>
+       ${exportLinks.files.holdout ? `<a class="pill small ghost" href="${esc(API + exportLinks.files.holdout)}" download>↓ holdout.csv</a>` : ""}
        <span class="hint">Links expire in 24 hours</span>`
-    : `<button class="pill small" data-export ${picked ? "" : "disabled"}>Download the plan (.md) + recipient list (.csv)</button>
+    : `<button class="pill small" data-export ${picked ? "" : "disabled"}>Download the plan, recipients and holdout</button>
        <span class="hint">${picked} picked email${picked === 1 ? "" : "s"} in this chat</span>`;
   return `<section class="qcard picker done" tabindex="-1" data-picker="${p.id}">
     <div class="qhead"><span class="qchip">Choose emails</span><span class="label">Done</span></div>
@@ -492,9 +495,15 @@ async function loadCohorts() {
   const r = await api("/api/cohorts?" + new URLSearchParams({ playbook: $("#cx-playbook").value, min_similarity: sim, min_size: min, max_size: max }));
   $("#cx-about").textContent = `${r.qualifies_when} Sent by the ${r.send_as === "csm" ? "CSM" : r.send_as.replace("_", " ")}. People in a cohort must match on: ${r.traits.map(nice).join(", ")} (most important first).`;
   $("#cx-stats").innerHTML = [
-    [r.contacts, "People qualify"], [r.cohorts_total, "Cohorts = campaigns", true],
+    [r.contacts, "Get an email"], [r.cohorts_total, "Cohorts = campaigns", true],
     [r.coverage_pct + "%", "In a cohort"], [r.one_to_one, "Go to a 1:1 list"],
   ].map(([v, l, dark]) => `<div class="${dark ? "dark" : ""}"><span class="label">${l}</span><b>${v}</b></div>`).join("");
+  const ms = r.measurement;
+  $("#cx-measure").innerHTML = ms ? `<span class="label">How we'll know it worked</span>
+    <p><b>${ms.holdout.people} people at ${ms.holdout.accounts} accounts</b> (${ms.holdout_pct}% of accounts) are held back with no email.
+    After ${ms.window_days} days, compare <b>${esc(ms.outcome.toLowerCase())}</b> between them and the ${ms.treated.people} people who got it.
+    Smallest effect it can detect: <b>${ms.min_detectable_lift_pts} points</b> from an assumed ${ms.assumed_base_rate_pct}%.
+    ${ms.min_detectable_lift_pts > 3 ? `Too coarse for a typical lifecycle effect of a few points: keep the holdout across several sends.` : `Sensitive enough for a typical effect of a few points.`}</p>` : "";
   $("#cx-grid").innerHTML = (r.cohorts.length ? "" : `<p class="sub small">No cohort clears these settings. Lower the similarity or the smallest size.</p>`) +
     r.cohorts.map((c) => `<article class="card">
       <div class="top"><span class="label">${esc(c.cohort_id)}</span><span class="badge">${c.similarity_pct}% similar</span></div>

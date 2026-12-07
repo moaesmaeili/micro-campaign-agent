@@ -307,3 +307,11 @@ dialog.modal .link { font-size: 13px; color: var(--muted); }
   .reef-key { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .reef-done { transition: none; } }
+
+/* holdout: how we'll know it worked */
+.measure { background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 4px;
+  padding: 12px 16px; margin: 0 0 20px; font-size: 14px; }
+.measure:empty { display: none; }
+.measure p { margin: 6px 0 0; }
+.measure b { color: var(--ink); font-weight: 500; }
+.ctx.prefs { color: var(--accent); }

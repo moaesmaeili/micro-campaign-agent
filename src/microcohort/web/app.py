@@ -53,6 +53,8 @@ from .. import cohorts as cohort_lib
 from .. import drafting
 from ..agent import Session
 from ..config import AGENT_MODEL, COHORT_MAX, COHORT_MIN, DEFAULT_MIN_SIMILARITY, RUNS_DIR, WRITER_MODEL
+from ..learning import TRAITS, PickStats
+from ..measurement import DEFAULT_HOLDOUT_PCT, holdout_mask, holdout_plan, plan_markdown
 from ..playbooks import qualify
 
 STATIC = Path(__file__).parent / "static"
@@ -95,6 +97,9 @@ class Store:
                                               attempts INTEGER NOT NULL DEFAULT 0, created_at REAL NOT NULL);
             CREATE TABLE IF NOT EXISTS logins (token TEXT PRIMARY KEY, email TEXT NOT NULL, created_at REAL NOT NULL);
             CREATE TABLE IF NOT EXISTS spend (day TEXT PRIMARY KEY, usd REAL NOT NULL);
+            CREATE TABLE IF NOT EXISTS picks (email TEXT NOT NULL, cohort_id TEXT NOT NULL, traits TEXT NOT NULL,
+                                              chosen TEXT NOT NULL, shown TEXT NOT NULL, created_at REAL NOT NULL,
+                                              PRIMARY KEY (email, cohort_id));
         """)
 
     def q(self, sql: str, args=(), one=False):
@@ -160,6 +165,16 @@ class Store:
     def charge(self, usd: float):
         self.q("INSERT INTO spend VALUES (?,?) ON CONFLICT(day) DO UPDATE SET usd=usd+excluded.usd",
                (date.today().isoformat(), usd))
+
+    def record_pick(self, email: str, cohort_id: str, traits: dict, chosen: str, shown: list[str]):
+        """One pick per person per cohort: changing your mind replaces the earlier pick."""
+        self.q("INSERT INTO picks VALUES (?,?,?,?,?,?) ON CONFLICT(email, cohort_id) DO UPDATE SET "
+               "traits=excluded.traits, chosen=excluded.chosen, shown=excluded.shown, created_at=excluded.created_at",
+               (email, cohort_id, json.dumps(traits), chosen, json.dumps(shown), time.time()))
+
+    def pick_stats(self) -> PickStats:
+        rows = self.q("SELECT traits, chosen, shown FROM picks")
+        return PickStats([(json.loads(t), c, json.loads(sh)) for t, c, sh in rows])
 
     def prune(self):
         now = time.time()
@@ -318,7 +333,9 @@ def cohorts(playbook: str, min_similarity: float = DEFAULT_MIN_SIMILARITY,
         raise HTTPException(404, "Unknown playbook")
     if not (0.5 <= min_similarity <= 1 and 2 <= min_size <= max_size <= 50):
         raise HTTPException(422, "Settings out of range")
-    _, rec = qualify(playbook, _base.crm.accounts, _base.people)
+    _, everyone = qualify(playbook, _base.crm.accounts, _base.people)
+    held = holdout_mask(everyone["associatedcompanyid"], playbook, DEFAULT_HOLDOUT_PCT)
+    rec = everyone[~held]
     built, left = cohort_lib.build(playbook, rec, book.similarity, min_similarity, min_size, max_size)
     covered = sum(len(c.members) for c in built)
     out = []
@@ -329,7 +346,9 @@ def cohorts(playbook: str, min_similarity: float = DEFAULT_MIN_SIMILARITY,
     return {"playbook": book.name, "goal": book.goal, "qualifies_when": book.qualify.strip(),
             "send_as": book.send_as, "angles": book.angles, "traits": book.similarity,
             "contacts": len(rec), "cohorts_total": len(built), "in_cohorts": covered,
-            "coverage_pct": round(100 * covered / max(1, len(rec)), 1), "one_to_one": len(left), "cohorts": out}
+            "coverage_pct": round(100 * covered / max(1, len(rec)), 1), "one_to_one": len(left),
+            "holdout": int(held.sum()), "measurement": holdout_plan(book, rec, everyone[held], DEFAULT_HOLDOUT_PCT),
+            "cohorts": out}
 
 
 def _render_transcript(messages: list[dict]) -> list[dict]:
@@ -351,13 +370,16 @@ def _render_transcript(messages: list[dict]) -> list[dict]:
 VIEW_KEYS = ("angle", "angle_rationale", "subject", "body", "checks", "preview_first_recipient")
 
 
-def _draft_view(d: dict, cohort=None) -> dict:
+def _draft_view(d: dict, cohort=None, picks: PickStats | None = None) -> dict:
     options = d.get("options") or [{k: d.get(k) for k in VIEW_KEYS}]
     view = {"cohort_id": d["cohort_id"], "recipients": len(d.get("recipients", [])), "chosen": d.get("chosen"),
             "options": [{k: o.get(k) for k in VIEW_KEYS} for o in options]}
     if cohort is not None:  # who the email is for, shown above the choice
         view.update(companies=int(cohort.members["associatedcompanyid"].nunique()), arr=cohort.arr,
                     traits={k: str(v) for k, v in cohort.shared.items()})
+        if picks is not None and picks.total:  # what people chose before for cohorts like this one
+            prefs = picks.for_cohort(drafting.cohort_traits(cohort), [o["angle"] for o in view["options"]])
+            view["picks"] = {p["angle"]: [p["picked"], p["shown"]] for p in prefs if p["shown"]}
     return view
 
 
@@ -454,6 +476,7 @@ def chat(body: ChatIn, authorization: str | None = Header(default=None)):
             events.put({"type": "suggest", "items": items})
 
     s.emit = emit
+    s.picks = store.pick_stats()  # every earlier visitor's picks inform this visitor's drafts
 
     def run():
         before, n_messages = s.usage.cost_usd, len(s.messages)
@@ -469,7 +492,7 @@ def chat(body: ChatIn, authorization: str | None = Header(default=None)):
             store.charge(cost)
             events.put({"type": "done", "credits_left": store.credits_left(email),
                         "turn_cost_usd": round(cost, 4), "chat_cost_usd": round(s.usage.cost_usd, 4),
-                        "drafts": [_draft_view(d, s.cohorts.get(d["cohort_id"])) for d in s.drafts.values()]})
+                        "drafts": [_draft_view(d, s.cohorts.get(d["cohort_id"]), s.picks) for d in s.drafts.values()]})
             c.busy.release()
 
     threading.Thread(target=run, daemon=True).start()
@@ -492,14 +515,18 @@ class ChooseIn(BaseModel):
 
 @app.post("/api/drafts/choose")
 def choose(body: ChooseIn, authorization: str | None = Header(default=None)):
-    current_email(authorization)
+    email = current_email(authorization)
     c = chats.get(_token(authorization))
     if not c or body.cohort_id not in c.session.drafts:
         raise HTTPException(404, "No such draft in this conversation.")
     d = c.session.drafts[body.cohort_id]
     if body.option >= len(d.get("options") or []):
         raise HTTPException(422, "No such version.")
-    return _draft_view(c.session.choose_version(body.cohort_id, body.option), c.session.cohorts.get(body.cohort_id))
+    cohort = c.session.cohorts.get(body.cohort_id)
+    if cohort is not None and len(d["options"]) > 1:  # a real choice between versions: learn from it
+        store.record_pick(email, body.cohort_id, drafting.cohort_traits(cohort), d["options"][body.option]["angle"],
+                          [o["angle"] for o in d["options"]])
+    return _draft_view(c.session.choose_version(body.cohort_id, body.option), cohort, store.pick_stats())
 
 
 # ------------------------------------------------------------------ downloads
@@ -524,8 +551,30 @@ def _plan_md(c: Chat, chosen: list[dict], expires: datetime) -> str:
                   f"- **Checks:** {'passed' if ck['passed'] else 'needs review'}"
                   + (f" (numbers not in the data: {', '.join(ck['unverified_numbers'])})" if ck["unverified_numbers"] else ""),
                   "", f"**Subject:** {d['subject']}", "", "```", d["body"], "```", ""]
-    lines += ["## Files", "", "`recipients.csv` has one row per person with the email already personalized.", ""]
+    measured = [p for p in dict.fromkeys(s.cohorts[d["cohort_id"]].playbook for d in chosen) if p in s.measurement]
+    if measured:
+        lines += ["## How we'll know it worked", "",
+                  "Each playbook holds back a random share of accounts that get no email. After the window, compare "
+                  "the outcome between the two groups: the difference is what the campaign caused.", ""]
+        for pid in measured:
+            lines += plan_markdown(s.books[pid], s.measurement[pid])
+    lines += ["## Files", "", "`recipients.csv` has one row per person with the email already personalized.",
+              "`holdout.csv` lists the people held back: don't email them until the window ends.", ""]
     return "\n".join(lines)
+
+
+def _holdout_csv(c: Chat, chosen: list[dict]) -> str:
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["playbook", "email", "first_name", "last_name", "company", "job_title", "outcome", "measure_after_days"])
+    s = c.session
+    for pid in dict.fromkeys(s.cohorts[d["cohort_id"]].playbook for d in chosen):
+        book = s.books[pid]
+        for _, m in s.holdouts.get(pid, pd.DataFrame()).iterrows():
+            w.writerow([pid, m["email"], m["firstname"], m["lastname"], m["company"],
+                        m.get("jobtitle", "") if pd.notna(m.get("jobtitle")) else "", book.outcome,
+                        book.outcome_window_days])
+    return buf.getvalue()
 
 
 def _recipients_csv(c: Chat, chosen: list[dict]) -> str:
@@ -553,14 +602,16 @@ def export(authorization: str | None = Header(default=None)):
     expires = datetime.now(timezone.utc) + timedelta(seconds=FILE_TTL_S)
     (folder / "coral-plan.md").write_text(_plan_md(c, chosen, expires))
     (folder / "recipients.csv").write_text(_recipients_csv(c, chosen))
+    (folder / "holdout.csv").write_text(_holdout_csv(c, chosen))
     return {"files": {"plan": f"/api/exports/{export_id}/coral-plan.md",
-                      "recipients": f"/api/exports/{export_id}/recipients.csv"},
+                      "recipients": f"/api/exports/{export_id}/recipients.csv",
+                      "holdout": f"/api/exports/{export_id}/holdout.csv"},
             "expires_at": expires.isoformat(timespec="minutes"), "emails": len(chosen)}
 
 
 @app.get("/api/exports/{export_id}/{name}")
 def download(export_id: str, name: str):
-    if not re.fullmatch(r"[A-Za-z0-9_-]{20,40}", export_id) or name not in ("coral-plan.md", "recipients.csv"):
+    if not re.fullmatch(r"[A-Za-z0-9_-]{20,40}", export_id) or name not in ("coral-plan.md", "recipients.csv", "holdout.csv"):
         raise HTTPException(404)
     path = EXPORTS / export_id / name
     if not path.exists() or time.time() - path.stat().st_mtime > FILE_TTL_S:

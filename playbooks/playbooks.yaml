@@ -8,6 +8,10 @@
 # Fields:
 #   goal              business goal this playbook serves
 #   metric            the revenue number it moves (used for "ARR at stake")
+#   outcome           what the holdout test measures: the business result, not replies
+#   outcome_unit      account or person: what one outcome counts
+#   outcome_base_rate planning assumption: the outcome rate with no email (edit to your history)
+#   outcome_window_days  how long after the send to measure
 #   qualify           plain-language rule (what a lifecycle lead would say)
 #   qualify_fields    CRM properties the rule depends on (for data-readiness checks)
 #   similarity        features that must match inside one micro-cohort, in priority order
@@ -22,6 +26,10 @@ playbooks:
     name: Renewal at risk
     goal: retention
     metric: renewal_arr
+    outcome: Renews on time
+    outcome_unit: account
+    outcome_base_rate: 0.7
+    outcome_window_days: 120
     qualify: >
       Renewal is 60-90 days away AND the account is cooling: no login for 21+ days
       OR 3+ support tickets in the last 90 days.
@@ -38,6 +46,10 @@ playbooks:
     name: Expansion-ready
     goal: expansion
     metric: expansion_arr
+    outcome: Opens an expansion deal
+    outcome_unit: account
+    outcome_base_rate: 0.1
+    outcome_window_days: 60
     qualify: >
       90%+ of purchased seats are active, health score 75+, and no open expansion deal.
     qualify_fields: [seats_purchased, seats_active, health_score, deals]
@@ -53,6 +65,10 @@ playbooks:
     name: Champion left
     goal: retention
     metric: renewal_arr
+    outcome: Account is active again (a login in the last 30 days of the window)
+    outcome_unit: account
+    outcome_base_rate: 0.6
+    outcome_window_days: 60
     qualify: >
       The account's champion has left (email bounced or marked left) in the last
       90 days. Target the next most senior active contact at the account.
@@ -69,6 +85,10 @@ playbooks:
     name: Silent champion
     goal: engagement
     metric: renewal_arr
+    outcome: Opens any Acme email
+    outcome_unit: person
+    outcome_base_rate: 0.3
+    outcome_window_days: 60
     qualify: >
       Champion contact on a healthy account (health 60+) who has not opened
       an email in 60+ days.
@@ -84,6 +104,10 @@ playbooks:
     name: Plan-tier upgrade
     goal: expansion
     metric: expansion_arr
+    outcome: Upgrades to the next plan tier
+    outcome_unit: account
+    outcome_base_rate: 0.05
+    outcome_window_days: 90
     qualify: >
       On the Starter or Growth plan and using 80%+ of the plan's limit on any
       metered feature.
@@ -99,6 +123,10 @@ playbooks:
     name: New-customer onboarding stall
     goal: activation
     metric: renewal_arr
+    outcome: Reaches 2+ key features and 40%+ of seats active
+    outcome_unit: account
+    outcome_base_rate: 0.4
+    outcome_window_days: 60
     qualify: >
       Customer for 30-90 days with fewer than 2 key features adopted
       OR under 40% of seats active.
@@ -114,6 +142,10 @@ playbooks:
     name: Advocacy ask
     goal: advocacy
     metric: reviews_and_references
+    outcome: Leaves a G2 review or agrees to a case study
+    outcome_unit: person
+    outcome_base_rate: 0.02
+    outcome_window_days: 60
     qualify: >
       Customer for 2+ years, health 85+, and last NPS response 9 or 10.
     qualify_fields: [contract_start_date, health_score, nps_score]
@@ -130,6 +162,10 @@ playbooks:
     name: Win back lost expansion
     goal: expansion
     metric: expansion_arr
+    outcome: Reopens an expansion deal
+    outcome_unit: account
+    outcome_base_rate: 0.05
+    outcome_window_days: 90
     qualify: >
       An expansion deal was lost 90-180 days ago for budget or timing reasons.
     qualify_fields: [deals]
@@ -144,6 +180,10 @@ playbooks:
     name: Cross-department spread
     goal: expansion
     metric: expansion_arr
+    outcome: A contact from a second department joins
+    outcome_unit: account
+    outcome_base_rate: 0.05
+    outcome_window_days: 90
     qualify: >
       Company has 200+ employees but every active contact sits in a single
       department.
@@ -159,6 +199,10 @@ playbooks:
     name: Webinar invite
     goal: event_registration
     metric: registrations
+    outcome: Registers for the webinar
+    outcome_unit: person
+    outcome_base_rate: 0.03
+    outcome_window_days: 30
     qualify: >
       Account has adopted 3 or fewer key features and has a health score of 50+.
       Invite contacts who opened at least one Acme email in the last 90 days.
